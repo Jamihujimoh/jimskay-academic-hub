@@ -1,0 +1,6 @@
+{
+  "name": "Jimskay Academic Hub",
+  "description": "A comprehensive university academic learning, resource library, question bank, past-question archive, and computer-based examination platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

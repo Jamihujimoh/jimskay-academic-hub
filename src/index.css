@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface-canvas: #F7F8FA;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F1F5F9;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface-canvas: #080D16;
+    --surface-card: #0F172A;
+    --surface-subtle: #162033;
+    --border-hairline: rgba(241, 245, 249, 0.09);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #f59e0b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* KaTeX equation readability, delimiter protection & horizontal scroll safety */
+.katex {
+  font-size: 1.03em;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.25;
+  text-rendering: auto;
+}
+
+.katex-mathml {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+.katex .delimsizing,
+.katex .delimcenter {
+  font-style: normal;
+}
+
+.katex svg {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: inherit;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.katex svg path {
+  stroke: none;
+}
+
+.katex svg line {
+  stroke: currentColor;
+}
+
+.katex .cancel-lap svg {
+  pointer-events: none;
+}
+
+.katex .mfrac .frac-line,
+.katex .katex-overline .overline-line,
+.katex .katex-underline .underline-line {
+  border-color: currentColor;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin: 0.6rem 0 !important;
+}
+
+/* Reader Night Mode (comfortable dark paper filter for PDF & image notes) */
+.reader-night-paper {
+  filter: invert(0.9) hue-rotate(180deg) contrast(0.94);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Print support for Document Reader */
+@media print {
+  aside, nav, header, .no-print {
+    display: none !important;
+  }
+}

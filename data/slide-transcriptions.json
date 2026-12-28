@@ -1,0 +1,903 @@
+{
+  "/uploads/CHM101/IMG-20261205-WA0034.jpg": {
+    "filePath": "/uploads/CHM101/IMG-20261205-WA0034.jpg",
+    "courseCode": "CHM101",
+    "originalFileName": "IMG-20261205-WA0034.jpg",
+    "title": "The three familiar states of matter",
+    "topic": "States of Matter",
+    "slideType": "typed_slide",
+    "isHandwritten": false,
+    "markdown": "## The three familiar states of matter\n\n**State depends on temperature, pressure and the balance between particle motion and attractions.**\n\n> **Diagram Note:** Three simplified square boxes illustrate the particle arrangements for the three states of matter:\n> - **SOLID:** A neat $3 \\times 3$ grid of teal circular particles evenly spaced and aligned in rows and columns.\n> - **LIQUID:** Blue circular particles clustered relatively close together but arranged randomly without a regular lattice.\n> - **GAS:** Yellow/orange circular particles widely separated and randomly scattered throughout the container.\n\n### Comparison of States\n\n| State | Shape & Volume | Particle Motion & Arrangement |\n| :--- | :--- | :--- |\n| **SOLID** | Fixed shape and volume | Particles vibrate in place. |\n| **LIQUID** | Fixed volume; takes container shape | Particles move past one another. |\n| **GAS** | No fixed shape or volume | Particles move freely and are far apart. |\n\n*Particle diagrams are simplified; particle sizes and separations are not to scale.*\n\n## Key Takeaway Table\n\n| Factor / Property | Description |\n| :--- | :--- |\n| **Determining Factors** | Temperature, pressure, and the balance between particle motion and attractions |\n| **Solid State** | Rigid structure; fixed shape and volume; vibrational motion only |\n| **Liquid State** | Fluid with fixed volume; conforms to container shape; translational motion past neighbors |\n| **Gaseous State** | Compressible fluid; no fixed shape or volume; free motion with large separations |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T20:59:55.060Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0040.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0040.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0040.jpg",
+    "title": "Introduction to Vectors and Scalars",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## VECTOR — 19th November 2026\n\n### Definitions\n\n* **Vector:** A vector is any physical quantity that is characterised by both magnitude and direction.\n  * **Examples:** force, displacement, velocity, etc.\n  * **Note:** A vector is generally denoted by a small or capital letter of the alphabet with an arrow above.\n  * **Examples of notation:** $\\vec{a}$, $\\vec{g}$, $\\vec{B}$, $\\vec{Z}$ *(Note: the handwritten page writes \"a with arrow\" with a hat symbol above $a$, i.e., $\\vec{a}$ / $\\hat{a}$).* \n\n* **Scalar:** A scalar is a physical quantity that has magnitude only.\n  * **Examples:** distance, mass, length, etc.\n\n### Geometric Representation\n\nGeometrically, a vector is represented by a directed line segment. The length of the line indicates the magnitude of the vector, while the arrow shows the direction.\n\nSuppose $A$ and $B$ are two distinct points in space. The directed line joining $A$ and $B$ is the vector $\\vec{AB}$.\n\n> **Diagram Note:** A rectangular box encloses a diagonal line segment connecting point $A$ (bottom-left corner) and point $B$ (top-right corner). A label above the top-right corner reads \"vector AB (arrow)\", while an arrow on the diagonal points from $B$ toward $A$ (with a midpoint dot marked along the segment).\n\nIf we decide to connect point $B$ to $A$ by a directed line, then it will be vector $\\vec{BA}$.\n\n## Key Takeaway Table\n\n| Quantity Type | Definition | Examples | Standard Notation |\n| :--- | :--- | :--- | :--- |\n| **Vector** | Physical quantity with both magnitude and direction | Force, displacement, velocity | $\\vec{a}$, $\\vec{g}$, $\\vec{B}$, $\\vec{Z}$, $\\vec{AB}$, $\\vec{BA}$ |\n| **Scalar** | Physical quantity with magnitude only | Distance, mass, length | Ordinary letters (no arrow) |",
+    "keyEquations": [
+      {
+        "label": "Vector Notation",
+        "expression": "\\vec{a}, \\vec{g}, \\vec{B}, \\vec{Z}",
+        "meaning": "General notation for vectors using lowercase or uppercase letters with an arrow above"
+      },
+      {
+        "label": "Directed Line Segment (A to B)",
+        "expression": "\\vec{AB}",
+        "meaning": "Vector directed from point A to point B"
+      },
+      {
+        "label": "Directed Line Segment (B to A)",
+        "expression": "\\vec{BA}",
+        "meaning": "Vector directed from point B to point A"
+      }
+    ],
+    "updatedAt": "2026-12-24T21:00:03.906Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/CHM101/IMG-20261205-WA0035.jpg": {
+    "filePath": "/uploads/CHM101/IMG-20261205-WA0035.jpg",
+    "courseCode": "CHM101",
+    "originalFileName": "IMG-20261205-WA0035.jpg",
+    "title": "Solids: structure and properties",
+    "topic": "States of Matter",
+    "slideType": "typed_slide",
+    "isHandwritten": false,
+    "markdown": "## Solids: structure and properties\n\n* Particles are closely packed, usually in fixed positions.\n* Particles vibrate about equilibrium positions; they are not motionless.\n* Solids generally have a definite shape and volume.\n* They are usually difficult to compress.\n* Crystalline solids have long-range order; amorphous solids lack long-range order.\n\n### Examples\nCopper, sodium chloride crystals, ice and diamond.\n\n### Solids — Fixed shape and fixed volume\n\n> **Diagram Note:** An infographic panel illustrates a closely packed, regular 3D lattice of blue spheres representing solid particles, alongside an image of an ice cube.\n\n| Feature | Description |\n| :--- | :--- |\n| **Particle Arrangement** | Closely packed, regular order |\n| **Spacing** | Very small |\n| **Motion** | Vibrate about fixed positions |\n| **Examples** | Ice, metals, salt, sugar |\n\n**Key Properties**\n* Definite shape and volume\n* High density\n* Nearly incompressible\n\n## Key Takeaway Table\n\n| Concept | Summary |\n| :--- | :--- |\n| **Structure** | Particles are closely packed in fixed positions with very small spacing. |\n| **Particle Motion** | Particles vibrate about equilibrium positions rather than remaining motionless. |\n| **Order** | Crystalline solids have long-range order; amorphous solids lack long-range order. |\n| **Macroscopic Properties** | Definite shape and volume, high density, and nearly incompressible. |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:00:04.272Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0039.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0039.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0039.jpg",
+    "title": "Vector Addition in Component Form and Scalar Multiplication",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Vector Addition in Component Form and Scalar Multiplication\n\n### Vector Addition in Component Form\nGiven two vectors $\\vec{a}$ and $\\vec{b}$ in component form:\n\nLet $\\vec{a} = a_x \\hat{i} + a_y \\hat{j} + a_z \\hat{k}$ and $\\vec{b} = b_x \\hat{i} + b_y \\hat{j} + b_z \\hat{k}$.\n\nThen:\n$$\\vec{a} + \\vec{b} = (a_x + b_x)\\hat{i} + (a_y + b_y)\\hat{j} + (a_z + b_z)\\hat{k}$$\n\n---\n\n### Scalar Multiplication of Vectors\nLet $\\vec{a}, \\vec{b}$ be two vectors and $\\alpha, \\beta$ be two scalars, where $\\alpha \\neq 0, \\beta \\neq 0$.\n\nThen $\\alpha\\vec{a} + \\beta\\vec{b}$ is a vector.\n\nLet $\\vec{a} = a_x \\hat{i} + a_y \\hat{j} + a_z \\hat{k}$ and $\\vec{b} = b_x \\hat{i} + b_y \\hat{j} + b_z \\hat{k}$.\n\nThen:\n$$\\alpha\\vec{a} + \\beta\\vec{b} = \\alpha(a_x \\hat{i} + a_y \\hat{j} + a_z \\hat{k}) + \\beta(b_x \\hat{i} + b_y \\hat{j} + b_z \\hat{k})$$\n$$= (\\alpha a_x + \\beta b_x)\\hat{i} + (\\alpha a_y + \\beta b_y)\\hat{j} + (\\alpha a_z + \\beta b_z)\\hat{k}$$\n\n---\n\n## Summary Equation Table\n\n| Operation | Formula | Meaning |\n| :--- | :--- | :--- |\n| **Vector Component Form** | $\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$ | Representation of a 3D vector using unit vectors $\\hat{i}, \\hat{j}, \\hat{k}$. |\n| **Vector Addition** | $\\vec{a} + \\vec{b} = (a_x + b_x)\\hat{i} + (a_y + b_y)\\hat{j} + (a_z + b_z)\\hat{k}$ | Sum of two vectors obtained by adding corresponding components. |\n| **Linear Combination** | $\\alpha\\vec{a} + \\beta\\vec{b} = (\\alpha a_x + \\beta b_x)\\hat{i} + (\\alpha a_y + \\beta b_y)\\hat{j} + (\\alpha a_z + \\beta b_z)\\hat{k}$ | Scalar multiplication and addition of two vectors, yielding a new vector. |",
+    "keyEquations": [
+      {
+        "label": "Vector Addition",
+        "expression": "\\vec{a} + \\vec{b} = (a_x + b_x)\\hat{i} + (a_y + b_y)\\hat{j} + (a_z + b_z)\\hat{k}",
+        "meaning": "Component-wise addition of two 3D vectors."
+      },
+      {
+        "label": "Scalar Multiplication and Addition",
+        "expression": "\\alpha\\vec{a} + \\beta\\vec{b} = (\\alpha a_x + \\beta b_x)\\hat{i} + (\\alpha a_y + \\beta b_y)\\hat{j} + (\\alpha a_z + \\beta b_z)\\hat{k}",
+        "meaning": "Linear combination of two vectors scaled by non-zero scalars alpha and beta."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:00:22.345Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0042.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0042.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0042.jpg",
+    "title": "Properties of Vector Addition",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Properties of Vector Addition\n\n### (a) Commutative Law\nLet $A$ and $B$ be two points as shown in the figure below.\n\n> **Diagram Note:** A parallelogram $OACB$ is drawn with bottom edge $OB = \\vec{b}$ (directed from $O$ to $B$), left edge $OA = \\vec{a}$ (directed from $O$ to $A$), top edge $AC = \\vec{b}$, and right edge $BC = \\vec{a}$. Both diagonals $OC$ (dashed line) and $AB$ (solid line) are drawn intersecting inside the parallelogram.\n\nCompleting the parallelogram, we have:\n\n$$\\vec{OA} = \\vec{BC} = \\vec{a}$$\n$$\\vec{OB} = \\vec{AC} = \\vec{b}$$\n$$\\vec{OA} + \\vec{AC} = \\vec{OC} = \\vec{b} + \\vec{a}$$\n$$\\vec{OB} + \\vec{BC} = \\vec{OC} = \\vec{a} + \\vec{b}$$\n\nTherefore:\n$$\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}$$\n\n---\n\n### (b) Associative Law\nLet $A, B, C, D$ be four distinct points; suppose the directed segments $AB, BC, CD$ connect the points as shown below.\n\n> **Diagram Note:** A quadrilateral $ABCD$ (drawn as a rectangle) is shown with vertices labeled $A$ (top-left), $B$ (top-right), $C$ (bottom-right), and $D$ (bottom-left). Both diagonals $AC$ and $BD$ are drawn as dashed lines. The side labels in the handwritten sketch contain slight notation slips ($AC = a$ written on the top edge $AB$, $BC = b$ and $CD = c$ written along the right side $BC$, and $AC = a + b$ along the bottom edge $DC$).\n\nThen:\n$$(\\vec{a} + \\vec{b}) + \\vec{c} = \\vec{a} + (\\vec{b} + \\vec{c})$$\n\n*— addition is associative —*\n\n---\n\n## Summary Equation Table\n\n| Property | Equation | Meaning |\n| :--- | :--- | :--- |\n| **Commutative Law** | $\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}$ | The order of vector addition does not affect the resultant vector. |\n| **Parallelogram Diagonal** | $\\vec{OA} + \\vec{AC} = \\vec{OB} + \\vec{BC} = \\vec{OC}$ | Both triangular paths in parallelogram $OACB$ yield the same resultant diagonal $\\vec{OC}$. |\n| **Associative Law** | $(\\vec{a} + \\vec{b}) + \\vec{c} = \\vec{a} + (\\vec{b} + \\vec{c})$ | The grouping of three or more vectors during addition does not affect the resultant vector. |",
+    "keyEquations": [
+      {
+        "label": "Commutative Law",
+        "expression": "\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}",
+        "meaning": "Vector addition is commutative; order does not change the sum."
+      },
+      {
+        "label": "Parallelogram Vector Sum",
+        "expression": "\\vec{OA} + \\vec{AC} = \\vec{OC} = \\vec{OB} + \\vec{BC}",
+        "meaning": "Both adjacent paths in parallelogram OACB give the same resultant vector OC."
+      },
+      {
+        "label": "Associative Law",
+        "expression": "(\\vec{a} + \\vec{b}) + \\vec{c} = \\vec{a} + (\\vec{b} + \\vec{c})",
+        "meaning": "Vector addition is associative; grouping does not change the sum."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:00:24.793Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0043.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0043.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0043.jpg",
+    "title": "Position Vectors and Vector Addition",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Position Vectors and Vector Addition\n\n$$\n\\vec{PQ} + \\vec{QR} = \\vec{PR}\n$$\n\nConsider two points $A$ and $B$ as shown. Let $\\vec{OA} = \\vec{a}$ and $\\vec{OB} = \\vec{b}$ be the position vectors of $A$ and $B$.\n\nUsing the parallelogram law, with $O$ as origin:\n\n$$\n\\vec{BA} = \\vec{BO} + \\vec{OA} = -\\vec{b} + \\vec{a} = \\vec{a} - \\vec{b}\n$$\n\n$$\n\\vec{AB} = \\vec{AO} + \\vec{OB} = -\\vec{a} + \\vec{b} = \\vec{b} - \\vec{a}\n$$\n\n### Three Distinct Points\n\nNow suppose $A, B, C$ are three distinct points, with position vectors $\\vec{a}, \\vec{b}, \\vec{c}$.\n\nThen:\n- $\\vec{AB} = \\vec{b} - \\vec{a}$\n- $\\vec{BC} = \\vec{c} - \\vec{b}$\n- $\\vec{AC} = \\vec{c} - \\vec{a}$\n\n**Check:**\n\n$$\n\\vec{AB} + \\vec{BC} = (\\vec{b} - \\vec{a}) + (\\vec{c} - \\vec{b}) = \\vec{c} - \\vec{a} = \\vec{AC}\n$$\n\n- **Note:** For any distinct points $P, Q, R$:\n  $$\\therefore \\quad \\vec{PQ} + \\vec{QR} = \\vec{PR}$$\n\n## Summary Equation Table\n\n| Description | Equation | Meaning |\n| :--- | :--- | :--- |\n| Triangle Law of Vector Addition | $\\vec{PQ} + \\vec{QR} = \\vec{PR}$ | Sum of two consecutive vectors for any distinct points $P, Q, R$ |\n| Vector from $B$ to $A$ | $\\vec{BA} = \\vec{a} - \\vec{b}$ | Position vector of $A$ minus position vector of $B$ |\n| Vector from $A$ to $B$ | $\\vec{AB} = \\vec{b} - \\vec{a}$ | Position vector of $B$ minus position vector of $A$ |\n| Vector from $B$ to $C$ | $\\vec{BC} = \\vec{c} - \\vec{b}$ | Position vector of $C$ minus position vector of $B$ |\n| Vector from $A$ to $C$ | $\\vec{AC} = \\vec{c} - \\vec{a}$ | Position vector of $C$ minus position vector of $A$ |\n| Addition Check | $\\vec{AB} + \\vec{BC} = \\vec{AC}$ | Verifies $(\\vec{b} - \\vec{a}) + (\\vec{c} - \\vec{b}) = \\vec{c} - \\vec{a}$ |",
+    "keyEquations": [
+      {
+        "label": "Triangle Law of Vector Addition",
+        "expression": "\\vec{PQ} + \\vec{QR} = \\vec{PR}",
+        "meaning": "For any distinct points P, Q, and R, the sum of vectors PQ and QR equals PR."
+      },
+      {
+        "label": "Vector BA",
+        "expression": "\\vec{BA} = \\vec{BO} + \\vec{OA} = -\\vec{b} + \\vec{a} = \\vec{a} - \\vec{b}",
+        "meaning": "Displacement vector from point B to point A in terms of position vectors."
+      },
+      {
+        "label": "Vector AB",
+        "expression": "\\vec{AB} = \\vec{AO} + \\vec{OB} = -\\vec{a} + \\vec{b} = \\vec{b} - \\vec{a}",
+        "meaning": "Displacement vector from point A to point B in terms of position vectors."
+      },
+      {
+        "label": "Vector BC",
+        "expression": "\\vec{BC} = \\vec{c} - \\vec{b}",
+        "meaning": "Displacement vector from point B to point C in terms of position vectors."
+      },
+      {
+        "label": "Vector AC",
+        "expression": "\\vec{AC} = \\vec{c} - \\vec{a}",
+        "meaning": "Displacement vector from point A to point C in terms of position vectors."
+      },
+      {
+        "label": "Vector Addition Check",
+        "expression": "\\vec{AB} + \\vec{BC} = (\\vec{b} - \\vec{a}) + (\\vec{c} - \\vec{b}) = \\vec{c} - \\vec{a} = \\vec{AC}",
+        "meaning": "Algebraic verification of the triangle law using position vectors."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:00:31.815Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0041.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0041.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0041.jpg",
+    "title": "Magnitude of Vector and Vector Addition",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Magnitude of Vector and Vector Addition  ### Magnitude of Vector Let $\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$ be a non-zero vector. The magnitude of $\\vec{a}$, denoted $|\\vec{a}|$, is defined as:  $$|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}$$  ### Vector Addition Two vectors are added by either the **triangle law of vector addition** or the **parallelogram law of vector addition**.  ### The Triangle Law Consider the triangle $ABC$ such that $\\vec{AB} = \\vec{a}$ and $\\vec{BC} = \\vec{b}$.  > **Diagram Note:** A triangle $ABC$ is drawn with side $AB$ directed from $A$ to $B$ labeled $\\vec{AB} = \\vec{a}$, side $BC$ directed from $B$ to $C$ labeled $\\vec{BC} = \\vec{b}$, and the closing side $AC$ directed from $A$ to $C$ labeled $\\vec{AC}$.  **Definition:** The addition of vector $\\vec{a}$ to vector $\\vec{b}$, written $\\vec{a} + \\vec{b}$, is defined by:  $$\\vec{AB} + \\vec{BC} = \\vec{AC}$$  i.e.,  $$\\vec{a} + \\vec{b} = \\vec{AC}$$  ### Position Vector Let $O$ denote the origin and $A$ be a point. The directed line joining $O$ and $A$ is the **position vector** of point $A$, denoted $\\vec{OA} = \\vec{a}$.  > **Diagram Note:** A diagram shows an origin $O$ with a directed arrow pointing up and to the right to point $A$, labeled $\\vec{OA} = \\vec{a}$.  **NB:** When you connect a point to the origin, it is a **position vector**. When you connect two points, it is a **displacement vector**.  Clearly, in view of the definition of a negative vector:  $$\\vec{AO} = -\\vec{OA} = -\\vec{a}$$  Now, let $A$ and $B$ be two distinct points; then the vector length of triangle $OAB$ satisfies:  > **Diagram Note:** A triangle $OAB$ is shown with vertices $O$ (bottom left), $A$ (top), and $B$ (bottom right). Arrows indicate the vectors $\\vec{OA}$ (from $O$ to $A$), $\\vec{AB}$ (from $A$ to $B$), and $\\vec{OB}$ (from $O$ to $B$).  $$\\vec{OA} + \\vec{AB} = \\vec{OB}$$  ## Summary Equation Table  | Concept | Formula / Equation | Meaning | | :--- | :--- | :--- | | Magnitude of a 3D Vector | $|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}$ | Length of vector $\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$ | | Triangle Law of Vector Addition | $\\vec{AB} + \\vec{BC} = \\vec{AC}$ | Sum of two consecutive vectors equals the closing vector | | Negative Position Vector | $\\vec{AO} = -\\vec{OA} = -\\vec{a}$ | Reversing direction negates the vector | | Triangle $OAB$ Relation | $\\vec{OA} + \\vec{AB} = \\vec{OB}$ | Sum of position vector $\\vec{OA}$ and displacement vector $\\vec{AB}$ |",
+    "keyEquations": [
+      {
+        "label": "Magnitude of a Vector",
+        "expression": "|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}",
+        "meaning": "Length of a non-zero 3D vector with components a_x, a_y, and a_z"
+      },
+      {
+        "label": "Triangle Law of Vector Addition",
+        "expression": "\\vec{AB} + \\vec{BC} = \\vec{AC}",
+        "meaning": "Resultant of adding vector a and vector b in triangle ABC"
+      },
+      {
+        "label": "Negative Position Vector",
+        "expression": "\\vec{AO} = -\\vec{OA} = -\\vec{a}",
+        "meaning": "Vector directed from point A to the origin O is the negative of the position vector of A"
+      },
+      {
+        "label": "Position and Displacement Relation",
+        "expression": "\\vec{OA} + \\vec{AB} = \\vec{OB}",
+        "meaning": "Triangle law applied to origin O and two distinct points A and B"
+      }
+    ],
+    "updatedAt": "2026-12-24T21:00:33.186Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/CHM101/IMG-20261205-WA0036.jpg": {
+    "filePath": "/uploads/CHM101/IMG-20261205-WA0036.jpg",
+    "courseCode": "CHM101",
+    "originalFileName": "IMG-20261205-WA0036.jpg",
+    "title": "CHM 101 Timetable for 2026/2027 Academic Session",
+    "topic": "Timetable",
+    "slideType": "timetable",
+    "isHandwritten": false,
+    "markdown": "## DEPARTMENT OF CHEMISTRY, OBAFEMI AWOLOWO UNIVERSITY\n\n### CHM 101 TIMETABLE FOR 2026/2027 ACADEMIC SESSION\n\n| DAY | MONDAY | TUESDAY | WEDNESDAY | THURSDAY | THURSDAY |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **TTIME** | 4-5 PM | 1-2 PM | 2-3 PM | 12-1 PM | 2-3 PM |\n| **VENUE** | 1<br>TELEPRESENCE | 2 GROUP A<br>1000 SLT | 1<br>TELEPRESENCE | 2 GROUP B<br>1000 SLT | 1<br>TELEPRESENCE |\n\n---\n\n### Venue Details\n\n**VENUE 1: OAU TELEPRESENCE (ONLINE). (MONDAY, WEDNESDAY AND THURSDAY)**  \nALL THE STUDENTS ATTEND THE CLASS TOGETHER  \n**GO TO:** https://telepresence-lectures.github.io/telepresence/  \nSELECT CHM 101 AND ENJOY YOUR CLASS\n\n**VENUE 2: 1000 Science Lecture Theatre (1000 SLT) (ON-GROUND) (TUESDAY AND THURSDAY)**\n\n### Distribution for the On-Ground Classes\n\n* **GROUP A:** All Departments in the Faculties of Pharmacy, Technology, and Computing Science and Technology; all Departments in the College of Health Sciences\n* **GROUP B:** All Departments in the Faculties of Science, Agricultural Science, EDM, and Education\n\n---\n\n### Important Dates & Notices\n\n* **PS:** LECTURES START ON MONDAY, NOVEMBER 16$^{\\text{TH}}$.\n* The mid-semester examination for the 2026/2027 session will take place between Jan. 4$^{\\text{th}}$ and Jan. 9$^{\\text{th}}$, 2027.\n\n**Signed:**  \n*Adenuga*  \n**Adenuga A. A (Ph.D.) Coordinator**\n\n---\n\n## Key Takeaway Table\n\n| Item | Details |\n| :--- | :--- |\n| **Course** | CHM 101 (2026/2027 Academic Session) |\n| **Online Venue** | Venue 1: OAU Telepresence (Mon 4-5 PM, Wed 2-3 PM, Thu 2-3 PM) |\n| **On-Ground Venue** | Venue 2: 1000 SLT (Tue 1-2 PM Group A, Thu 12-1 PM Group B) |\n| **Lectures Start** | Monday, November 16$^{\\text{th}}$ |\n| **Mid-Semester Exam** | January 4$^{\\text{th}}$ - January 9$^{\\text{th}}$, 2027 |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:00:35.663Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/CHM101/IMG-20261205-WA0033.jpg": {
+    "filePath": "/uploads/CHM101/IMG-20261205-WA0033.jpg",
+    "courseCode": "CHM101",
+    "originalFileName": "IMG-20261205-WA0033.jpg",
+    "title": "Telepresence Live Lecture Portal - CHM 102 Introductory Chemistry 2",
+    "topic": "Lecture Portal Screenshot",
+    "slideType": "portal_screenshot",
+    "isHandwritten": false,
+    "markdown": "## TELEPRESENCE LIVE LECTURE PORTAL  **Institution:** Obafemi Awolowo University (OAU)  **Portal URL:** `...ice-lectures.github.io`  **Partner Badge:** OAK-PARK  ### Course Information **CHM 102 — Introductory Chemistry 2**  > **Status Note:** The embedded Zoom live stream window currently displays the message: *\"The host will be right back\"*. No lecture slides or board content are visible in this screenshot.  ## Key Takeaway Table | Field | Details | | :--- | :--- | | **Platform** | Telepresence Live Lecture Portal (Zoom) | | **Course Code** | CHM 102 | | **Course Title** | Introductory Chemistry 2 | | **Stream Status** | The host will be right back | | **Time Captured** | 16:48 |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:00:50.650Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0048.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0048.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0048.jpg",
+    "title": "Gases: Structure and Properties",
+    "topic": "States of Matter",
+    "slideType": "typed_slide",
+    "isHandwritten": false,
+    "markdown": "## Gases: structure and properties\n\n* Particles are widely separated relative to their size.\n* They move rapidly and randomly, colliding with each other and container walls.\n* Gases have no fixed shape or volume; they fill their container.\n* They are readily compressed because there is much empty space between particles.\n* Gas pressure results from particle collisions with container walls.\n\n### Example\nAir in a syringe can be compressed by pushing the plunger.\n\n---\n\n### Gases: *No fixed shape, no fixed volume*\n\n> **Diagram Note:** A 3D cubic container illustrates gas particles (blue spheres) positioned very far apart from one another, moving rapidly and randomly in all directions (indicated by short motion arrows). Below it is a photograph of white clouds/vapour representing gases in nature.\n\n| Feature | Description |\n| :--- | :--- |\n| **Particle Arrangement** | Very far apart |\n| **Spacing** | Large |\n| **Motion** | Rapid, random motion |\n| **Examples** | Oxygen, carbon dioxide, water vapour |\n\n### Key Properties\n* $\\checkmark$ No definite shape or volume (fills container)\n* $\\checkmark$ Very low density\n* $\\checkmark$ Highly compressible\n\n---\n\n## Key Takeaway Table\n\n| Concept | Summary |\n| :--- | :--- |\n| **Shape & Volume** | No fixed shape or volume; completely fills its container. |\n| **Compressibility** | Easily compressed due to large empty spaces between particles. |\n| **Gas Pressure** | Caused by rapid, random collisions of particles with container walls. |\n| **Density** | Very low density compared to solids and liquids. |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:01:01.291Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0045.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0045.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0045.jpg",
+    "title": "Negative and Zero Vector",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Negative and Zero Vector\n\n### 1) Vector $\\vec{BA}$\n\n> **Diagram Note:** Two points in space are labeled: $A$ (bottom left) and $B$ (top right). A double-headed arrow connects them, with the arrow from $B$ toward $A$ explicitly labeled $\\vec{BA}$.\n\nHere is the vector from $B$ to $A$, drawn from $B$ toward $A$, labeled $\\vec{BA}$. Clearly:\n\n$$\\vec{AB} = -\\vec{BA}$$\n\n$$\\vec{AB} + \\vec{BA} = \\vec{0}$$\n\n---\n\n### 2) Zero (Null) Vector when $A \\to B$\n\nAgain, let $A$ and $B$ be two points in space and suppose point $A$ approaches point $B$. When point $A$ reaches point $B$, we have $\\vec{BB}$.\n\n> **Diagram Note:** A diagram shows a movable point $A$ (bottom left) approaching a fixed point $B$ (not movable, top right). To the right is a pentagon-like closed figure with vertices labeled $B$ (middle right), $D$ (bottom right), and edge $EA$ at the bottom.\n\n- When $A$ reaches $B \\implies \\vec{BB} = \\vec{0}$ (zero vector).\n- $\\vec{BB}$ is a **Zero (Null) vector**.\n\n**Definition:** A zero vector is a vector that has a magnitude of zero with an undefined direction.\n\n---\n\n### 3) Key Properties\n\n- $\\vec{AB} = -\\vec{BA}$\n- $\\vec{AB} + \\vec{BA} = \\vec{0}$\n- $\\vec{AB} + \\vec{BC} + \\vec{CA} = \\vec{AC} + \\vec{CA} = \\vec{AA} = \\vec{0}$\n- $\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DE} + \\vec{EA} = \\vec{AC} + \\vec{DE} + \\vec{EA}$ *(note: written as shown in the original slide)*\n- $\\vec{AD} + \\vec{DE} + \\vec{EA} = \\vec{AE} + \\vec{EA} = \\vec{AA} = \\vec{0}$\n\n> **Diagram Note:** A closed pentagonal path with vertices labeled $A$ (bottom left/movable), $B$ (top right), $C$ (middle right), $D$ (bottom left), and $E$ (far left), showing directed edges $\\vec{AB}$, $\\vec{CD}$, $\\vec{DE}$, and $\\vec{EA}$ forming a cycle.\n\n**Closed path:** From $A \\to B \\to C \\to D \\to E \\to A = \\vec{AA} = \\vec{0}$\n\n> **Note:** The zero vector has zero length, no direction. It results whenever a path returns to its starting point.\n\n---\n\n## Summary Equation Table\n\n| Concept / Property | Equation | Meaning |\n| :--- | :--- | :--- |\n| Negative Vector | $\\vec{AB} = -\\vec{BA}$ | Reversing the direction of a vector negates it. |\n| Sum of Opposite Vectors | $\\vec{AB} + \\vec{BA} = \\vec{0}$ | A vector added to its negative yields the zero vector. |\n| Zero Vector (Coincident Points) | $\\vec{BB} = \\vec{AA} = \\vec{0}$ | Vector from a point to itself has zero magnitude and undefined direction. |\n| Closed Triangle Path | $\\vec{AB} + \\vec{BC} + \\vec{CA} = \\vec{0}$ | Sum of vectors forming a closed triangle is zero. |\n| Closed Polygon Path | $\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DE} + \\vec{EA} = \\vec{0}$ | Any closed path returning to its starting point sums to the zero vector. |",
+    "keyEquations": [
+      {
+        "label": "Negative Vector",
+        "expression": "\\vec{AB} = -\\vec{BA}",
+        "meaning": "Reversing the direction of a vector negates it."
+      },
+      {
+        "label": "Sum of Opposite Vectors",
+        "expression": "\\vec{AB} + \\vec{BA} = \\vec{0}",
+        "meaning": "Adding a vector to its negative produces the zero vector."
+      },
+      {
+        "label": "Zero Vector",
+        "expression": "\\vec{BB} = \\vec{AA} = \\vec{0}",
+        "meaning": "A vector with zero magnitude and undefined direction when initial and terminal points coincide."
+      },
+      {
+        "label": "Closed Triangle Path",
+        "expression": "\\vec{AB} + \\vec{BC} + \\vec{CA} = \\vec{0}",
+        "meaning": "The sum of vectors forming a closed three-sided path is the zero vector."
+      },
+      {
+        "label": "Closed Polygon Path",
+        "expression": "\\vec{AD} + \\vec{DE} + \\vec{EA} = \\vec{AA} = \\vec{0}",
+        "meaning": "Any closed path returning to its starting point results in the zero vector."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:03.830Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0044.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0044.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0044.jpg",
+    "title": "Worked Examples: Vector Magnitude, Unit Vector, Direction Cosines, and Subtraction",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Worked Examples  ### Question 1 **Problem:** Given that $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 5\\hat{k}$. Find: (a) The modulus / magnitude of $\\vec{a}$ (b) The unit vector of $\\vec{a}$ (c) The direction cosines of $\\vec{a}$  **Solution:**  #### (a) Modulus / Magnitude of $\\vec{a}$ Given: $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 5\\hat{k}$ $$|\\vec{a}| = \\sqrt{2^2 + (-3)^2 + 5^2}$$ $$|\\vec{a}| = \\sqrt{4 + 9 + 25}$$ $$|\\vec{a}| = \\sqrt{38} \\text{ units}$$  #### (b) Unit Vector of $\\vec{a}$ $$\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|} = \\frac{2\\hat{i} - 3\\hat{j} + 5\\hat{k}}{\\sqrt{38}}$$  #### (c) Direction Cosines of $\\vec{a}$ - $\\cos \\alpha = \\frac{a_x}{|\\vec{a}|} = \\frac{2}{\\sqrt{38}}$ *(note written as $\\alpha_x |a| = \\frac{2}{\\sqrt{38}} = \\sqrt{38}$ in the original script)* - $\\cos \\beta = \\frac{a_y}{|\\vec{a}|} = \\frac{-3}{\\sqrt{38}}$ *(note written as $\\alpha_y |a| = -3 =$ in the original script)* - $\\cos \\gamma = \\frac{a_z}{|\\vec{a}|} = \\frac{5}{\\sqrt{38}}$ *(note written as $\\alpha_z |a| = \\frac{5}{\\sqrt{38}}$ in the original script)*  > **NB:** The direction cosines satisfy the identity: > $$\\cos^2 \\alpha + \\cos^2 \\beta + \\cos^2 \\gamma = 1$$  ---  ### Question 2 **Problem:** Show that $\\vec{PQ} - \\vec{RQ} = \\vec{PR}$.  **Solution:** $$\\vec{PQ} - \\vec{RQ} = \\vec{PQ} - (-\\vec{QR})$$ $$= \\vec{PQ} + \\vec{QR} = \\vec{PR} \\quad \\checkmark$$  ---  ## Summary Equation Table  | Concept / Quantity | Formula / Equation | Meaning | | :--- | :--- | :--- | | **Magnitude (Modulus)** | $|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}$ | Length or size of vector $\\vec{a}$ | | **Unit Vector** | $\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$ | Vector of magnitude $1$ in the direction of $\\vec{a}$ | | **Direction Cosines** | $\\cos \\alpha = \\frac{a_x}{|\\vec{a}|}, \\cos \\beta = \\frac{a_y}{|\\vec{a}|}, \\cos \\gamma = \\frac{a_z}{|\\vec{a}|}$ | Cosines of the angles $\\vec{a}$ makes with the $x, y, z$ axes | | **Direction Cosine Identity** | $\\cos^2 \\alpha + \\cos^2 \\beta + \\cos^2 \\gamma = 1$ | Fundamental sum-of-squares identity for direction cosines | | **Negative Vector** | $-\\vec{RQ} = \\vec{QR}$ | Reversing the direction of a vector negates it | | **Triangle Law of Addition** | $\\vec{PQ} + \\vec{QR} = \\vec{PR}$ | Resultant of two consecutive vectors |",
+    "keyEquations": [
+      {
+        "label": "Magnitude of a Vector",
+        "expression": "|\\vec{a}| = \\sqrt{2^2 + (-3)^2 + 5^2} = \\sqrt{38}",
+        "meaning": "Modulus or length of vector a = 2i - 3j + 5k."
+      },
+      {
+        "label": "Unit Vector",
+        "expression": "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|} = \\frac{2\\hat{i} - 3\\hat{j} + 5\\hat{k}}{\\sqrt{38}}",
+        "meaning": "Unit vector pointing in the direction of vector a."
+      },
+      {
+        "label": "Direction Cosines Identity",
+        "expression": "\\cos^2 \\alpha + \\cos^2 \\beta + \\cos^2 \\gamma = 1",
+        "meaning": "The sum of the squares of the direction cosines of any vector equals 1."
+      },
+      {
+        "label": "Vector Subtraction Proof",
+        "expression": "\\vec{PQ} - \\vec{RQ} = \\vec{PQ} - (-\\vec{QR}) = \\vec{PQ} + \\vec{QR} = \\vec{PR}",
+        "meaning": "Demonstrates vector subtraction using negative vectors and the triangle law of vector addition."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:07.522Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0046.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0046.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0046.jpg",
+    "title": "Unit Vector, Equal Vector, and Component of Vectors",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Unit Vector, Equal Vector, Component of Vectors\n\n### 1. Unit Vector\nA **unit vector** is a vector that has a magnitude of $1$.\n\n**Note:** All non-zero vectors can be converted to unit vectors.\n\nLet $\\vec{a}$ be a non-zero vector; the unit vector of $\\vec{a}$ is denoted $\\hat{a}$, and has the definition:\n$$\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$$\nwhere $|\\vec{a}|$ is the magnitude of $\\vec{a}$.\n\n---\n\n### 2. Equal Vector\nTwo vectors are said to be **equal** if and only if (iff) they have the same magnitude and direction.\n\n---\n\n### 3. Component of Vectors\nLet $\\hat{i}, \\hat{j}, \\hat{k}$ denote unit vectors along the $x$-axis, $y$-axis, and $z$-axis respectively.\n\nIf a vector $\\vec{a}$ makes angles $(\\alpha, \\beta, \\gamma)$ with respect to the $x, y, z$-axes, the vector $\\vec{a}$ can be resolved along the $x, y, z$-axes.\n\n> **Diagram Note:** A 3D Cartesian coordinate system with axes labeled $x$ (right), $y$ (forward-left), and $z$ (upward). A vector arrow $\\vec{a}$ originates from the origin into the first octant, with projection lines dropped to the axes. Angles $\\alpha$, $\\beta$, and $\\gamma$ are indicated between the vector and the coordinate axes.\n\nThe components of $\\vec{a}$ along the three axes are:\n- **Component in $x$-axis:** $a_x = |\\vec{a}| \\cos \\alpha$\n- **Component in $y$-axis:** $a_y = |\\vec{a}| \\cos \\beta$\n- **Component in $z$-axis:** $a_z = |\\vec{a}| \\cos \\gamma$\n\nTherefore:\n$$\\vec{a} = (|\\vec{a}| \\cos \\alpha)\\hat{i} + (|\\vec{a}| \\cos \\beta)\\hat{j} + (|\\vec{a}| \\cos \\gamma)\\hat{k}$$\n$$\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$$\n\n## Summary Equation Table\n\n| Concept | Equation | Meaning |\n| :--- | :--- | :--- |\n| Unit Vector | $\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$ | Vector of magnitude $1$ in the direction of $\\vec{a}$ |\n| $x$-Component | $a_x = |\\vec{a}| \\cos \\alpha$ | Scalar projection of $\\vec{a}$ onto the $x$-axis |\n| $y$-Component | $a_y = |\\vec{a}| \\cos \\beta$ | Scalar projection of $\\vec{a}$ onto the $y$-axis |\n| $z$-Component | $a_z = |\\vec{a}| \\cos \\gamma$ | Scalar projection of $\\vec{a}$ onto the $z$-axis |\n| Vector Resolution | $\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$ | Representation of $\\vec{a}$ in terms of unit vectors $\\hat{i}, \\hat{j}, \\hat{k}$ |",
+    "keyEquations": [
+      {
+        "label": "Unit Vector",
+        "expression": "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}",
+        "meaning": "Unit vector in the direction of non-zero vector a"
+      },
+      {
+        "label": "x-Component",
+        "expression": "a_x = |\\vec{a}| \\cos \\alpha",
+        "meaning": "Component of vector a along the x-axis"
+      },
+      {
+        "label": "y-Component",
+        "expression": "a_y = |\\vec{a}| \\cos \\beta",
+        "meaning": "Component of vector a along the y-axis"
+      },
+      {
+        "label": "z-Component",
+        "expression": "a_z = |\\vec{a}| \\cos \\gamma",
+        "meaning": "Component of vector a along the z-axis"
+      },
+      {
+        "label": "Component Form of Vector",
+        "expression": "\\vec{a} = (|\\vec{a}| \\cos \\alpha)\\hat{i} + (|\\vec{a}| \\cos \\beta)\\hat{j} + (|\\vec{a}| \\cos \\gamma)\\hat{k} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}",
+        "meaning": "Resolution of vector a along the x, y, and z axes"
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:09.563Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0050.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0050.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0050.jpg",
+    "title": "Directed Line Segments and Opposite Vectors",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Directed Line Segments and Opposite Vectors\n\nSuppose $A$ and $B$ are two distinct points in space; the directed line joining $A$ and $B$ is the vector $\\vec{AB}$.\n\n> **Diagram Note:** A directed line segment starting at point $A$ (lower left) and ending at point $B$ (upper right), with an arrow pointing from $A$ toward $B$. It is labeled **Vector $\\vec{AB}$**.\n\nIf we decide to connect point $B$ and $A$ by a directed line, we have vector $\\vec{BA}$.\n\n> **Diagram Note:** A directed line segment starting at point $B$ (lower left) and ending at point $A$ (upper right), with an arrow pointing from $B$ toward $A$. It is labeled **$\\vec{BA}$**.\n\nClearly:\n\n$$\\vec{AB} = -\\vec{BA}$$\n\n$$\\vec{AB} + \\vec{BA} = 0$$\n\n## Summary Equation Table\n\n| Concept | Equation | Meaning |\n| --- | --- | --- |\n| Opposite Vectors | $\\vec{AB} = -\\vec{BA}$ | Reversing the direction of a vector negates it. |\n| Sum of Opposite Vectors | $\\vec{AB} + \\vec{BA} = 0$ | A vector added to its opposite equals the zero vector. |",
+    "keyEquations": [
+      {
+        "label": "Opposite Vectors",
+        "expression": "\\vec{AB} = -\\vec{BA}",
+        "meaning": "Reversing the direction of a directed line segment negates the vector."
+      },
+      {
+        "label": "Sum of Opposite Vectors",
+        "expression": "\\vec{AB} + \\vec{BA} = 0",
+        "meaning": "Adding a vector to its opposite results in the zero vector."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:33.173Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0053.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0053.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0053.jpg",
+    "title": "Unit Vectors, Equal Vectors, and Components of Vectors",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Unit Vector\nLet $\\vec{a}$ be a null zero vector *(note: in standard mathematical convention, this refers to a non-zero vector)*. The unit vector of $\\vec{a}$ is denoted $\\hat{a}$, and has the definition:\n$$\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$$\nwhere $|\\vec{a}|$ is the magnitude of $\\vec{a}$.\n\n## Equal Vector\nTwo vectors are said to be equal if and only if they have the same magnitude and direction.\n\n## Component of Vectors\nLet $\\hat{i}$, $\\hat{j}$, and $\\hat{k}$ denote unit vectors along the $x$-axis, $y$-axis, and $z$-axis respectively. If a vector $\\vec{a}$ makes angles $\\alpha$, $\\beta$, and $\\gamma$ with respect to the $x$, $y$, and $z$ axes, a vector can be resolved along the $x$, $y$, and $z$ axes.\n\n> **Diagram Note:** A three-dimensional Cartesian coordinate system is shown with origin $O$ and mutually perpendicular dashed axes labeled $x$ (pointing right), $y$ (pointing down-left), and $z$ (pointing vertically upward). A vector $\\vec{a}$ extends from the origin $O$ into the first octant (up and to the right). Curved arcs indicate the direction angles made by $\\vec{a}$ with each coordinate axis: $\\alpha$ is the angle between $\\vec{a}$ and the $x$-axis, $\\beta$ is the angle between $\\vec{a}$ and the $y$-axis, and $\\gamma$ is the angle between $\\vec{a}$ and the $z$-axis.\n\n## Summary Equation Table\n| Concept | Equation / Notation | Description |\n| :--- | :--- | :--- |\n| Unit Vector | $\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$ | Unit vector in the direction of $\\vec{a}$ |\n| Magnitude | $|\\vec{a}|$ | Length or magnitude of vector $\\vec{a}$ |\n| Coordinate Unit Vectors | $\\hat{i}, \\hat{j}, \\hat{k}$ | Unit vectors along the $x$, $y$, and $z$ axes |\n| Direction Angles | $\\alpha, \\beta, \\gamma$ | Angles between $\\vec{a}$ and the $x$, $y$, and $z$ axes |",
+    "keyEquations": [
+      {
+        "label": "Unit Vector",
+        "expression": "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}",
+        "meaning": "Definition of the unit vector in the direction of vector a, where |a| is the magnitude of a."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:36.394Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0052.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0052.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0052.jpg",
+    "title": "Components of a Vector in Three Dimensions (Direction Cosines)",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Components of a Vector in Three Dimensions\n\nGiven a vector $\\vec{a}$ in three-dimensional space making angles $\\alpha$, $\\beta$, and $\\gamma$ with the positive $x$-, $y$-, and $z$-axes respectively:\n\n- **The component of $\\vec{a}$ in the $x$-axis is:**\n  $$a_x = |\\vec{a}|\\cos\\alpha$$\n\n- **The component of $\\vec{a}$ in the $y$-axis is:**\n  $$a_y = |\\vec{a}|\\cos\\beta$$\n\n- **The component of $\\vec{a}$ in the $z$-axis is:**\n  $$a_z = |\\vec{a}|\\cos\\gamma$$\n\n> **Diagram Note:** A three-dimensional rectangular coordinate system is sketched with dashed axes labeled $x$ (pointing right), $y$ (pointing down-left), and $z$ (pointing vertically upward). A solid vector arrow $\\vec{a}$ originates from the origin and extends upward and to the right. Arcs mark the direction angles between $\\vec{a}$ and each positive coordinate axis: $\\alpha$ with the $x$-axis, $\\beta$ with the $y$-axis, and $\\gamma$ with the $z$-axis.\n\n### Vector Representation in Terms of Components\n\nExpressing $\\vec{a}$ in terms of the standard unit vectors $\\hat{i}$, $\\hat{j}$, and $\\hat{k}$:\n\n$$\\vec{a} = (|\\vec{a}|\\cos\\alpha)\\hat{i} + (|\\vec{a}|\\cos\\beta)\\hat{j} + (|\\vec{a}|\\cos\\gamma)\\hat{k}$$\n\n$$\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$$\n\n## Summary Equation Table\n\n| Label | Expression | Meaning |\n| :--- | :--- | :--- |\n| $x$-component | $a_x = |\\vec{a}|\\cos\\alpha$ | Projection of $\\vec{a}$ onto the $x$-axis |\n| $y$-component | $a_y = |\\vec{a}|\\cos\\beta$ | Projection of $\\vec{a}$ onto the $y$-axis |\n| $z$-component | $a_z = |\\vec{a}|\\cos\\gamma$ | Projection of $\\vec{a}$ onto the $z$-axis |\n| Vector (direction cosines) | $\\vec{a} = (|\\vec{a}|\\cos\\alpha)\\hat{i} + (|\\vec{a}|\\cos\\beta)\\hat{j} + (|\\vec{a}|\\cos\\gamma)\\hat{k}$ | Vector expressed using magnitude and direction angles |\n| Vector (component form) | $\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$ | Vector expressed using scalar components and unit vectors |",
+    "keyEquations": [
+      {
+        "label": "x-component",
+        "expression": "a_x = |\\vec{a}|\\cos\\alpha",
+        "meaning": "Component of vector a along the x-axis"
+      },
+      {
+        "label": "y-component",
+        "expression": "a_y = |\\vec{a}|\\cos\\beta",
+        "meaning": "Component of vector a along the y-axis"
+      },
+      {
+        "label": "z-component",
+        "expression": "a_z = |\\vec{a}|\\cos\\gamma",
+        "meaning": "Component of vector a along the z-axis"
+      },
+      {
+        "label": "Vector in direction cosine form",
+        "expression": "\\vec{a} = (|\\vec{a}|\\cos\\alpha)\\hat{i} + (|\\vec{a}|\\cos\\beta)\\hat{j} + (|\\vec{a}|\\cos\\gamma)\\hat{k}",
+        "meaning": "3D vector expressed in terms of its magnitude and direction angles"
+      },
+      {
+        "label": "Vector in component form",
+        "expression": "\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}",
+        "meaning": "3D vector expressed in terms of its scalar components and unit vectors"
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:43.276Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0057.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0057.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0057.jpg",
+    "title": "Zero (Null) Vectors, Closed Vector Loops, and Unit Vectors",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Zero (Null) Vector\n\nAgain, let $A$ and $B$ be two points in space and suppose $A$ approaches point $B$. When point $A$ reaches point $B$, we have vector $\\vec{BB}$.\n\nVector $\\vec{BB}$ is a **zero** or **null vector**. A zero vector is a vector that has a magnitude of zero with an undefined direction.\n\n### Examples of Zero Vectors\n\n1. **Two-point closed path:**\n   $$\\vec{AB} + \\vec{BA} = \\vec{AA} = \\vec{0}$$\n\n2. **Three-point closed path (triangle):**\n   $$\\begin{aligned}\n   \\vec{AB} + \\vec{BC} + \\vec{CA} &= \\vec{AC} + \\vec{CA} \\\\\n   &= \\vec{AA} = \\vec{0}\n   \\end{aligned}$$\n\n3. **Five-point closed path (pentagon):**\n   $$\\begin{aligned}\n   \\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DE} + \\vec{EA} &= \\vec{AC} + \\vec{CD} + \\vec{DE} + \\vec{EA} \\\\\n   &= \\vec{AD} + \\vec{DE} + \\vec{EA} \\\\\n   &= \\vec{AE} + \\vec{EA} \\\\\n   &= \\vec{AA} = \\vec{0}\n   \\end{aligned}$$\n\n---\n\n## Unit Vector\n\nA **unit vector** is a vector that has a magnitude of $1$.\n\n> **Note:** All non-zero vectors can be converted to a unit vector.\n\n---\n\n## Summary Equation Table\n\n| Concept / Law | Equation | Description |\n| :--- | :--- | :--- |\n| Zero (Null) Vector | $\\vec{BB} = \\vec{0}$ | Vector with zero magnitude and undefined direction |\n| Opposite Vector Sum | $\\vec{AB} + \\vec{BA} = \\vec{AA} = \\vec{0}$ | Sum of a vector and its reverse is the zero vector |\n| Triangle Loop Sum | $\\vec{AB} + \\vec{BC} + \\vec{CA} = \\vec{AA} = \\vec{0}$ | Closed loop of three vectors sums to the zero vector |\n| Polygon Loop Sum | $\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DE} + \\vec{EA} = \\vec{0}$ | Closed loop of five vectors sums to the zero vector |\n| Unit Vector Definition | $|\\hat{u}| = 1$ | A vector whose magnitude is equal to $1$ |",
+    "keyEquations": [
+      {
+        "label": "Opposite Vector Sum",
+        "expression": "\\vec{AB} + \\vec{BA} = \\vec{0}",
+        "meaning": "The sum of a vector from A to B and its opposite from B to A equals the zero vector."
+      },
+      {
+        "label": "Three-Vector Closed Loop",
+        "expression": "\\vec{AB} + \\vec{BC} + \\vec{CA} = \\vec{AC} + \\vec{CA} = \\vec{AA}",
+        "meaning": "Three vectors forming a closed triangle sum to the zero vector."
+      },
+      {
+        "label": "Five-Vector Closed Loop",
+        "expression": "\\vec{AB} + \\vec{BC} + \\vec{CD} + \\vec{DE} + \\vec{EA} = \\vec{AA} = \\vec{0}",
+        "meaning": "Five vectors forming a closed polygon sum sequentially to the zero vector."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:01:49.080Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0051.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0051.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0051.jpg",
+    "title": "Associative Law, Component Addition, and Scalar Multiplication of Vectors",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## 1. Associative Law of Vector Addition\n\nFrom the vector polygon relationship:\n$$\\vec{AB} + \\vec{BD} = \\vec{AD} = \\vec{AC} + \\vec{CD}$$\n\nTherefore:\n$$\\vec{a} + (\\vec{b} + \\vec{c}) = \\vec{AB} = (\\vec{a} + \\vec{b}) + \\vec{c}$$\n$$\\vec{a} + (\\vec{b} + \\vec{c}) = (\\vec{a} + \\vec{b}) + \\vec{c}$$\n\n---\n\n## 2. Vector Addition in Component Form\n\nGiven that $\\vec{a}$ and $\\vec{b}$ are vectors such that:\n$$\\vec{a} = a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}$$\n$$\\vec{b} = b_x\\hat{i} + b_y\\hat{j} + b_z\\hat{k}$$\n\nTheir sum is given by:\n$$\\vec{a} + \\vec{b} = (a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}) + (b_x\\hat{i} + b_y\\hat{j} + b_z\\hat{k})$$\n$$\\vec{a} + \\vec{b} = (a_x + b_x)\\hat{i} + (a_y + b_y)\\hat{j} + (a_z + b_z)\\hat{k}$$\n\n---\n\n## 3. Scalar Multiplication of Vectors\n\nLet $\\vec{a}, \\vec{b}$ be vectors. Given the vectors $\\vec{a}, \\vec{b}$ and the scalars $\\alpha, \\beta \\in \\mathbb{R}$ where $\\alpha \\neq 0$ and $\\beta \\neq 0$, the vector $\\alpha\\vec{a} \\pm \\beta\\vec{b}$ is:\n\n$$\\alpha\\vec{a} + \\beta\\vec{b} = \\alpha(a_x\\hat{i} + a_y\\hat{j} + a_z\\hat{k}) + \\beta(b_x\\hat{i} + b_y\\hat{j} + b_z\\hat{k})$$\n$$= (\\alpha a_x\\hat{i} + \\alpha a_y\\hat{j} + \\alpha a_z\\hat{k}) + (\\beta b_x\\hat{i} + \\beta b_y\\hat{j} + \\beta b_z\\hat{k})$$\n\n$$\\therefore \\alpha\\vec{a} + \\beta\\vec{b} = (\\alpha a_x + \\beta b_x)\\hat{i} + (\\alpha a_y + \\beta b_y)\\hat{j} + (\\alpha a_z + \\beta b_z)\\hat{k}$$\n\n---\n\n## Summary Equation Table\n\n| Concept | Equation | Meaning |\n| :--- | :--- | :--- |\n| Associative Law | $\\vec{a} + (\\vec{b} + \\vec{c}) = (\\vec{a} + \\vec{b}) + \\vec{c}$ | Grouping of vector addition does not affect the resultant vector. |\n| Component Form Addition | $\\vec{a} + \\vec{b} = (a_x + b_x)\\hat{i} + (a_y + b_y)\\hat{j} + (a_z + b_z)\\hat{k}$ | Vectors are added by summing their corresponding $\\hat{i}, \\hat{j}, \\hat{k}$ components. |\n| Linear Combination / Scalar Multiplication | $\\alpha\\vec{a} + \\beta\\vec{b} = (\\alpha a_x + \\beta b_x)\\hat{i} + (\\alpha a_y + \\beta b_y)\\hat{j} + (\\alpha a_z + \\beta b_z)\\hat{k}$ | Each scalar multiplies all components of its respective vector before addition. |",
+    "keyEquations": [
+      {
+        "label": "Associative Law of Vector Addition",
+        "expression": "\\vec{a} + (\\vec{b} + \\vec{c}) = (\\vec{a} + \\vec{b}) + \\vec{c}",
+        "meaning": "The grouping of vectors in addition does not change the resultant vector."
+      },
+      {
+        "label": "Vector Addition in Component Form",
+        "expression": "\\vec{a} + \\vec{b} = (a_x + b_x)\\hat{i} + (a_y + b_y)\\hat{j} + (a_z + b_z)\\hat{k}",
+        "meaning": "Sum of two 3D vectors in terms of their unit vector components."
+      },
+      {
+        "label": "Scalar Multiplication and Linear Combination",
+        "expression": "\\alpha\\vec{a} + \\beta\\vec{b} = (\\alpha a_x + \\beta b_x)\\hat{i} + (\\alpha a_y + \\beta b_y)\\hat{j} + (\\alpha a_z + \\beta b_z)\\hat{k}",
+        "meaning": "Linear combination of two vectors scaled by non-zero real scalars alpha and beta."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:02:09.045Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0065.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0065.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0065.jpg",
+    "title": "MTH 103: Introduction to Vectors and Scalars",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "# MTH 103\n\n## Vector\n\n### Left Column\n\n**Vector:** A vector is any physical quantity that is characterised by both **magnitude** and **direction**.\n\n**Example:**\n1. Force\n2. Displacement\n\n> **Note:** A vector is generally denoted by a small or capital letter of the alphabet with a superposed arrow:\n> $$\n> \\vec{a}, \\vec{g}, \\vec{B}, \\vec{Z}\n> $$\n\n---\n\n### Right Column\n\n**Scalar:** A scalar is a physical quantity that has **magnitude only**.\n\n**Example:**\n1. Mass\n2. Length\n3. Distance, etc.\n\n### Geometric Representation\n\nGeometrically, a vector is represented by a **directed line segment**. The length of the line indicates the **magnitude** of the vector, while the arrow shows the **direction**.\n\n---\n\n## Key Takeaway Table\n\n| Quantity Type | Definition | Notation / Representation | Examples |\n| :--- | :--- | :--- | :--- |\n| **Vector** | Physical quantity with both magnitude and direction | Letters with arrows: $\\vec{a}, \\vec{g}, \\vec{B}, \\vec{Z}$; directed line segment | Force, Displacement |\n| **Scalar** | Physical quantity with magnitude only | Ordinary numerical values/letters | Mass, Length, Distance |",
+    "keyEquations": [
+      {
+        "label": "Vector Notation",
+        "expression": "\\vec{a}, \\vec{g}, \\vec{B}, \\vec{Z}",
+        "meaning": "Vectors are denoted by small or capital letters with a superposed arrow."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:02:28.781Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0071.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0071.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0071.jpg",
+    "title": "Vector Modulus, Unit Vector, and Direction Cosines (Worked Example)",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Date: 23rd November 2026\n\n### Question 1\n**Problem:** Given that $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 5\\hat{k}$, find:\n1. The modulus / magnitude of $\\vec{a}$\n2. The unit vector of $\\vec{a}$\n3. The direction cosines of $\\vec{a}$\n\n---\n\n### Solution\n\n**Given:** $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 5\\hat{k}$ *(Note: written as $2\\hat{i} + 3\\hat{j} + 5\\hat{k}$ on the first line of the solution, though the minus sign is used in parts (b) and (c).)*\n\n#### 1. Modulus (Magnitude) of $\\vec{a}$\n**Formula:**\n$$|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}$$\n\n**Calculation:**\n$$\\begin{aligned}\n|\\vec{a}| &= \\sqrt{(2)^2 + (3)^2 + (5)^2} \\\\\n&= \\sqrt{4 + 9 + 25} \\\\\n&= \\sqrt{38} \\text{ units}\n\\end{aligned}$$\n*(Note: The handwritten line shows $\\sqrt{4 - 9 + 25}$, which is a sign error in the note; mathematically $(-3)^2 = +9$ and $4 + 9 + 25 = 38$, matching the final result.)*\n\n**Final Answer:** $\\sqrt{38} \\text{ units}$\n\n---\n\n#### b) Unit Vector of $\\vec{a}$\n**Formula:**\n$$\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$$\n\n**Calculation:**\n$$\\hat{a} = \\frac{2\\hat{i} - 3\\hat{j} + 5\\hat{k}}{\\sqrt{38}}$$\n\n**Final Answer:** $\\hat{a} = \\frac{2\\hat{i} - 3\\hat{j} + 5\\hat{k}}{\\sqrt{38}}$\n\n---\n\n#### c) Direction Cosines of $\\vec{a}$\n**Formulas & Calculations:**\n$$\\cos\\alpha = \\frac{a_x}{|\\vec{a}|} = \\frac{2}{\\sqrt{38}}$$\n$$\\cos\\beta = \\frac{a_y}{|\\vec{a}|} = \\frac{-3}{\\sqrt{38}}$$\n$$\\cos\\gamma = \\frac{a_z}{|\\vec{a}|} = \\frac{5}{\\sqrt{38}}$$\n\n**Note:** The direction cosines satisfy the identity:\n$$\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$$\n\n---\n\n## Summary Equation Table\n\n| Concept | Formula | Result for $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 5\\hat{k}$ |\n| :--- | :--- | :--- |\n| **Modulus / Magnitude** | $\\|\\vec{a}\\| = \\sqrt{a_x^2 + a_y^2 + a_z^2}$ | $\\sqrt{38} \\text{ units}$ |\n| **Unit Vector** | $\\hat{a} = \\frac{\\vec{a}}{\\|\\vec{a}\\|}$ | $\\frac{2\\hat{i} - 3\\hat{j} + 5\\hat{k}}{\\sqrt{38}}$ |\n| **Direction Cosines** | $\\cos\\alpha = \\frac{a_x}{\\|\\vec{a}\\|}, \\; \\cos\\beta = \\frac{a_y}{\\|\\vec{a}\\|}, \\; \\cos\\gamma = \\frac{a_z}{\\|\\vec{a}\\|}$ | $\\frac{2}{\\sqrt{38}}, \\; \\frac{-3}{\\sqrt{38}}, \\; \\frac{5}{\\sqrt{38}}$ |\n| **Direction Cosine Identity** | $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$ | Holds true for all non-zero vectors |",
+    "keyEquations": [
+      {
+        "label": "Modulus of a Vector",
+        "expression": "|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}",
+        "meaning": "The magnitude or length of a 3D vector a."
+      },
+      {
+        "label": "Unit Vector",
+        "expression": "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}",
+        "meaning": "A vector of magnitude 1 pointing in the same direction as vector a."
+      },
+      {
+        "label": "Direction Cosines",
+        "expression": "\\cos\\alpha = \\frac{a_x}{|\\vec{a}|}, \\quad \\cos\\beta = \\frac{a_y}{|\\vec{a}|}, \\quad \\cos\\gamma = \\frac{a_z}{|\\vec{a}|}",
+        "meaning": "The cosines of the angles that the vector makes with the positive x, y, and z axes."
+      },
+      {
+        "label": "Direction Cosine Identity",
+        "expression": "\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1",
+        "meaning": "The sum of the squares of the direction cosines of any vector equals 1."
+      }
+    ],
+    "updatedAt": "2026-12-24T21:02:45.436Z",
+    "model": "gemini-helium"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0066.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0066.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0066.jpg",
+    "title": "Proton Discovery Note (Charge & Mass Relative to Hydrogen)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Proton Discovery Note\n\n> *Note: This handwritten chemistry note (rotated 90° in the original photo) is filed inside the MTH 103 folder.*\n\n- He found out that the particle has an equal but opposite charge to the cathode ray particles and has a mass equal to that of a hydrogen atom.\n\n| Particle | Charge Relative to Electron | Approximate Mass |\n| :--- | :--- | :--- |\n| Positive particle (Proton, $\\ce{p+}$) | Equal magnitude, opposite sign ($+1$) | Equal to 1 hydrogen atom ($\\approx 1\\,\\text{u}$) |\n| Cathode ray particle (Electron, $\\ce{e-}$) | Negative ($-1$) | Negligible ($\\approx 1/1836\\,\\text{u}$) |",
+    "keyEquations": [
+      "q_p = -q_e = +1.602 \\times 10^{-19}\\,\\text{C}",
+      "m_p \\approx m_{\\ce{H}} \\approx 1.67 \\times 10^{-27}\\,\\text{kg}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0072.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0072.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0072.jpg",
+    "title": "MTH 103: Vectors, Scalars & Geometric Representation",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## MTH 103 — Introduction to Vectors\n\n> *Top highlighted strip (partially covered by sticky note):* \"Vector is a rank one object... Scalar is a rank zero object...\"\n\n### Vectors\nA **vector** is any physical quantity that is characterized by both **magnitude** and **direction**.\n- **Examples:** Force, displacement, velocity...\n\n> **NOTE:** A vector is generally denoted by a small or capital letter of the alphabet with a **superposed arrow** ($\\vec{\\phantom{a}}$).\n- **Examples:** $\\vec{a}, \\vec{B}, \\vec{C}, \\vec{G} \\dots$\n\n### Scalar\nA physical quantity with **magnitude only** — e.g., speed, distance, length, mass.\n\n| Quantity Type | Definition | Notation | Examples |\n| :--- | :--- | :--- | :--- |\n| **Vector** (Rank 1) | Magnitude **and** direction | $\\vec{a}, \\vec{B}, \\vec{AB}$ | Force, displacement, velocity |\n| **Scalar** (Rank 0) | Magnitude **only** | $a, m, v$ | Speed, distance, length, mass |\n\n---\n\n### Geometric Representation of Vectors\nGeometrically, a vector is represented by a **directed line segment**. The length of the line indicates the **magnitude** of the vector, while the arrow shows the **direction**.\n\nSuppose $A$ and $B$ are two distinct points in space. The directed line joining $A$ and $B$ is the vector $\\vec{AB}$.\n\n> *Diagrams:* (1) Line segment from $A$ to $B$ labeled **vector $\\vec{AB}$** (arrow pointing $A \\to B$). (2) Line segment between $A$ and $B$ with arrow pointing $B \\to A$, labeled **vector $\\vec{BA}$**.",
+    "keyEquations": [
+      "\\vec{AB} = -\\vec{BA}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0073.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0073.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0073.jpg",
+    "title": "Unit Vector, Equal Vector & Components of a Vector",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Unit Vector, Equal Vectors & Components\n\n*All vectors apart from the null vector can be converted to a unit vector.*\n\n### Unit Vector\nA **unit vector** is a vector that has a magnitude of $1$. **All non-zero vectors can be converted to a unit vector.**\n\n**Example:** Let $\\vec{a}$ be a non-zero vector. The unit vector in the direction of $\\vec{a}$ is denoted $\\hat{a}$ and defined by:\n$$\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}$$\nwhere $|\\vec{a}|$ is the magnitude of $\\vec{a}$.\n\n### Equal Vector\n**Two vectors are said to be equal if and only if they have the same magnitude and direction.**\n\n### Component of Vectors *(written \"Compliment of Vectors\" in note)*\nLet $\\hat{i}, \\hat{j}, \\hat{k}$ denote unit vectors along the $x$-axis, $y$-axis, and $z$-axis respectively. If a vector $\\vec{a}$ makes angles $\\alpha, \\beta, \\gamma$ with respect to the $x, y, z$-axes, the vector $\\vec{a}$ can be resolved along the $x, y, z$-axes.\n\n> *Diagram:* 3D axes ($x, y, z$) with vector $\\vec{a}$ originating at the origin, forming angles $\\alpha$ with $x$-axis, $\\beta$ with $y$-axis, and $\\gamma$ with $z$-axis.\n\nThe component of $\\vec{a}$ in the $x$-axis is:\n$$a_x = |\\vec{a}|\\cos\\alpha$$\n\n| Axis | Unit Vector | Angle with $\\vec{a}$ | Component Formula |\n| :--- | :--- | :--- | :--- |\n| $x$-axis | $\\hat{i}$ | $\\alpha$ | $a_x = |\\vec{a}|\\cos\\alpha$ |\n| $y$-axis | $\\hat{j}$ | $\\beta$ | $a_y = |\\vec{a}|\\cos\\beta$ |\n| $z$-axis | $\\hat{k}$ | $\\gamma$ | $a_z = |\\vec{a}|\\cos\\gamma$ |",
+    "keyEquations": [
+      "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}",
+      "a_x = |\\vec{a}|\\cos\\alpha"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0075.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0075.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0075.jpg",
+    "title": "What is Matter? (Telepresence Slide 3)",
+    "topic": "States of Matter (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## What is Matter? *(Slide 3)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n**Matter is anything that has mass and occupies space (has volume).**\n\n- Examples include air, water, rocks, metals and living organisms.\n- Matter is made of extremely small particles: atoms, molecules or ions.\n- Energy is **not** matter, although it can be transferred to or from matter.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0077.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0077.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0077.jpg",
+    "title": "Vector Addition (Triangle Law) & Position Vector",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Vector Addition & Position Vector\n\nTwo vectors are added by either the **triangle law of vector addition** or the **parallelogram law of vector addition**.\n\n### The Triangle Law\nConsider the triangle $\\triangle ABC$ such that $\\vec{AB} = \\vec{a}$ and $\\vec{BC} = \\vec{b}$.\n\n> *Diagram:* Triangle $ABC$ with base $\\vec{AB} = \\vec{a}$ and side $\\vec{BC} = \\vec{b}$ closing to resultant side $\\vec{AC}$.\n\n**Definition:** The addition of vector $\\vec{a}$ to vector $\\vec{b}$, written $\\vec{a} + \\vec{b}$, is defined by:\n$$\\vec{AB} + \\vec{BC} = \\vec{AC}$$\n$$\\vec{a} + \\vec{b} = \\vec{AC}$$\nThe vector side of a given triangle is a vector triangle.\n\n---\n\n### Position Vector\nLet $O$ denote the origin and $A$ be a point. The directed line joining $O$ and $A$ is the **position vector** of point $A$, denoted $\\vec{OA} = \\vec{a}$.\n\n> **N.B.:**\n> - When you connect a point to the origin $\\rightarrow$ **Position vector**.\n> - When you connect two points $\\rightarrow$ **Displacement vector**.\n\n> *Diagram 1:* Segment from origin $O$ to point $A$ labeled $\\vec{OA} = \\vec{a}$.\n\nClearly, in view of the definition of a negative vector:\n$$\\vec{AO} = -\\vec{OA} = -\\vec{a}$$\n\nNow, let $A$ and $B$ be two distinct points; then the vector lengths of triangle $OAB$ satisfy:\n$$\\vec{OA} + \\vec{AB} = \\vec{OB}$$\n\n> *Diagram 2:* Triangle $OAB$ with arrows $\\vec{OA}$, $\\vec{AB}$, and $\\vec{OB}$ meeting head-to-tail.",
+    "keyEquations": [
+      "\\vec{AB} + \\vec{BC} = \\vec{AC}",
+      "\\vec{AO} = -\\vec{OA} = -\\vec{a}",
+      "\\vec{OA} + \\vec{AB} = \\vec{OB}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0078.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0078.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0078.jpg",
+    "title": "Subatomic Particles & Discovery Experiments (Positron, Crookes, Goldstein, Chadwick)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Subatomic Particles & Discovery Experiments\n\n> *Note: This handwritten chemistry note is filed inside the MTH 103 folder.*\n\n...which shows up in the course of some nuclear reactions.\n\n> **NB:** A **positron** is a subatomic particle that has a mass equal to the mass of an electron but contains a positive charge:\n$$\\ce{^{15}_{8}O -> ^{15}_{7}N + ^{0}_{+1}e}$$\n\n### Summary of Subatomic Particles\n\n| Particle | Discoverer (Year) | Symbol | Mass (kg) | Charge (C) | Relative Mass |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Electrons** | Crookes / J.J. Thomson (1897) | $\\ce{^{0}_{-1}e}$ | $9.11 \\times 10^{-31}$ *(written $10^{-32}$ in note)* | $-1.602 \\times 10^{-19}$ ($-$ve) | $1/1838$ |\n| **Protons** | Goldstein (1886) *(written 1885)* | $\\ce{^{1}_{1}p}$ | $1.67 \\times 10^{-27}$ | $+1.602 \\times 10^{-19}$ ($+$ve) | $1$ |\n| **Neutrons** | James Chadwick (1932) | $\\ce{^{1}_{0}n}$ | $1.67 \\times 10^{-27}$ | $0$ (neutral) | $1$ |\n\n---\n\n### Scientific Experiments to Prove Existence of Electron, Proton and Neutron\n\n- **Michael Faraday and Davy’s Experiments (1833) — Electrical nature of atoms:**\n  In their experiments on electrolysis in 1833, they reported that atoms are electrical in nature and may possibly consist of sub-atomic particles.\n\n- **Crookes’s Experiment (Discovery of electrons):**\n  - In Crookes’s experiment, a glass tube sealed at both ends was used.\n  - He fixed metal plates at each end. One end was connected to the positive terminal while the other was connected to the negative terminal of a high-voltage battery.\n  - An outlet through which the tube is connected to a vacuum pump was [continued on next page].",
+    "keyEquations": [
+      "\\ce{^{15}_{8}O -> ^{15}_{7}N + ^{0}_{+1}e}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0079.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0079.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0079.jpg",
+    "title": "Worked Example (Question 2) & Properties of Vector Addition",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Question 2 & Properties of Vector Addition\n\n### Question 2\nShow that $\\vec{PQ} - \\vec{RQ} = \\vec{PR}$.\n\n**Solution:**\n$$\\vec{PQ} - \\vec{RQ} = \\vec{PQ} - (-\\vec{QR}) = \\vec{PQ} + \\vec{QR} = \\vec{PR}$$\n\n---\n\n### Properties of Vector Addition\n\n#### (a) Commutative Law\nLet $A$ and $B$ be two points as shown in the figure below such that $\\vec{OA} = \\vec{a}$ and $\\vec{OB} = \\vec{b}$.\n\n> *Diagram:* Parallelogram $OACB$ with diagonal $\\vec{OC}$, sides $\\vec{OA} = \\vec{a}$, $\\vec{OB} = \\vec{b}$, opposite sides $\\vec{BC} = \\vec{a}$ and $\\vec{AC} = \\vec{b}$.\n\nCompleting the parallelogram, we have $\\vec{OA} = \\vec{BC} = \\vec{a}$ and $\\vec{OB} = \\vec{AC} = \\vec{b}$:\n$$\\vec{OA} + \\vec{AC} = \\vec{OC} = \\vec{a} + \\vec{b}$$\n$$\\vec{OB} + \\vec{BC} = \\vec{OC} = \\vec{b} + \\vec{a}$$\n$$\\therefore \\quad \\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}$$\n\n#### (b) Associative Law\nLet $A, B, C, D$ be four distinct points, and suppose the directed segments $\\vec{AB}, \\vec{BC}, \\vec{CD}$ connect the points as shown below.\n\n> *Diagram:* Quadrilateral $ABCD$ with diagonals $\\vec{AC}$ and $\\vec{BD}$.\n\nSetting $\\vec{AB} = \\vec{a}$, $\\vec{BC} = \\vec{b}$, and $\\vec{CD} = \\vec{c}$:\n$$\\vec{AB} + \\vec{BD} = \\vec{AD} = \\vec{AC} + \\vec{CD}$$\n$$\\vec{a} + (\\vec{b} + \\vec{c}) = \\vec{AD} = (\\vec{a} + \\vec{b}) + \\vec{c}$$",
+    "keyEquations": [
+      "\\vec{PQ} - \\vec{RQ} = \\vec{PR}",
+      "\\vec{a} + \\vec{b} = \\vec{b} + \\vec{a}",
+      "\\vec{a} + (\\vec{b} + \\vec{c}) = (\\vec{a} + \\vec{b}) + \\vec{c}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0080.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0080.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0080.jpg",
+    "title": "Learning Outcomes (Telepresence Slide 2)",
+    "topic": "States of Matter (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Learning Outcomes *(Slide 2)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n- Define matter and describe its particulate nature.\n- Distinguish atoms, elements, molecules, ions and compounds.\n- Explain atomic structure, atomic number, mass number and isotopes.\n- Compare solids, liquids and gases using particle models.\n- Use kinetic theory to explain diffusion, pressure and compressibility.\n- Describe phase changes and the energy transfers involved.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0082.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0082.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0082.jpg",
+    "title": "Subatomic Particles Summary Table (Telepresence Slide 12)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Subatomic Particles *(Slide 12)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n| Particle | Relative Charge | Approx. Relative Mass | Location |\n| :--- | :--- | :--- | :--- |\n| **Proton** | $+1$ | $1$ | Nucleus |\n| **Neutron** | $0$ | $1$ | Nucleus |\n| **Electron** | $-1$ | $1/1836$ | Atomic orbitals / regions |\n\n> **Remember:** A neutral atom has equal numbers of protons and electrons.\n\n> **Important:** Nearly all atomic mass is concentrated in the nucleus.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0083.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0083.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0083.jpg",
+    "title": "Elements and the Periodic Table (Telepresence Slide 16)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Elements and the Periodic Table *(Slide 16)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n**An element is a pure substance made of atoms with the same atomic number.**\n\n- Each element has a unique symbol: $\\ce{H, O, Na, Fe}$.\n- Elements are organised by increasing atomic number.\n- Broad categories include metals, non-metals and metalloids.\n- An element may exist as single atoms ($\\ce{He}$), molecules ($\\ce{O2}$) or extended structures ($\\ce{Cu}$).\n\n> **Crucial distinction:** $\\ce{O2}$ is a molecule, but **not** a compound: both atoms are oxygen.\n\n> **Element identity:** The proton number — not neutron or electron number — defines the element.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0085.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0085.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0085.jpg",
+    "title": "Modifications to Dalton’s Atomic Theory & Structure of the Atom",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Modifications to Dalton’s Atomic Theory in Light of Modern Chemistry\n\n> *Note: This handwritten chemistry note is filed inside the MTH 103 folder.*\n\n| Dalton’s Postulate | Modern Modification & Evidence |\n| :--- | :--- |\n| **(a) Atoms are indivisible** | No longer true — atoms are divisible into sub-atomic particles called **electrons, protons and neutrons**. |\n| **(b) Atoms are indestructible and cannot be created** | No longer true in light of **nuclear reactions** where atoms are destroyed and new ones created (e.g., radioactive decay of $\\ce{^{238}_{92}U}$). |\n| **(c) Atoms of an element are all identical** | No longer true in light of **isotopy** — atoms of the same element can have different atomic masses (e.g., $\\ce{^{35}Cl}$ and $\\ce{^{37}Cl}$). |\n| **(d) Chemical combination occurs in small whole numbers** | No longer strictly valid in **organic chemistry**, where molecules are more complex. |\n\n### Nuclear Decay Example\n$$\\ce{^{238}_{92}U -> ^{234}_{90}Th + ^{4}_{2}He}$$\n\n---\n\n### Investigation and Structure of the Atom\n- Generally, Dalton regarded the atom as a homogenous sphere having no electrons, protons, or neutrons. His idea was proved wrong by various experiments carried out by different scientists.\n- It has been proved that there are many sub-atomic particles and new ones are being discovered and/or predicted. The three main basic sub-atomic particles of great importance are **protons, neutrons and electrons**.\n- A **positron** has also been discovered as a positively charged electron.",
+    "keyEquations": [
+      "\\ce{^{238}_{92}U -> ^{234}_{90}Th + ^{4}_{2}He}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0086.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0086.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0086.jpg",
+    "title": "Dalton’s Atomic Theory (Five Proposals)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Evolution of Atomic Theory & Dalton’s Atomic Theory\n\n> *Note: This handwritten chemistry note is filed inside the MTH 103 folder.*\n\n...discrete indivisible particles called atoms.\n\n- In about **1808**, John Dalton tried to give explanations about atoms by putting forward ideas called **Dalton’s Atomic Theory**. The central feature was that an atom is an indivisible particle.\n- Later on, twelve (12) other scientists — **Davy, Faraday, William Crookes, J.J. Thomson, Robert Millikan, Ernest Rutherford, James Chadwick, Henry Moseley, Niels Bohr, de Broglie, Heisenberg and Erwin Schrödinger** — provided scientific experimental evidence that fitted into a model of atomic structure.\n- Their findings brought about other discoveries about the atom considered one after the other in this lecture.\n\n### Dalton’s Atomic Theory\nJohn Dalton was the first scientist to propose the first modern atomic theory. He made **five proposals** as follows:\n\n1. All matter is made up of small tiny particles called atoms that are indivisible and indestructible *(particulate nature of matter)*.\n2. All atoms of the same element are identical, having the same mass, volume, chemical properties, etc.\n3. Atoms of different elements have different weights, volume, chemical properties, etc.\n4. Chemical combination takes place between atoms of different elements in simple whole numbers to form compounds.\n5. Atoms cannot be created *(or destroyed)*.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0087.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0087.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0087.jpg",
+    "title": "Crookes’s & J.J. Thomson’s Cathode Ray Experiments (1897)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Crookes’s & J.J. Thomson’s Experiments (1897)\n\n> *Note: This handwritten chemistry note is filed inside the MTH 103 folder.*\n\n### Crookes’s Experiment *(continued)*\n...introduced and the experiment was conducted in the dark.\n- The pressure inside the tube was reduced to a low value.\n- He then noticed some rays travelling from the cathode towards the anode and called them **cathode rays**.\n- The deflection of the rays in applied electric and magnetic fields showed them to be negatively charged particles.\n- The cathode rays were called **electrons**.\n\n### J.J. Thomson’s Experiment (1897)\n- Investigated the properties of cathode rays and led to the discovery of **electrons** (cathode rays) as a sub-atomic particle.\n- J.J. Thomson determined the **charge-to-mass ratio ($e/m$)** from magnetic and electric fields and measured the extent of deflection of cathode rays.\n- He found out that the value of $e/m$ ratio of cathode rays (electrons) remained the same whatever the nature of gas used to fill the discharge tube.\n- Hence, he concluded that all atoms contained electrons and reported the charge-to-mass ratio:\n$$\\frac{e}{m} = 1.759 \\times 10^{11}\\,\\text{C kg}^{-1}$$\n*(Note: written as $10^{22}$ in the handwritten sheet; the standard SI value is $1.759 \\times 10^{11}\\,\\text{C kg}^{-1}$.)*\n\n### Deductions from Thomson’s Experiments\n- Cathode rays cause a fluorescent screen (inner wall coated with zinc sulfide, $\\ce{ZnS}$) to glow with a **green light** when high-voltage current is turned on.\n- The rays are bent towards the **positive electrode (anode)** when an electric field is placed in their path, showing they are negatively charged. A magnetic field has a similar effect on [continued].",
+    "keyEquations": [
+      "\\frac{e}{m} = 1.759 \\times 10^{11}\\,\\text{C kg}^{-1}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0088.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0088.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0088.jpg",
+    "title": "Atomic Number and Mass Number (Telepresence Slide 13)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Atomic Number and Mass Number *(Slide 13)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n- **Atomic number ($Z$)** = number of protons.\n- **Mass number ($A$)** = protons + neutrons.\n\n### Nuclide Notation\n$$\\ce{^{23}_{11}Na}$$\n*$A$ is written upper left; $Z$ is written lower left.*\n\n| Quantity | Sodium-23 Example |\n| :--- | :--- |\n| Atomic Number ($Z$) | $11$ |\n| Mass Number ($A$) | $23$ |\n| Protons | $11$ |\n| Neutrons ($A - Z$) | $23 - 11 = 12$ |\n| Electrons (neutral atom) | $11$ |\n\n> The number of protons identifies the element. Different neutron numbers give **isotopes**.",
+    "keyEquations": [
+      "A = Z + N",
+      "\\ce{^{23}_{11}Na}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0089.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0089.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0089.jpg",
+    "title": "Molecules & Covalent Bonding (Telepresence Slide 17)",
+    "topic": "Chemical Bonding (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Molecules *(Slide 17)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n**A molecule is a discrete group of atoms held together by covalent bonds.**\n\n- Covalent bonds involve shared pairs of electrons.\n- Molecules may contain atoms of one element or different elements.\n- Examples: $\\ce{H2}$, $\\ce{O2}$, $\\ce{H2O}$, $\\ce{CO2}$ and $\\ce{NH3}$.\n- A molecular formula shows the type and number of atoms in a molecule.\n\n| Formula | Description |\n| :--- | :--- |\n| $\\ce{H2}$ | Two hydrogen atoms joined by a covalent bond |\n| $\\ce{H2O}$ | One oxygen atom covalently bonded to two hydrogen atoms |\n| $\\ce{CO2}$ | One carbon atom and two oxygen atoms |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0090.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0090.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0090.jpg",
+    "title": "Changes of State (Telepresence Slide 9)",
+    "topic": "States of Matter (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Changes of State *(Slide 9)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n**A change of state is a physical change: the chemical identity of the substance remains the same.**\n\n| Process | Transition | Energy Transfer |\n| :--- | :--- | :--- |\n| **Melting** | solid $\\rightarrow$ liquid | Energy absorbed (endothermic) |\n| **Freezing** | liquid $\\rightarrow$ solid | Energy released (exothermic) |\n| **Vaporisation** | liquid $\\rightarrow$ gas | Energy absorbed (endothermic) |\n| **Condensation** | gas $\\rightarrow$ liquid | Energy released (exothermic) |\n| **Sublimation** | solid $\\rightarrow$ gas | Energy absorbed (endothermic) |\n| **Deposition** | gas $\\rightarrow$ solid | Energy released (exothermic) |",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0091.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0091.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0091.jpg",
+    "title": "Worked Example: Particle Counting for Chlorine-35 (Slide 14)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Worked Example: Particle Counting *(Slide 14)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n**Problem:** A neutral chlorine-35 ($\\ce{^{35}_{17}Cl}$) atom has atomic number $17$. Determine its numbers of protons, neutrons and electrons.\n\n| Step | Rule | Calculation / Result |\n| :--- | :--- | :--- |\n| **Step 1: Protons** | Atomic number = number of protons | $17$ |\n| **Step 2: Neutrons** | Neutrons = mass number $-$ atomic number | $35 - 17 = 18$ |\n| **Step 3: Electrons** | For a neutral atom, electrons = protons | $17$ |\n\n**Answer:** **17 protons, 18 neutrons and 17 electrons.**",
+    "keyEquations": [
+      "N = A - Z = 35 - 17 = 18"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0092.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0092.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0092.jpg",
+    "title": "Other States of Matter: Plasma & Bose–Einstein Condensate (Slide 8)",
+    "topic": "States of Matter (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Other States of Matter *(Slide 8)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n| State | Description & Examples |\n| :--- | :--- |\n| **Plasma** | An ionised gas containing charged particles. It conducts electricity and responds to electromagnetic fields. Examples: stars and lightning. |\n| **Bose–Einstein condensate** | A state formed by certain dilute bosonic gases at temperatures extremely close to absolute zero, where quantum behaviour becomes prominent. |\n\nIn introductory chemistry, solids, liquids and gases are the main focus. Other states demonstrate the range of behaviours matter can exhibit under special conditions.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0093.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0093.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0093.jpg",
+    "title": "Properties of Cathode Rays & Goldstein’s Canal Ray Experiment (1886)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Properties of Cathode Rays & Discovery of Protons\n\n> *Note: This handwritten chemistry note is filed inside the MTH 103 folder.*\n\n### Further Properties of Cathode Rays (continued)\n- Cathode rays are bent towards the N-pole of a magnet when a strong magnetic field is placed in their path. When no field is applied, the cathode rays (electrons) move in a straight line and form a spot where fields are counterbalanced on the screen.\n- An object placed behind a perforated anode casts a **shadow** on the screen. This shows that cathode rays travel in **straight lines**.\n- The rays can impart mechanical motion on a tiny paddle wheel. This shows that the rays possess **momentum (kinetic energy)**.\n- The rays penetrate a sheet of metal such as $1\\,\\text{mm}$ thick aluminium without casting a shadow. Even the very small hydrogen atom cannot pass through a metal sheet. The outcome is that the particles in cathode rays are **smaller than atoms**.\n- No matter what metal was used as the cathode and no matter what the residual gas was in the tube, the **mass/charge ratio** of the particle making up the rays remained **constant**.\n\n---\n\n### The Protons — Goldstein’s Experiment (1886)\n- Goldstein observed that when the cathode of a cathode ray tube was **perforated**, positively charged rays (which he called **canal rays**) passed through the holes in the cathode to hit the glass wall end near the cathode.\n- He observed that the particles were bent towards the **cathode (negative plate)** of an electric field and towards the **south pole** of a magnet.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0094.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0094.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0094.jpg",
+    "title": "CHM 101: Atomic Theory and Nature of Atoms (Prof. Aderemi O. Ogunfowokan)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## CHM 101 — Atomic Theory and Nature of Atoms\n*Date: 24/4/2026 · Lecturer: Professor Aderemi O. Ogunfowokan*\n\n> *Note: This handwritten chemistry note is filed inside the MTH 103 folder.*\n\n- **Atomic Theory:** Is the conception that elements are made up of atoms. It is a theory that states that matter is composed of particles called atoms.\n- **Atoms:** Are the building blocks from which all the matter in the universe is made up of.\n- **Matter:** Is defined as anything that has weight (mass) and occupies space. Matter is made up of atoms. There are three states of matter: **solids, liquids and gases**.\n- **A Scientific Theory:** Is an idea suggested by a scientist in a scientific book or journal and is generally accepted by other scientists after due considerations, verifications and explanations.\n\n---\n\n### Historical Development of Atoms\n- The ideas about atoms date back to the period of ancient Greek philosophers in the **5th century BC**. For years, philosophers debated whether matter is continuous or discontinuous and therefore made up of particles.\n- Greek philosophers speculated that matter is made up of [continued on next page].",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0095.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0095.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0095.jpg",
+    "title": "The Atom: Basic Unit of an Element (Telepresence Slide 11)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## The Atom: Basic Unit of an Element *(Slide 11)*\n\n> *Note: This telepresence chemistry lecture slide is filed inside the MTH 103 folder.*\n\n**An atom is the smallest unit of an element that retains its chemical identity.**\n\n- The **nucleus** contains protons and neutrons; it is very small and dense.\n- **Electrons** occupy regions of space called **atomic orbitals** around the nucleus.\n- Most atomic mass is concentrated in the nucleus.\n- Chemical behaviour is strongly influenced by electrons, especially **valence electrons**.\n\n> *Diagram:* Central nucleus containing red spheres (protons) and grey spheres (neutrons), surrounded by two concentric electron shells carrying negatively charged electrons ($\\ce{e-}$).",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0096.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0096.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0096.jpg",
+    "title": "The Atom: Basic Unit of an Element (Slide 11 — Duplicate Copy)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## The Atom: Basic Unit of an Element *(Slide 11 — Duplicate Copy)*\n\n> *Note: Duplicate screenshot of telepresence chemistry Slide 11 filed inside the MTH 103 folder.*\n\n**An atom is the smallest unit of an element that retains its chemical identity.**\n\n- The **nucleus** contains protons and neutrons; it is very small and dense.\n- **Electrons** occupy regions of space called **atomic orbitals** around the nucleus.\n- Most atomic mass is concentrated in the nucleus.\n- Chemical behaviour is strongly influenced by electrons, especially **valence electrons**.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0098.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0098.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0098.jpg",
+    "title": "Elements and the Periodic Table (Slide 16 — Duplicate Copy)",
+    "topic": "Atomic Structure (Filed in MTH103)",
+    "slideType": "lecture_slide",
+    "isHandwritten": false,
+    "markdown": "## Elements and the Periodic Table *(Slide 16 — Duplicate Copy)*\n\n> *Note: Duplicate screenshot of telepresence chemistry Slide 16 filed inside the MTH 103 folder.*\n\n**An element is a pure substance made of atoms with the same atomic number.**\n\n- Each element has a unique symbol: $\\ce{H, O, Na, Fe}$.\n- Elements are organised by increasing atomic number.\n- Broad categories include metals, non-metals and metalloids.\n- An element may exist as single atoms ($\\ce{He}$), molecules ($\\ce{O2}$) or extended structures ($\\ce{Cu}$).\n\n> **Crucial distinction:** $\\ce{O2}$ is a molecule, but not a compound: both atoms are oxygen.\n\n> **Element identity:** The proton number — not neutron or electron number — defines the element.",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261204-WA0101.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261204-WA0101.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261204-WA0101.jpg",
+    "title": "CHM 101 Practice Worksheet: Atomic Theory and Nature of Atoms (10 MCQs)",
+    "topic": "Practice Questions (Filed in MTH103)",
+    "slideType": "worksheet",
+    "isHandwritten": false,
+    "markdown": "## CHM 101 — General Chemistry Practice Quiz\n### Atomic Theory and Nature of Atoms\n*Choose the most appropriate option for each question.*\n\n> *Note: This printed CHM 101 worksheet (Eddyrus Media) is filed inside the MTH 103 folder.*\n\n1. **Which scientist proposed the idea that matter is made up of indivisible and indestructible particles called atoms?**\n   - A. Dalton · B. Thomson · C. Rutherford · D. Bohr\n2. **According to Thomson’s model, the atom is best described as:**\n   - A. A solid sphere of positive charge with electrons embedded in it.\n   - B. A tiny, dense nucleus with electrons around it.\n   - C. A large empty space with electrons in orbits.\n   - D. A cloud of electrons with no fixed arrangement.\n3. **The experimental evidence that led Rutherford to propose the nuclear model of the atom was:**\n   - A. Cathode ray experiment · B. Gold foil experiment · C. Franck and Hertz experiment · D. Millikan’s oil drop experiment\n4. **Which of the following statements is correct about Bohr’s model?**\n   - A. Electrons can occupy any orbit.\n   - B. Electrons move in fixed orbits with definite energies.\n   - C. The nucleus is negatively charged.\n   - D. Energy is lost when electrons jump between orbits.\n5. **The quantum mechanical model of the atom is based on the idea that electrons:**\n   - A. Move in definite paths · B. Exist as probability clouds · C. Have fixed speeds · D. Are made of protons and neutrons\n6. **Which subatomic particle carries a positive charge?**\n   - A. Electron · B. Proton · C. Neutron · D. Positron *(Note: both Proton and Positron carry $+1$ charge)*\n7. **The atomic number of an element is equal to the number of:**\n   - A. Electrons · B. Protons · C. Neutrons · D. Valence electrons\n8. **Which of the following is a characteristic of an atom?**\n   - A. It is divisible into smaller particles.\n   - B. It is the smallest particle of an element.\n   - C. It can be created or destroyed in a chemical reaction.\n   - D. It is always electrically neutral.\n9. **The mass number of an atom is the total number of:**\n   - A. Protons · B. Electrons · C. Protons and neutrons · D. Neutrons only\n10. **Which principle states that electrons occupy orbitals in order of increasing energy?**\n    - A. Pauli Exclusion Principle · B. Aufbau Principle · C. Hund’s Rule · D. Heisenberg Uncertainty Principle",
+    "keyEquations": [],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261205-WA0042.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261205-WA0042.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261205-WA0042.jpg",
+    "title": "Scalar Multiplication, Triangle Midpoint Proof (Q3) & Linear Independence (Q4)",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Scalar Multiplication, Triangle Midpoint Proof & Linear Independence\n\n### Scalar Multiplication of Vector\nGiven vectors $\\vec{a}, \\vec{b}$ and scalars $\\alpha, \\beta$ (where $\\alpha \\neq 0$ and $\\beta \\neq 0$):\n$$\\begin{aligned} \\alpha\\vec{a} \\pm \\beta\\vec{b} &= \\alpha(a_x\\underline{i} + a_y\\underline{j} + a_z\\underline{k}) \\pm \\beta(b_x\\underline{i} + b_y\\underline{j} + b_z\\underline{k}) \\\\ &= (\\alpha a_x\\underline{i} + \\alpha a_y\\underline{j} + \\alpha a_z\\underline{k}) \\pm (\\beta b_x\\underline{i} + \\beta b_y\\underline{j} + \\beta b_z\\underline{k}) \\\\ &= (\\alpha a_x \\pm \\beta b_x)\\underline{i} + (\\alpha a_y \\pm \\beta b_y)\\underline{j} + (\\alpha a_z \\pm \\beta b_z)\\underline{k} \\end{aligned}$$\n\n---\n\n### Q3 — Triangle Midpoint Vector Proof *(26/11/26)*\nLet $A, B, C$ be vertices of a triangle such that $O$ is the midpoint of $BC$. Show that:\n$$\\vec{AB} + \\vec{AC} = 2\\vec{AO}$$\n\n> *Diagram:* Triangle $ABC$ with median $\\vec{AO}$ drawn from vertex $A$ to midpoint $O$ of side $BC$, showing $\\vec{CO} = \\vec{OB}$.\n\n**Solution:**\nSince $O$ is the midpoint of $BC$, we have $\\vec{CO} = \\vec{OB}$ (equivalently $\\vec{BO} + \\vec{CO} = \\vec{0}$):\n$$\\begin{aligned} \\vec{AB} + \\vec{BO} &= \\vec{AO} \\\\ \\vec{AC} + \\vec{CO} &= \\vec{AO} \\end{aligned}$$\nAdding both equations:\n$$\\begin{aligned} \\vec{AB} + \\vec{AC} + \\vec{BO} + \\vec{CO} &= 2\\vec{AO} \\\\ \\vec{AB} + \\vec{AC} + \\vec{BO} + \\vec{OB} &= 2\\vec{AO} \\\\ \\vec{AB} + \\vec{AC} + \\vec{BB} &= 2\\vec{AO} \\\\ \\vec{AB} + \\vec{AC} + \\vec{0} &= 2\\vec{AO} \\\\ \\vec{AB} + \\vec{AC} &= 2\\vec{AO} \\end{aligned}$$\n\n---\n\n### Linear Independence\nA set of vectors $\\vec{a}_j$ ($j = 1, 2, \\dots, n$) is said to be **linearly dependent** if there exists a set of scalars $m_j$, **not all zero**, such that:\n$$m_1\\vec{a}_1 + m_2\\vec{a}_2 + m_3\\vec{a}_3 + \\dots + m_n\\vec{a}_n = \\vec{0}$$\nIf no such non-zero scalars exist (i.e., the only solution is $m_1 = m_2 = \\dots = m_n = 0$), the vectors $\\vec{a}_j$ are **linearly independent**.\n\n| Case | Solution to $\\sum m_j \\vec{a}_j = \\vec{0}$ | Classification |\n| :--- | :--- | :--- |\n| Only trivial solution | All $m_j = 0$ | **Linearly Independent** |\n| Non-trivial solution exists | Not all $m_j = 0$ | **Linearly Dependent** |\n\n### Q4\nShow that the vectors $\\vec{a}_1 = 2\\underline{i}$, $\\vec{a}_2 = -3\\underline{j}$, and $\\vec{a}_3 = 4\\underline{k}$ *(right edge partially cropped)* are linearly independent *(solution continues on next page)*.",
+    "keyEquations": [
+      "\\vec{AB} + \\vec{AC} = 2\\vec{AO}",
+      "m_1\\vec{a}_1 + m_2\\vec{a}_2 + \\dots + m_n\\vec{a}_n = \\vec{0}"
+    ],
+    "updatedAt": "2026-12-24T21:05:55.338Z",
+    "model": "vision-verified"
+  },
+  "/uploads/MTH103/IMG-20261205-WA0048.jpg": {
+    "filePath": "/uploads/MTH103/IMG-20261205-WA0048.jpg",
+    "courseCode": "MTH103",
+    "originalFileName": "IMG-20261205-WA0048.jpg",
+    "title": "Worked Examples Q7 (Triangle Side Lengths) & Q8 (Unit Vector of 2a + 3b)",
+    "topic": "Vectors",
+    "slideType": "handwritten_note",
+    "isHandwritten": true,
+    "markdown": "## Worked Examples: Triangle Side Lengths (Q7) & Unit Vector (Q8)\n\n### Q7 — Lengths of Triangle Sides\nThe points $A(-1, 0, 2)$, $B(0, 3, 4)$ and $C(-1, 3, 1)$ are vertices of a triangle. Find the lengths $AB$, $BC$ and $AC$ of the triangle.\n\n> *Diagram:* Triangle $ABC$ with recall note: $\\vec{OA} + \\vec{AB} = \\vec{OB}$.\n\n**Solution:**\n\n| Side Vector | Calculation | Magnitude (Length) |\n| :--- | :--- | :--- |\n| $\\vec{AB} = \\vec{OB} - \\vec{OA}$ | $(3\\underline{j} + 4\\underline{k}) - (-\\underline{i} + 2\\underline{k}) = \\underline{i} + 3\\underline{j} + 2\\underline{k}$ | $AB = \\sqrt{1^2 + 3^2 + 2^2} = \\sqrt{1 + 9 + 4} = \\sqrt{14}\\,\\text{units}$ |\n| $\\vec{AC} = \\vec{OC} - \\vec{OA}$ | $(-\\underline{i} + 3\\underline{j} + \\underline{k}) - (-\\underline{i} + 2\\underline{k}) = 3\\underline{j} - \\underline{k}$ | $AC = \\sqrt{3^2 + (-1)^2} = \\sqrt{9 + 1} = \\sqrt{10}\\,\\text{units}$ |\n| $\\vec{BC} = \\vec{OC} - \\vec{OB}$ | $(-\\underline{i} + 3\\underline{j} + \\underline{k}) - (3\\underline{j} + 4\\underline{k}) = -\\underline{i} - 3\\underline{k}$ | $BC = \\sqrt{(-1)^2 + (-3)^2} = \\sqrt{1 + 9} = \\sqrt{10}\\,\\text{units}$ |\n\n*(Since $AC = BC = \\sqrt{10}$, $\\triangle ABC$ is an isosceles triangle!)*\n\n---\n\n### Q8 — Unit Vector in Direction of $2\\vec{a} + 3\\vec{b}$\nLet $\\vec{a} = 2\\underline{i} + 3\\underline{j} + \\underline{k}$ and $\\vec{b} = 3\\underline{i} - 2\\underline{j} - \\underline{k}$. Find the unit vector in the direction of vector $2\\vec{a} + 3\\vec{b}$.\n\n**Solution:**\n$$\\begin{aligned} 2\\vec{a} + 3\\vec{b} &= 2(2\\underline{i} + 3\\underline{j} + \\underline{k}) + 3(3\\underline{i} - 2\\underline{j} - \\underline{k}) \\\\ &= 4\\underline{i} + 6\\underline{j} + 2\\underline{k} + 9\\underline{i} - 6\\underline{j} - 3\\underline{k} \\\\ &= 13\\underline{i} - \\underline{k} = \\vec{c} \\end{aligned}$$\n\nThe unit vector in the direction of $\\vec{c}$ is:\n$$\\hat{c} = \\frac{\\vec{c}}{|\\vec{c}|} = \\frac{13\\underline{i} - \\underline{k}}{\\sqrt{13^2 + (-1)^2}} = \\frac{13}{\\sqrt{170}}\\,\\underline{i} - \\frac{1}{\\sqrt{170}}\\,\\underline{k}$$",
+    "keyEquations": [
+      "AB = \\sqrt{14}\\,\\text{units},\\; BC = AC = \\sqrt{10}\\,\\text{units}",
+      "\\hat{c} = \\frac{13}{\\sqrt{170}}\\,\\underline{i} - \\frac{1}{\\sqrt{170}}\\,\\underline{k}"
+    ],
+    "updatedAt": "2026-12-24T21:04:59.384Z",
+    "model": "vision-manual-verify"
+  }
+}
