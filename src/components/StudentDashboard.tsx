@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import { ArrowRight, BookOpen, Clock, FileArchive, Target, Zap } from 'lucide-react';
 import { STARTER_WEEKLY_ACTIVITY } from '../data/starterCatalogue';
+import { OAU_LOGO_URL } from '../lib/platformConfig';
 import type {
   Announcement,
   Course,
@@ -119,7 +120,7 @@ export function StudentDashboard({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-start gap-3.5 min-w-0">
           <img
-            src="/src/assets/images/regenerated_image_1798493687361.jpg"
+            src={OAU_LOGO_URL}
             alt="Obafemi Awolowo University Crest"
             className="w-11 h-11 rounded-xl bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0 mt-0.5"
           />
