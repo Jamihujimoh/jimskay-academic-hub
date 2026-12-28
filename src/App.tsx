@@ -472,7 +472,7 @@ function AppShell() {
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
             <img
-              src="/src/assets/images/regenerated_image_1798493700052.jpg"
+              src={OAU_LOGO_URL}
               alt="OAU Crest"
               className="lg:hidden w-7 h-7 rounded-md bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
