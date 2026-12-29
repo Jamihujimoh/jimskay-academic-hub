@@ -49,18 +49,35 @@ export async function fetchSlideTranscriptions(force = false): Promise<Transcrip
 
   inflightFetch = (async () => {
     try {
-      const resp = await fetch('/api/transcriptions');
-      if (!resp.ok) {
-        const fallback = readLocalCache();
-        memoryCache = fallback;
-        return fallback;
+      try {
+        const resp = await fetch('/api/transcriptions', { headers: { Accept: 'application/json' } });
+        const contentType = resp.headers.get('content-type') || '';
+        if (resp.ok && contentType.includes('application/json')) {
+          const data = (await resp.json()) as { transcriptions?: TranscriptionMap };
+          const map = data.transcriptions || {};
+          memoryCache = map;
+          writeLocalCache(map);
+          return map;
+        }
+      } catch {
+        // fall through to static manifest
       }
-      const data = (await resp.json()) as { transcriptions?: TranscriptionMap };
-      const map = data.transcriptions || {};
-      memoryCache = map;
-      writeLocalCache(map);
-      return map;
-    } catch {
+
+      try {
+        const staticResp = await fetch('/slide-transcriptions.json', {
+          headers: { Accept: 'application/json' },
+        });
+        const contentType = staticResp.headers.get('content-type') || '';
+        if (staticResp.ok && contentType.includes('application/json')) {
+          const data = (await staticResp.json()) as { transcriptions?: TranscriptionMap };
+          const map = { ...(data.transcriptions || {}), ...readLocalCache() };
+          memoryCache = map;
+          return map;
+        }
+      } catch {
+        // fall through to localStorage cache
+      }
+
       const fallback = readLocalCache();
       memoryCache = fallback;
       return fallback;

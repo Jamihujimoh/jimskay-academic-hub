@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, Eye, EyeOff, Lock, Mail, User as UserIcon, X } from 'lucide-react';
-import { OAU_LOGO_URL } from '../lib/platformConfig';
+import { OAU_LOGO_FALLBACK_URL, OAU_LOGO_URL } from '../lib/platformConfig';
 
 export type AuthModalMode = 'login' | 'register' | 'reset';
 
@@ -156,6 +156,10 @@ export function AuthModal({
             <img
               src={OAU_LOGO_URL}
               alt="Obafemi Awolowo University Crest"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+              }}
               className="w-10 h-10 rounded-lg bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
             <div>

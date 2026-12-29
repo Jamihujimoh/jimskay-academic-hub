@@ -10,6 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { fetchProjectFiles } from '../lib/files';
 import { formatBytes, PLATFORM_DEFAULTS } from '../lib/platformConfig';
 import {
   deleteCourse,
@@ -120,7 +121,7 @@ export function AdminPortalView({
       fetchAllUsers(),
       fetchQuestionReports(),
       fetchAuditLogs(),
-      fetch('/api/files').then((res) => (res.ok ? res.json() : { files: [] })),
+      fetchProjectFiles(),
     ]);
 
     if (usersRes.status === 'fulfilled') {

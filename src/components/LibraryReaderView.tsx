@@ -24,6 +24,7 @@ import {
   type CurriculumTopic,
   type TopicSlideRef,
 } from '../data/curriculum';
+import { fetchProjectFiles } from '../lib/files';
 import { formatBytes } from '../lib/platformConfig';
 import {
   buildDocumentHierarchy,
@@ -98,10 +99,9 @@ export function LibraryReaderView({
   useEffect(() => {
     setLoadingFiles(true);
     Promise.all([
-      fetch('/api/files')
-        .then((r) => (r.ok ? r.json() : { files: [] }))
-        .then((data) => (Array.isArray(data.files) ? data.files : []))
-        .catch(() => []),
+      fetchProjectFiles()
+        .then((data) => (Array.isArray(data.files) ? (data.files as LocalUploadedFile[]) : []))
+        .catch(() => [] as LocalUploadedFile[]),
       fetchSlideTranscriptions(),
     ])
       .then(([files, tMap]) => {

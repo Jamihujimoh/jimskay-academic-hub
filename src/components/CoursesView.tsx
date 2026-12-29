@@ -20,6 +20,7 @@ import {
   type CurriculumCoverageStatus,
 } from '../data/curriculum';
 import { EQUATION_TABLES } from '../data/starterCatalogue';
+import { fetchProjectFiles } from '../lib/files';
 import { formatBytes } from '../lib/platformConfig';
 import { fetchSlideTranscriptions, type TranscriptionMap } from '../lib/transcriptions';
 import { MathFormula, MathRichNotes, MathText } from './MathText';
@@ -84,8 +85,7 @@ export function CoursesView({
   }>>([]);
 
   useEffect(() => {
-    fetch('/api/files')
-      .then((r) => (r.ok ? r.json() : { files: [] }))
+    fetchProjectFiles()
       .then((data) => setLocalSlides(Array.isArray(data.files) ? data.files : []))
       .catch(() => setLocalSlides([]));
     fetchSlideTranscriptions()

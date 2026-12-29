@@ -11,6 +11,7 @@ export const PLATFORM_DEFAULTS = {
 };
 
 export const OAU_LOGO_URL = '/oau-logo.png';
+export const OAU_LOGO_FALLBACK_URL = '/oau-logo.png';
 export const HERO_LIBRARY_IMAGE = '/src/assets/images/hero_campus_library_1798129362054.jpg';
 export const MATH_COVER_IMAGE = '/src/assets/images/course_stem_calculus_1798129361499.jpg';
 export const CHEM_COVER_IMAGE = '/src/assets/images/course_chemistry_lab_1798129363753.jpg';

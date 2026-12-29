@@ -8,19 +8,6 @@ import { z } from 'zod';
 import { GoogleGenAI } from '@google/genai';
 import { createServer as createViteServer } from 'vite';
 import { fileURLToPath } from 'url';
-import { verifyBearerUser, type VerifiedUser } from './server-lib/auth.ts';
-import {
-  ASSISTANT_NOTICE,
-  KNOWN_COURSE_FOLDERS,
-  assistantAskSchema,
-  buildAssistantRequest,
-  convertTranscriptionSchema,
-  draftQuestions,
-  draftQuestionsSchema,
-  normalizeCourseFolder,
-  transcribeSlide,
-  type StoredTranscription,
-} from './server-lib/academic-ai.ts';
 
 dotenv.config();
 
@@ -34,10 +21,23 @@ const DATA_DIR = path.resolve(ROOT_DIR, 'data');
 const MANIFEST_PATH = path.resolve(DATA_DIR, 'uploads-manifest.json');
 const EXAM_SESSIONS_PATH = path.resolve(DATA_DIR, 'exam-sessions.json');
 const TRANSCRIPTIONS_PATH = path.resolve(DATA_DIR, 'slide-transcriptions.json');
+const FIREBASE_CONFIG_PATH = path.resolve(ROOT_DIR, 'firebase-applet-config.json');
 
 // Ensure project-local upload & persistence directories exist
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 fs.mkdirSync(DATA_DIR, { recursive: true });
+
+interface FirebaseAppletConfig {
+  projectId: string;
+  apiKey: string;
+  firestoreDatabaseId: string;
+}
+
+const firebaseConfig: FirebaseAppletConfig = fs.existsSync(FIREBASE_CONFIG_PATH)
+  ? JSON.parse(fs.readFileSync(FIREBASE_CONFIG_PATH, 'utf-8'))
+  : { projectId: '', apiKey: '', firestoreDatabaseId: '(default)' };
+
+const BOOTSTRAPPED_ADMIN_EMAIL = 'jimohjamihu6@gmail.com';
 
 // Server-side Gemini client (strictly server-only; never exposed to browser)
 const geminiApiKey = process.env.GEMINI_API_KEY;
@@ -49,6 +49,14 @@ const ai = geminiApiKey
   : null;
 
 // --- Types ---
+
+interface VerifiedUser {
+  uid: string;
+  email: string;
+  emailVerified: boolean;
+  idToken: string;
+  role: 'student' | 'lecturer' | 'admin';
+}
 
 interface UploadManifestItem {
   id: string;
@@ -63,6 +71,32 @@ interface UploadManifestItem {
   courseCode?: string;
   title?: string;
   createdAt: string;
+}
+
+const KNOWN_COURSE_FOLDERS = new Set([
+  'MTH101',
+  'MTH103',
+  'CHM101',
+  'CHM107',
+  'PHY101',
+  'PHY103',
+  'PHY107',
+  'GET101',
+  'GST111',
+  'MEE101',
+  'LIB001',
+  'BIO101',
+  'OTHER',
+]);
+
+function normalizeCourseFolder(raw?: unknown): string {
+  const cleaned = String(raw || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, '')
+    .slice(0, 16);
+  if (!cleaned) return 'OTHER';
+  if (KNOWN_COURSE_FOLDERS.has(cleaned)) return cleaned;
+  return cleaned;
 }
 
 function encodeRelativeFileUrl(relPath: string): string {
@@ -208,8 +242,110 @@ function persistExamSessions(): void {
   writeJsonFile(EXAM_SESSIONS_PATH, values);
 }
 
+// --- Auth Verification via Firebase Identity Toolkit & Firestore REST ---
+
+async function firestoreDocExists(collection: string, docId: string, idToken: string): Promise<boolean> {
+  if (!firebaseConfig.projectId || !firebaseConfig.firestoreDatabaseId) return false;
+  const safeId = encodeURIComponent(docId);
+  const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents/${collection}/${safeId}`;
+  try {
+    const resp = await fetch(url, {
+      headers: { Authorization: `Bearer ${idToken}` },
+    });
+    return resp.ok;
+  } catch {
+    return false;
+  }
+}
+
+const TOKEN_CACHE_TTL_MS = 60_000;
+const TOKEN_CACHE_MAX = 200;
+const verifiedTokenCache = new Map<string, { user: VerifiedUser; expiresAt: number }>();
+
+function hashToken(token: string): string {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
+
+function getCachedToken(key: string, requireRole: boolean): VerifiedUser | null {
+  const entry = verifiedTokenCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    verifiedTokenCache.delete(key);
+    return null;
+  }
+  if (requireRole && !entry.user.role) return null;
+  return entry.user;
+}
+
+function setCachedToken(key: string, user: VerifiedUser): void {
+  if (verifiedTokenCache.size >= TOKEN_CACHE_MAX) {
+    const oldestKey = verifiedTokenCache.keys().next().value;
+    if (oldestKey) verifiedTokenCache.delete(oldestKey);
+  }
+  verifiedTokenCache.set(key, { user, expiresAt: Date.now() + TOKEN_CACHE_TTL_MS });
+}
+
+async function verifyBearerUser(
+  req: Request,
+  options?: { skipRoleLookup?: boolean }
+): Promise<VerifiedUser | null> {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
+  const idToken = authHeader.slice(7).trim();
+  if (!idToken || !firebaseConfig.apiKey) return null;
+
+  const skipRole = Boolean(options?.skipRoleLookup);
+  const cacheKey = `${hashToken(idToken)}:${skipRole ? 'auth' : 'role'}`;
+  const cached = getCachedToken(cacheKey, !skipRole);
+  if (cached) return cached;
+
+  // If a full role-resolved entry is already cached, reuse it for auth-only routes too
+  if (skipRole) {
+    const cachedFull = getCachedToken(`${hashToken(idToken)}:role`, false);
+    if (cachedFull) return cachedFull;
+  }
+
+  try {
+    const resp = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseConfig.apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      }
+    );
+    if (!resp.ok) return null;
+    const data = (await resp.json()) as {
+      users?: Array<{ localId: string; email?: string; emailVerified?: boolean }>;
+    };
+    const u = data.users?.[0];
+    if (!u || !u.localId) return null;
+
+    const email = (u.email || '').toLowerCase();
+    const emailVerified = Boolean(u.emailVerified);
+    let role: 'student' | 'lecturer' | 'admin' = 'student';
+
+    if (emailVerified && email === BOOTSTRAPPED_ADMIN_EMAIL) {
+      role = 'admin';
+    } else if (!skipRole) {
+      const [isAdmin, isLecturer] = await Promise.all([
+        firestoreDocExists('admins', u.localId, idToken),
+        firestoreDocExists('lecturers', u.localId, idToken),
+      ]);
+      if (isAdmin) role = 'admin';
+      else if (isLecturer) role = 'lecturer';
+    }
+
+    const user: VerifiedUser = { uid: u.localId, email, emailVerified, idToken, role };
+    setCachedToken(cacheKey, user);
+    return user;
+  } catch {
+    return null;
+  }
+}
+
 async function requireAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
-  const user = await verifyBearerUser(req.headers.authorization, { skipRoleLookup: true });
+  const user = await verifyBearerUser(req, { skipRoleLookup: true });
   if (!user) {
     res.status(401).json({ error: 'Authentication required. Please sign in and retry.' });
     return;
@@ -219,7 +355,7 @@ async function requireAuth(req: Request, res: Response, next: NextFunction): Pro
 }
 
 async function requireStaff(req: Request, res: Response, next: NextFunction): Promise<void> {
-  const user = await verifyBearerUser(req.headers.authorization);
+  const user = await verifyBearerUser(req);
   if (!user) {
     res.status(401).json({ error: 'Authentication required.' });
     return;
@@ -322,6 +458,24 @@ const answerExamSchema = z.object({
   questionId: z.string().min(1).max(128),
   selectedAnswer: z.string().max(500),
   flagged: z.boolean().optional(),
+});
+
+const assistantAskSchema = z.object({
+  question: z.string().min(2).max(2000),
+  courseCode: z.string().max(24).optional(),
+  courseTitle: z.string().max(160).optional(),
+  topicTitle: z.string().max(160).optional(),
+  materialContext: z.string().max(6000).optional(),
+  mode: z.enum(['explain_simple', 'explain_advanced', 'worked_solution', 'summarize', 'study_plan']).default('explain_simple'),
+  stream: z.boolean().optional(),
+});
+
+const draftQuestionsSchema = z.object({
+  courseCode: z.string().min(2).max(24),
+  topicTitle: z.string().min(2).max(160),
+  difficulty: z.enum(['beginner', 'intermediate', 'advanced', 'expert']).default('intermediate'),
+  count: z.number().int().min(1).max(10).default(3),
+  syllabusNotes: z.string().max(4000).optional(),
 });
 
 function normalizeAnswer(val: string): string {
@@ -447,6 +601,68 @@ async function startServer() {
 
   // --- Computer-Typeset Slide Transcriptions (Handwritten Notes -> Text, LaTeX, Tables) ---
 
+  interface StoredTranscription {
+    filePath: string;
+    courseCode: string;
+    originalFileName: string;
+    title: string;
+    topic: string;
+    slideType: 'handwritten_note' | 'typed_slide' | 'timetable' | 'diagram' | 'portal_screenshot';
+    isHandwritten: boolean;
+    markdown: string;
+    keyEquations: Array<{ label: string; expression: string; meaning: string }>;
+    updatedAt: string;
+    model: string;
+  }
+
+  const convertTranscriptionSchema = z.object({
+    filePath: z.string().min(1).max(600),
+    courseCode: z.string().max(32).optional(),
+    titleHint: z.string().max(200).optional(),
+    // Optional data URL / base64 snapshot for PDF pages rendered via PDF.js canvas
+    imageBase64: z.string().max(12 * 1024 * 1024).optional(),
+    mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']).optional(),
+    force: z.boolean().optional(),
+  });
+
+  const TRANSCRIPTION_SYSTEM_PROMPT = `You are an expert university textbook typesetter and STEM academic editor for Obafemi Awolowo University (OAU) 100-level courses.
+Convert handwritten or image lecture slides into crisp, accurate, computer-typeset Markdown with standard LaTeX math ($...$ inline, $$...$$ block) and chemistry (\\ce{...} when needed).
+Rules:
+1. Transcribe every legible definition, derivation, question, worked solution, diagram description, timetable row, and note faithfully. Never invent missing text or fake numbers; mark truly unreadable ink as [unclear].
+2. Normalize vector notation strictly to standard LaTeX: $\\vec{a}$, $\\vec{AB}$, $\\hat{i}$, $\\hat{j}$, $\\hat{k}$, $\\hat{u}$, $|\\vec{a}|$, $\\cdot$, $\\times$.
+3. Use clean headings (##, ###), bold labels, numbered steps, and **Markdown tables** (| Column | Column |) whenever a slide contains a timetable, comparison, component breakdown, law list, or set of key equations.
+4. Always append a concise **## Summary Equation Table** if the slide contains formulas/equations (or a clean **Key Takeaway Table** for conceptual slides).
+5. For two-column handwritten pages, read the left column top-to-bottom first, then the right column top-to-bottom.
+6. For hand-drawn diagrams, include a crisp **> Diagram Note:** blockquote describing labeled vertices, arrows, and relationships.
+7. Output strictly valid JSON matching the schema.`;
+
+  const TRANSCRIPTION_SCHEMA = {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      topic: { type: 'string' },
+      slideType: {
+        type: 'string',
+        enum: ['handwritten_note', 'typed_slide', 'timetable', 'diagram', 'portal_screenshot'],
+      },
+      isHandwritten: { type: 'boolean' },
+      markdown: { type: 'string' },
+      keyEquations: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            label: { type: 'string' },
+            expression: { type: 'string' },
+            meaning: { type: 'string' },
+          },
+          required: ['label', 'expression', 'meaning'],
+        },
+      },
+    },
+    required: ['title', 'topic', 'slideType', 'isHandwritten', 'markdown', 'keyEquations'],
+  };
+
   app.get('/api/transcriptions', (_req: Request, res: Response) => {
     const store = readJsonFile<Record<string, StoredTranscription>>(TRANSCRIPTIONS_PATH, {});
     res.json({
@@ -517,18 +733,52 @@ async function startServer() {
     }
 
     try {
-      const saved = await transcribeSlide(ai, {
-        filePath: requestedKey,
-        courseCode,
-        titleHint,
-        originalFileName: originalName,
-        imageBase64: imgData,
-        mimeType: imgMime,
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        system_instruction: TRANSCRIPTION_SYSTEM_PROMPT,
+        input: [
+          { type: 'image', mime_type: imgMime, data: imgData },
+          {
+            type: 'text',
+            text: `Course: ${courseCode || 'Academic'}\nSource: ${titleHint || originalName}\nConvert this lecture slide image into computer-typeset university textbook Markdown with clean LaTeX equations and Markdown equation/summary tables.`,
+          },
+        ],
+        generation_config: { thinking_level: 'minimal' },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: TRANSCRIPTION_SCHEMA,
+        },
+        store: false,
       });
-      if (!saved) {
+
+      const raw = (interaction.output_text || '').trim();
+      const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+      const out = JSON.parse(cleaned) as Partial<StoredTranscription>;
+      if (!out.markdown || !out.title) {
         res.status(502).json({ error: 'Could not extract structured text from this slide. Please try again.' });
         return;
       }
+
+      const saved: StoredTranscription = {
+        filePath: requestedKey,
+        courseCode: normalizeCourseFolder(courseCode || requestedKey.split('/')[2] || 'OTHER'),
+        originalFileName: originalName,
+        title: String(out.title).trim().slice(0, 180),
+        topic: String(out.topic || courseCode || 'Lecture Notes').trim().slice(0, 100),
+        slideType: out.slideType || 'handwritten_note',
+        isHandwritten: Boolean(out.isHandwritten),
+        markdown: String(out.markdown).trim(),
+        keyEquations: Array.isArray(out.keyEquations)
+          ? out.keyEquations.slice(0, 12).map((eq) => ({
+              label: String(eq.label || '').trim(),
+              expression: String(eq.expression || '').replace(/^\$+|\$+$/g, '').trim(),
+              meaning: String(eq.meaning || '').trim(),
+            }))
+          : [],
+        updatedAt: new Date().toISOString(),
+        model: 'gemini-helium',
+      };
 
       store[requestedKey] = saved;
       writeJsonFile(TRANSCRIPTIONS_PATH, store);
@@ -847,8 +1097,28 @@ async function startServer() {
       res.status(400).json({ error: 'Please enter a valid academic question.' });
       return;
     }
-    const wantStream = parsed.data.stream;
-    const request = buildAssistantRequest(parsed.data);
+    const { question, courseCode, courseTitle, topicTitle, materialContext, mode, stream: wantStream } = parsed.data;
+    const modeGuidance: Record<string, string> = {
+      explain_simple: 'Explain clearly for a 100-level university student using intuitive analogies and clean steps.',
+      explain_advanced: 'Provide a rigorous university-level derivation or deeper conceptual treatment with proper notation.',
+      worked_solution: 'Walk through the solution step by step, clearly labeling formulas, substitutions, units, and final answer.',
+      summarize: 'Summarize the core definitions, laws, and revision takeaways concisely in structured bullet points.',
+      study_plan: 'Create a practical, realistic revision plan broken into focused study blocks with active recall checkpoints.',
+    };
+
+    const thinkingLevel: 'minimal' | 'low' =
+      mode === 'worked_solution' || mode === 'explain_advanced' ? 'low' : 'minimal';
+
+    const notice = 'Generated study guidance — verify against official lecturer notes and approved course textbooks.';
+
+    const systemInstruction = `You are the Academic Study Assistant inside Jimskay Academic Hub.
+- Be accurate, direct, concise, and honest. Jump straight to the answer without filler preambles.
+- Never invent official university past paper questions, examination dates, or citations.
+- Use clean LaTeX math ($...$ inline, $$...$$ display) whenever writing formulas.
+- ${modeGuidance[mode]}
+${courseCode ? `Course context: ${courseCode}${courseTitle ? ` — ${courseTitle}` : ''}.` : ''}
+${topicTitle ? `Topic focus: ${topicTitle}.` : ''}
+${materialContext ? `Reference excerpt provided by student:\n"""${materialContext.slice(0, 4500)}"""` : 'No uploaded lecture excerpt was attached; state assumptions briefly if needed.'}`;
 
     const useStreaming = Boolean(wantStream || req.headers.accept?.includes('text/event-stream'));
 
@@ -872,7 +1142,14 @@ async function startServer() {
       };
 
       try {
-        const stream = await ai.interactions.create({ ...request, stream: true });
+        const stream = await ai.interactions.create({
+          model: 'gemini-helium',
+          input: question,
+          system_instruction: systemInstruction,
+          generation_config: { thinking_level: thinkingLevel },
+          stream: true,
+          store: false,
+        });
 
         let hasText = false;
         for await (const event of stream) {
@@ -887,7 +1164,7 @@ async function startServer() {
           if (!hasText) {
             writeEvent('delta', { text: 'No response text was returned. Please try rephrasing your question.' });
           }
-          writeEvent('done', { notice: ASSISTANT_NOTICE });
+          writeEvent('done', { notice });
           res.end();
         }
       } catch (error) {
@@ -903,10 +1180,16 @@ async function startServer() {
     }
 
     try {
-      const interaction = await ai.interactions.create(request);
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: question,
+        system_instruction: systemInstruction,
+        generation_config: { thinking_level: thinkingLevel },
+        store: false,
+      });
       res.json({
         answer: interaction.output_text || 'No response text was returned. Please try rephrasing your question.',
-        notice: ASSISTANT_NOTICE,
+        notice,
       });
     } catch (error) {
       console.error('Assistant API error:', error);
@@ -929,10 +1212,45 @@ async function startServer() {
       res.status(400).json({ error: 'Invalid question drafting parameters.' });
       return;
     }
+    const { courseCode, topicTitle, difficulty, count, syllabusNotes } = parsed.data;
+
     try {
-      const questions = await draftQuestions(ai, parsed.data);
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: `Author ${count} original university-level ${difficulty} multiple-choice practice questions for ${courseCode} on the topic "${topicTitle}".
+${syllabusNotes ? `Focus strictly on these verified syllabus notes:\n${syllabusNotes}` : 'Ensure concepts are foundational, accurate, and unambiguous.'}
+Avoid repetitive filler or trivial number swaps. Verify every calculation and provide a clear explanation and worked solution where applicable.`,
+        system_instruction: 'You are a university assessment designer. Author original practice questions only. Never claim questions come from past papers.',
+        generation_config: { thinking_level: 'low' },
+        store: false,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                stem: { type: 'string' },
+                options: { type: 'array', items: { type: 'string' } },
+                correctAnswer: { type: 'string' },
+                explanation: { type: 'string' },
+                workedSolution: { type: 'string' },
+                formula: { type: 'string' },
+              },
+              required: ['stem', 'options', 'correctAnswer', 'explanation'],
+            },
+          },
+        },
+      });
+      const raw = (interaction.output_text || '[]')
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/```\s*$/i, '')
+        .trim();
+      const drafted = JSON.parse(raw);
       res.json({
-        questions,
+        questions: Array.isArray(drafted) ? drafted : [],
         status: 'draft',
         sourceClassification: 'original',
         notice: 'Draft questions require human verification before publication.',

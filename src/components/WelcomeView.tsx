@@ -13,6 +13,7 @@ import {
   CHEM_COVER_IMAGE,
   HERO_LIBRARY_IMAGE,
   MATH_COVER_IMAGE,
+  OAU_LOGO_FALLBACK_URL,
   OAU_LOGO_URL,
   PHY_COVER_IMAGE,
 } from '../lib/platformConfig';
@@ -129,6 +130,10 @@ export function WelcomeView({
             <img
               src={OAU_LOGO_URL}
               alt="Obafemi Awolowo University Crest"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+              }}
               className="w-8 h-8 rounded-md bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
             <span>{platformName}</span>
@@ -192,9 +197,20 @@ export function WelcomeView({
         <section className="max-w-7xl mx-auto px-5 sm:px-6 pt-10 pb-12 lg:pt-16 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-medium text-amber-700 dark:text-amber-400 tracking-wide mb-4">
-                Obafemi Awolowo University · 2025/2026 Harmattan
-              </p>
+              <div className="inline-flex items-center gap-2.5 mb-4">
+                <img
+                  src={OAU_LOGO_URL}
+                  alt="Obafemi Awolowo University Crest"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+                  }}
+                  className="w-6 h-6 rounded bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
+                />
+                <p className="text-xs font-medium text-amber-700 dark:text-amber-400 tracking-wide">
+                  Obafemi Awolowo University · 2025/2026 Harmattan
+                </p>
+              </div>
 
               <h1
                 className="font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.08] mb-5 max-w-2xl"
@@ -540,6 +556,10 @@ export function WelcomeView({
             <img
               src={OAU_LOGO_URL}
               alt="OAU Crest"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+              }}
               className="w-5 h-5 rounded bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
             {platformName} · Obafemi Awolowo University, Ile-Ife

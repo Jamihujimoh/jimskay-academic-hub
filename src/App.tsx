@@ -37,7 +37,7 @@ import { LecturerPortalView } from './components/LecturerPortalView';
 import { AdminPortalView } from './components/AdminPortalView';
 import { MathText } from './components/MathText';
 import { cleanQuestionStem } from './lib/questionFormat';
-import { OAU_LOGO_URL } from './lib/platformConfig';
+import { OAU_LOGO_FALLBACK_URL, OAU_LOGO_URL } from './lib/platformConfig';
 import {
   createDiscussionPost,
   createFlashcard,
@@ -375,6 +375,10 @@ function AppShell() {
             <img
               src={OAU_LOGO_URL}
               alt="Obafemi Awolowo University Crest"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+              }}
               className="w-8 h-8 rounded-lg bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
             <span className="truncate">{platformSettings.platformName}</span>
@@ -474,6 +478,10 @@ function AppShell() {
             <img
               src={OAU_LOGO_URL}
               alt="OAU Crest"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+              }}
               className="lg:hidden w-7 h-7 rounded-md bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
             <span className="text-sm font-medium text-slate-600 dark:text-slate-400 truncate">

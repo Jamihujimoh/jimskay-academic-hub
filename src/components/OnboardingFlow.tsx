@@ -8,6 +8,7 @@ import {
   INSTITUTIONS,
   LEVELS,
   OAU_COLLEGES,
+  OAU_LOGO_FALLBACK_URL,
   OAU_LOGO_URL,
   PLATFORM_DEFAULTS,
 } from '../lib/platformConfig';
@@ -218,6 +219,10 @@ export function OnboardingFlow({ profile, courses, platformName, onComplete, onS
             <img
               src={OAU_LOGO_URL}
               alt="Obafemi Awolowo University Crest"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = OAU_LOGO_FALLBACK_URL;
+              }}
               className="w-12 h-12 rounded-xl bg-white p-1 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
             />
             <div className="min-w-0">

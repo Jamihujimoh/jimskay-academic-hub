@@ -380,7 +380,7 @@ export function LecturerPortalView({
             <h2 className="text-base font-semibold">Upload Lecture Material to Project Files</h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Files uploaded here are saved directly inside their course folder (<code className="font-mono">public/uploads/&lt;COURSE&gt;/</code>) as part of this project and indexed in Firestore metadata—Firebase Storage is not used. Permitted types: PDF, PPT/PPTX, DOC/DOCX, TXT, MD, CSV, PNG, JPG, WEBP (max 20 MB).
+            Files uploaded here are saved inside their course folder (using project files in <code className="font-mono">public/uploads/&lt;COURSE&gt;/</code> locally or Netlify Blobs on Netlify) and indexed in Firestore metadata—Firebase Storage is not used. Permitted types: PDF, PPT/PPTX, DOC/DOCX, TXT, MD, CSV, PNG, JPG, WEBP (max 20 MB locally, 4.5 MB on Netlify).
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
