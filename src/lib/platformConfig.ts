@@ -207,7 +207,7 @@ export const DEPARTMENTS_SUGGESTIONS = Array.from(
 );
 
 /**
- * Automatically recommends courses from the 12 starter OAU 100-level courses
+ * Automatically recommends courses from the 13 starter OAU 100-level courses
  * based on the student's selected department and faculty.
  */
 export function getRecommendedCoursesForDepartment(
@@ -217,7 +217,7 @@ export function getRecommendedCoursesForDepartment(
 ): string[] {
   const dept = department.toLowerCase();
   const fac = faculty.toLowerCase();
-  const all12 = [
+  const all13 = [
     'mth-101',
     'mth-103',
     'chm-101',
@@ -228,6 +228,7 @@ export function getRecommendedCoursesForDepartment(
     'get-101',
     'gst-111',
     'mee-101',
+    'cee-101',
     'lib-001',
     'bio-101',
   ];
@@ -258,6 +259,7 @@ export function getRecommendedCoursesForDepartment(
       'get-101',
       'gst-111',
       'mee-101',
+      'cee-101',
       'lib-001',
     ];
     if (dept.includes('agricultural') || dept.includes('food')) {
@@ -340,6 +342,7 @@ export function getRecommendedCoursesForDepartment(
       'phy-101',
       'phy-107',
       'mee-101',
+      'cee-101',
       'gst-111',
       'lib-001',
     ];
@@ -362,7 +365,7 @@ export function getRecommendedCoursesForDepartment(
   }
 
   const deduped = Array.from(new Set(recommended));
-  const allowed = availableCourseIds.length > 0 ? new Set(availableCourseIds) : new Set(all12);
+  const allowed = availableCourseIds.length > 0 ? new Set(availableCourseIds) : new Set(all13);
   const filtered = deduped.filter((id) => allowed.has(id));
   return filtered.length > 0 ? filtered : Array.from(allowed).slice(0, 6);
 }

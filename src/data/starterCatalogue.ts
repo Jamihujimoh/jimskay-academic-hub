@@ -255,6 +255,29 @@ export const STARTER_COURSES: Course[] = [
     outlineTopics: curriculumTitles('bio-101', []),
     status: 'published',
   },
+  {
+    id: 'cee-101',
+    code: 'CEE 101',
+    title: 'Introduction to Civil Engineering',
+    institution: PLATFORM_DEFAULTS.defaultInstitution,
+    faculty: 'Faculty of Technology',
+    department: 'Civil Engineering',
+    level: '100 Level',
+    semester: 'Harmattan',
+    units: 2,
+    description:
+      'History, branches, engineering materials, building construction, surveying, structural fundamentals, soil & foundations, water/environmental systems, transportation, construction management, professional bodies (NSE, COREN, NICE, ICE, ASCE), ethics, careers, and allied professions.',
+    verificationStatus: 'proposed',
+    targetQuestionCount: 5000,
+    syllabusVersion: 'Provisional v1.0',
+    learningObjectives: [
+      'Trace the historical evolution, major branches, and societal impact of civil engineering globally and in Nigeria.',
+      'Explain fundamental principles of materials, building construction, surveying, structures, geotechnics, water/environment, transport, and construction management.',
+      'Distinguish the mandates of NSE, COREN, NICE, and international bodies alongside roles in government, industry, academia, and allied professions.',
+    ],
+    outlineTopics: curriculumTitles('cee-101', []),
+    status: 'published',
+  },
 ];
 
 export const STARTER_TOPICS: Topic[] = [

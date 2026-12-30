@@ -14,7 +14,7 @@ import {
 import { doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../lib/firebase';
 import { handleFirestoreError, OperationType } from '../lib/firestoreErrors';
-import { fetchPlatformSettings, resolveUserRole } from '../lib/firestoreService';
+import { fetchPlatformSettings, readCachedPlatformSettings, resolveUserRole } from '../lib/firestoreService';
 import { PLATFORM_DEFAULTS } from '../lib/platformConfig';
 import type { PlatformSettings, PortalMode, UserProfile, UserRole } from '../types/academic';
 
@@ -31,7 +31,7 @@ interface AuthContextValue {
   portalMode: PortalMode;
   setPortalMode: (mode: PortalMode) => void;
   platformSettings: PlatformSettings;
-  refreshPlatformSettings: () => Promise<void>;
+  refreshPlatformSettings: (override?: PlatformSettings) => Promise<void>;
   refreshProfile: () => Promise<void>;
   signInWithGoogle: () => Promise<AuthActionResult>;
   signInWithEmail: (email: string, password: string) => Promise<AuthActionResult>;
@@ -117,16 +117,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [googleLoading, setGoogleLoading] = useState(false);
   const googleInFlightRef = useRef(false);
   const profileSyncPromisesRef = useRef<Map<string, Promise<void>>>(new Map());
-  const [platformSettings, setPlatformSettings] = useState<PlatformSettings>({
-    platformName: PLATFORM_DEFAULTS.platformName,
-    tagline: PLATFORM_DEFAULTS.tagline,
-    defaultInstitution: PLATFORM_DEFAULTS.defaultInstitution,
-    defaultSession: PLATFORM_DEFAULTS.defaultSession,
-    defaultSemester: PLATFORM_DEFAULTS.defaultSemester,
-    defaultTargetQuestions: PLATFORM_DEFAULTS.defaultTargetQuestions,
-    allowStudentDiscussions: true,
-    seeded: false,
-  });
+  const [platformSettings, setPlatformSettings] = useState<PlatformSettings>(() =>
+    readCachedPlatformSettings()
+  );
 
   const THEME_STORAGE_KEY = 'jimskay_theme_v2';
 
@@ -174,7 +167,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const refreshPlatformSettings = useCallback(async () => {
+  const refreshPlatformSettings = useCallback(async (override?: PlatformSettings) => {
+    if (override) {
+      setPlatformSettings(override);
+      return;
+    }
     const settings = await fetchPlatformSettings();
     setPlatformSettings(settings);
   }, []);
@@ -193,7 +190,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const snap = await getDoc(ref);
         if (snap.exists()) {
           const data = snap.data() as UserProfile;
-          setProfile(data);
+          const now = new Date();
+          const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+          if (data.lastStudyDate !== todayIso) {
+            updateDoc(ref, {
+              lastStudyDate: todayIso,
+              updatedAt: serverTimestamp(),
+            }).catch(() => {});
+            setProfile({ ...data, lastStudyDate: todayIso });
+          } else {
+            setProfile(data);
+          }
         } else {
           const initial: Omit<UserProfile, 'createdAt' | 'updatedAt'> = {
             uid: u.uid,
@@ -240,6 +247,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     void refreshPlatformSettings();
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
+      void refreshPlatformSettings();
       if (nextUser) {
         try {
           await loadOrCreateProfile(nextUser);

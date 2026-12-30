@@ -25,6 +25,8 @@ import type {
 
 interface StudentDashboardProps {
   profile: UserProfile | null;
+  defaultSession?: string;
+  defaultSemester?: string;
   courses: Course[];
   topics: Topic[];
   progress: UserProgress[];
@@ -39,6 +41,8 @@ interface StudentDashboardProps {
 
 export function StudentDashboard({
   profile,
+  defaultSession,
+  defaultSemester,
   courses,
   topics,
   progress,
@@ -134,7 +138,7 @@ export function StudentDashboard({
               {profile?.college ? ` · ${profile.college}` : ''}
               {profile?.faculty ? ` · ${profile.faculty}` : ''}
               {' · '}
-              {profile?.department || '100-Level Foundation'} · {profile?.level || '100 Level'} · {profile?.semester || 'Harmattan'} · {profile?.session || '2025/2026'}
+              {profile?.department || '100-Level Foundation'} · {profile?.level || '100 Level'} · {defaultSemester || profile?.semester || 'Harmattan'} · {defaultSession || profile?.session || '2025/2026'}
             </p>
             <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100 mt-1">
               {profile ? `Welcome back, ${profile.displayName.split(' ')[0]}` : 'Student Academic Control Centre'}
@@ -245,9 +249,9 @@ export function StudentDashboard({
               </div>
               <button
                 onClick={() => onNavigate('courses')}
-                className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
+                className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
               >
-                Manage catalogue
+                + Register / Manage Courses
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-slate-100 dark:border-slate-800">

@@ -25,6 +25,7 @@ const KNOWN_COURSE_FOLDERS = new Set([
   'GET101',
   'GST111',
   'MEE101',
+  'CEE101',
   'LIB001',
   'BIO101',
   'OTHER',

@@ -300,6 +300,8 @@ function AppShell() {
       <>
         <WelcomeView
           platformName={platformSettings.platformName}
+          session={platformSettings.defaultSession}
+          semester={platformSettings.defaultSemester}
           courses={courses}
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -551,6 +553,8 @@ function AppShell() {
           {activeSection === 'dashboard' && (
             <StudentDashboard
               profile={profile}
+              defaultSession={platformSettings.defaultSession}
+              defaultSemester={platformSettings.defaultSemester}
               courses={registeredCourses}
               topics={registeredPublishedTopics}
               progress={progress}
@@ -755,6 +759,18 @@ function AppShell() {
           {activeSection === 'settings' && (
             <SettingsView
               profile={profile}
+              courses={courses}
+              registeredCourseIds={registeredCourseIds}
+              onToggleRegister={async (courseId) => {
+                if (!user) {
+                  openAuthModal('login');
+                  return;
+                }
+                const next = registeredCourseIds.includes(courseId)
+                  ? registeredCourseIds.filter((id) => id !== courseId)
+                  : [...registeredCourseIds, courseId];
+                await updateProfileFields({ registeredCourses: next });
+              }}
               theme={theme}
               onToggleTheme={toggleTheme}
               onUpdateProfile={updateProfileFields}

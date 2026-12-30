@@ -86,6 +86,7 @@ const KNOWN_COURSE_FOLDERS = new Set([
   'MEE101',
   'LIB001',
   'BIO101',
+  'CEE101',
   'OTHER',
 ]);
 
@@ -499,7 +500,7 @@ function isAnswerCorrect(q: ServerQuestionSnapshot, selected: string): boolean {
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '4mb' }));
+  app.use(express.json({ limit: '16mb' }));
 
   // Serve project-stored uploaded files safely with path traversal prevention
   app.use('/uploads', (req: Request, res: Response) => {
@@ -752,13 +753,29 @@ Rules:
         store: false,
       });
 
+      if (!imgData) {
+        res.status(400).json({ error: 'The captured page image was empty. Please wait for the page to render and retry.' });
+        return;
+      }
+
       const raw = (interaction.output_text || '').trim();
-      const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
-      const out = JSON.parse(cleaned) as Partial<StoredTranscription>;
+      const fenceStripped = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+      const jsonMatch = fenceStripped.match(/\{[\s\S]*\}/);
+      const out = JSON.parse(jsonMatch ? jsonMatch[0] : fenceStripped) as Partial<StoredTranscription>;
       if (!out.markdown || !out.title) {
         res.status(502).json({ error: 'Could not extract structured text from this slide. Please try again.' });
         return;
       }
+
+      const allowedSlideTypes = new Set<StoredTranscription['slideType']>([
+        'handwritten_note',
+        'typed_slide',
+        'timetable',
+        'diagram',
+        'portal_screenshot',
+      ]);
+      const safeSlideType: StoredTranscription['slideType'] =
+        out.slideType && allowedSlideTypes.has(out.slideType) ? out.slideType : 'handwritten_note';
 
       const saved: StoredTranscription = {
         filePath: requestedKey,
@@ -766,7 +783,7 @@ Rules:
         originalFileName: originalName,
         title: String(out.title).trim().slice(0, 180),
         topic: String(out.topic || courseCode || 'Lecture Notes').trim().slice(0, 100),
-        slideType: out.slideType || 'handwritten_note',
+        slideType: safeSlideType,
         isHandwritten: Boolean(out.isHandwritten),
         markdown: String(out.markdown).trim(),
         keyEquations: Array.isArray(out.keyEquations)

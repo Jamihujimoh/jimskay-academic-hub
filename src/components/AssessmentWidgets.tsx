@@ -11,11 +11,22 @@ export function getGradeBand(pct: number): { letter: string; remark: string; ton
   return { letter: 'F', remark: 'Needs Review', tone: 'text-rose-600 dark:text-rose-400' };
 }
 
-/** Safe recursive-descent arithmetic evaluator (no eval / Function) */
-export function safeEvaluateExpression(raw: string): string {
-  const expr = raw.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
+/** Safe recursive-descent scientific expression evaluator (no eval / Function) */
+export function safeEvaluateExpression(raw: string, angleMode: 'deg' | 'rad' = 'deg'): string {
+  const expr = raw
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/−/g, '-')
+    .replace(/π/g, 'pi')
+    .replace(/√\(/g, 'sqrt(')
+    .replace(/√([0-9.]+)/g, 'sqrt($1)')
+    .replace(/\s+/g, '')
+    .toLowerCase();
   if (!expr) return '';
-  if (!/^[0-9+\-*/().^]+$/.test(expr)) return 'Error';
+  if (!/^[a-z0-9+\-*/().^,]+$/.test(expr)) return 'Error';
+
+  const toRad = (v: number) => (angleMode === 'deg' ? (v * Math.PI) / 180 : v);
+  const fromRad = (v: number) => (angleMode === 'deg' ? (v * 180) / Math.PI : v);
 
   let pos = 0;
   const peek = () => expr[pos];
@@ -24,9 +35,53 @@ export function safeEvaluateExpression(raw: string): string {
   const parseNumber = (): number => {
     const start = pos;
     while (pos < expr.length && /[0-9.]/.test(expr[pos])) pos++;
+    if (start === pos) throw new Error('num');
     const num = Number(expr.slice(start, pos));
     if (!Number.isFinite(num)) throw new Error('bad');
     return num;
+  };
+
+  const parseIdentifier = (): string => {
+    const start = pos;
+    while (pos < expr.length && /[a-z]/.test(expr[pos])) pos++;
+    return expr.slice(start, pos);
+  };
+
+  const applyFunction = (fn: string, arg: number): number => {
+    switch (fn) {
+      case 'sin':
+        return Math.sin(toRad(arg));
+      case 'cos':
+        return Math.cos(toRad(arg));
+      case 'tan': {
+        const rad = toRad(arg);
+        if (Math.abs(Math.cos(rad)) < 1e-12) throw new Error('undef');
+        return Math.tan(rad);
+      }
+      case 'asin':
+        if (arg < -1 || arg > 1) throw new Error('domain');
+        return fromRad(Math.asin(arg));
+      case 'acos':
+        if (arg < -1 || arg > 1) throw new Error('domain');
+        return fromRad(Math.acos(arg));
+      case 'atan':
+        return fromRad(Math.atan(arg));
+      case 'log':
+        if (arg <= 0) throw new Error('domain');
+        return Math.log10(arg);
+      case 'ln':
+        if (arg <= 0) throw new Error('domain');
+        return Math.log(arg);
+      case 'sqrt':
+        if (arg < 0) throw new Error('domain');
+        return Math.sqrt(arg);
+      case 'abs':
+        return Math.abs(arg);
+      case 'exp':
+        return Math.exp(arg);
+      default:
+        throw new Error('fn');
+    }
   };
 
   const parsePrimary = (): number => {
@@ -43,6 +98,18 @@ export function safeEvaluateExpression(raw: string): string {
       const val = parseAddSub();
       if (consume() !== ')') throw new Error('paren');
       return val;
+    }
+    if (/[a-z]/.test(peek() || '')) {
+      const id = parseIdentifier();
+      if (id === 'pi') return Math.PI;
+      if (id === 'e') return Math.E;
+      if (peek() === '(') {
+        consume();
+        const arg = parseAddSub();
+        if (consume() !== ')') throw new Error('paren');
+        return applyFunction(id, arg);
+      }
+      throw new Error('id');
     }
     return parseNumber();
   };
@@ -84,6 +151,7 @@ export function safeEvaluateExpression(raw: string): string {
   try {
     const res = parseAddSub();
     if (pos !== expr.length || !Number.isFinite(res)) return 'Error';
+    if (Math.abs(res) < 1e-12) return '0';
     return String(Number(res.toPrecision(10)));
   } catch {
     return 'Error';

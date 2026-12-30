@@ -1,5 +1,6 @@
 import type { Question } from '../../types/academic';
 import { getBio101QuestionBank } from './bio101';
+import { getCee101QuestionBank } from './cee101';
 import { getChm101QuestionBank } from './chm101';
 import { getGet101QuestionBank } from './get101';
 import { getGst111QuestionBank } from './gst111';
@@ -11,6 +12,7 @@ import { getPhy101QuestionBank } from './phy101';
 import { getPhy103QuestionBank } from './phy103';
 
 export const BANK_COURSE_IDS = [
+  'cee-101',
   'mee-101',
   'mth-101',
   'mth-103',
@@ -24,9 +26,10 @@ export const BANK_COURSE_IDS = [
 ] as const;
 
 export const QUESTIONS_PER_COURSE = 5000;
-export const TOTAL_BANK_QUESTIONS = BANK_COURSE_IDS.length * QUESTIONS_PER_COURSE; // 50,000
+export const TOTAL_BANK_QUESTIONS = BANK_COURSE_IDS.length * QUESTIONS_PER_COURSE; // 55,000
 
 const LOADERS: Record<string, () => Question[]> = {
+  'cee-101': getCee101QuestionBank,
   'mee-101': getMee101QuestionBank,
   'mth-101': getMth101QuestionBank,
   'mth-103': getMth103QuestionBank,
@@ -41,7 +44,7 @@ const LOADERS: Record<string, () => Question[]> = {
 
 let allCached: Question[] | null = null;
 
-/** Lazily returns 5,000 unique questions for a specific course, or all 50,000 across 10 courses */
+/** Lazily returns 5,000 unique questions for a specific course, or all 55,000 across 11 courses */
 export function getQuestionBankForCourse(courseId?: string): Question[] {
   if (courseId) {
     const loader = LOADERS[courseId];

@@ -48,6 +48,7 @@ const KNOWN_COURSE_FOLDERS = new Set([
   'MEE101',
   'LIB001',
   'BIO101',
+  'CEE101',
   'OTHER',
 ]);
 
@@ -922,8 +923,9 @@ async function handleConvertTranscription(req: Request): Promise<Response> {
     });
 
     const raw = (interaction.output_text || '').trim();
-    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
-    const out = JSON.parse(cleaned) as Partial<StoredTranscription>;
+    const fenceStripped = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+    const jsonMatch = fenceStripped.match(/\{[\s\S]*\}/);
+    const out = JSON.parse(jsonMatch ? jsonMatch[0] : fenceStripped) as Partial<StoredTranscription>;
     if (!out.markdown || !out.title) {
       return jsonResponse(
         { error: 'Could not extract structured text from this slide. Please try again.' },
@@ -931,13 +933,23 @@ async function handleConvertTranscription(req: Request): Promise<Response> {
       );
     }
 
+    const allowedSlideTypes = new Set<StoredTranscription['slideType']>([
+      'handwritten_note',
+      'typed_slide',
+      'timetable',
+      'diagram',
+      'portal_screenshot',
+    ]);
+    const safeSlideType: StoredTranscription['slideType'] =
+      out.slideType && allowedSlideTypes.has(out.slideType) ? out.slideType : 'handwritten_note';
+
     const saved: StoredTranscription = {
       filePath: requestedKey,
       courseCode: normalizeCourseFolder(courseCode || requestedKey.split('/')[2] || 'OTHER'),
       originalFileName: originalName,
       title: String(out.title).trim().slice(0, 180),
       topic: String(out.topic || courseCode || 'Lecture Notes').trim().slice(0, 100),
-      slideType: out.slideType || 'handwritten_note',
+      slideType: safeSlideType,
       isHandwritten: Boolean(out.isHandwritten),
       markdown: String(out.markdown).trim(),
       keyEquations: Array.isArray(out.keyEquations)

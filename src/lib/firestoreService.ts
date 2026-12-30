@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   getDoc,
+  getDocFromServer,
   getDocs,
   setDoc,
   updateDoc,
@@ -51,56 +52,136 @@ function clip(val: string | undefined, max: number): string {
 
 // --- Platform Settings ---
 
-export async function fetchPlatformSettings(): Promise<PlatformSettings> {
-  const path = 'platformSettings/global';
+const SETTINGS_CACHE_KEY = 'jimskay_platform_settings_v1';
+
+function buildDefaultPlatformSettings(): PlatformSettings {
+  return {
+    platformName: PLATFORM_DEFAULTS.platformName,
+    tagline: PLATFORM_DEFAULTS.tagline,
+    defaultInstitution: PLATFORM_DEFAULTS.defaultInstitution,
+    defaultSession: PLATFORM_DEFAULTS.defaultSession,
+    defaultSemester: PLATFORM_DEFAULTS.defaultSemester,
+    defaultTargetQuestions: PLATFORM_DEFAULTS.defaultTargetQuestions,
+    allowStudentDiscussions: true,
+    seeded: false,
+  };
+}
+
+export function readCachedPlatformSettings(): PlatformSettings {
+  const defaults = buildDefaultPlatformSettings();
   try {
-    const snap = await getDoc(doc(db, 'platformSettings', 'global'));
-    if (snap.exists()) {
-      return snap.data() as PlatformSettings;
-    }
+    if (typeof window === 'undefined') return defaults;
+    const raw = window.localStorage.getItem(SETTINGS_CACHE_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as Partial<PlatformSettings>;
     return {
-      platformName: PLATFORM_DEFAULTS.platformName,
-      tagline: PLATFORM_DEFAULTS.tagline,
-      defaultInstitution: PLATFORM_DEFAULTS.defaultInstitution,
-      defaultSession: PLATFORM_DEFAULTS.defaultSession,
-      defaultSemester: PLATFORM_DEFAULTS.defaultSemester,
-      defaultTargetQuestions: PLATFORM_DEFAULTS.defaultTargetQuestions,
-      allowStudentDiscussions: true,
-      seeded: false,
+      platformName: typeof parsed.platformName === 'string' && parsed.platformName.trim().length >= 2
+        ? parsed.platformName.trim()
+        : defaults.platformName,
+      tagline: typeof parsed.tagline === 'string' ? parsed.tagline : defaults.tagline,
+      defaultInstitution: typeof parsed.defaultInstitution === 'string' && parsed.defaultInstitution.trim().length >= 2
+        ? parsed.defaultInstitution.trim()
+        : defaults.defaultInstitution,
+      defaultSession: typeof parsed.defaultSession === 'string' && parsed.defaultSession.trim().length >= 2
+        ? parsed.defaultSession.trim()
+        : defaults.defaultSession,
+      defaultSemester: parsed.defaultSemester === 'Rain' || parsed.defaultSemester === 'Harmattan'
+        ? parsed.defaultSemester
+        : defaults.defaultSemester,
+      defaultTargetQuestions:
+        typeof parsed.defaultTargetQuestions === 'number' && Number.isFinite(parsed.defaultTargetQuestions)
+          ? Math.max(10, Math.min(100000, Math.round(parsed.defaultTargetQuestions)))
+          : defaults.defaultTargetQuestions,
+      allowStudentDiscussions: typeof parsed.allowStudentDiscussions === 'boolean'
+        ? parsed.allowStudentDiscussions
+        : defaults.allowStudentDiscussions,
+      seeded: Boolean(parsed.seeded),
     };
-  } catch (error) {
-    // Allow graceful read before rules propagate
-    console.warn('Using default platform settings:', error);
-    return {
-      platformName: PLATFORM_DEFAULTS.platformName,
-      tagline: PLATFORM_DEFAULTS.tagline,
-      defaultInstitution: PLATFORM_DEFAULTS.defaultInstitution,
-      defaultSession: PLATFORM_DEFAULTS.defaultSession,
-      defaultSemester: PLATFORM_DEFAULTS.defaultSemester,
-      defaultTargetQuestions: PLATFORM_DEFAULTS.defaultTargetQuestions,
-      allowStudentDiscussions: true,
-      seeded: false,
-    };
+  } catch {
+    return defaults;
   }
 }
 
-export async function savePlatformSettings(settings: Omit<PlatformSettings, 'updatedAt' | 'updatedBy'>): Promise<void> {
+function writeCachedPlatformSettings(settings: PlatformSettings): void {
+  try {
+    if (typeof window === 'undefined') return;
+    const serializable: Omit<PlatformSettings, 'updatedAt'> = {
+      platformName: settings.platformName,
+      tagline: settings.tagline,
+      defaultInstitution: settings.defaultInstitution,
+      defaultSession: settings.defaultSession,
+      defaultSemester: settings.defaultSemester,
+      defaultTargetQuestions: settings.defaultTargetQuestions,
+      allowStudentDiscussions: settings.allowStudentDiscussions,
+      seeded: settings.seeded,
+      ...(settings.updatedBy ? { updatedBy: settings.updatedBy } : {}),
+    };
+    window.localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(serializable));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export async function fetchPlatformSettings(): Promise<PlatformSettings> {
+  const ref = doc(db, 'platformSettings', 'global');
+  try {
+    const snap = await getDocFromServer(ref);
+    if (snap.exists()) {
+      const merged: PlatformSettings = {
+        ...buildDefaultPlatformSettings(),
+        ...(snap.data() as Partial<PlatformSettings>),
+      };
+      writeCachedPlatformSettings(merged);
+      return merged;
+    }
+    return readCachedPlatformSettings();
+  } catch (serverErr) {
+    try {
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        const merged: PlatformSettings = {
+          ...buildDefaultPlatformSettings(),
+          ...(snap.data() as Partial<PlatformSettings>),
+        };
+        writeCachedPlatformSettings(merged);
+        return merged;
+      }
+    } catch {
+      // fall through to cached settings
+    }
+    console.warn('Using cached platform settings:', serverErr);
+    return readCachedPlatformSettings();
+  }
+}
+
+export async function savePlatformSettings(
+  settings: Omit<PlatformSettings, 'updatedAt' | 'updatedBy'>
+): Promise<PlatformSettings> {
   const uid = auth.currentUser?.uid;
   if (!uid) throw new Error('Authentication required.');
   const path = 'platformSettings/global';
+  const normalized: Omit<PlatformSettings, 'updatedAt'> = {
+    platformName: clip(settings.platformName, 80) || PLATFORM_DEFAULTS.platformName,
+    tagline: clip(settings.tagline, 200),
+    defaultInstitution: clip(settings.defaultInstitution, 120) || PLATFORM_DEFAULTS.defaultInstitution,
+    defaultSession: clip(settings.defaultSession, 40) || PLATFORM_DEFAULTS.defaultSession,
+    defaultSemester: settings.defaultSemester === 'Rain' ? 'Rain' : 'Harmattan',
+    defaultTargetQuestions: Math.max(10, Math.min(100000, Math.round(settings.defaultTargetQuestions || 5000))),
+    allowStudentDiscussions: Boolean(settings.allowStudentDiscussions ?? true),
+    seeded: Boolean(settings.seeded ?? false),
+    updatedBy: uid,
+  };
   try {
-    await setDoc(doc(db, 'platformSettings', 'global'), {
-      platformName: clip(settings.platformName, 80) || PLATFORM_DEFAULTS.platformName,
-      tagline: clip(settings.tagline, 200),
-      defaultInstitution: clip(settings.defaultInstitution, 120) || PLATFORM_DEFAULTS.defaultInstitution,
-      defaultSession: clip(settings.defaultSession, 40) || PLATFORM_DEFAULTS.defaultSession,
-      defaultSemester: settings.defaultSemester,
-      defaultTargetQuestions: Math.max(10, Math.min(100000, Math.round(settings.defaultTargetQuestions || 5000))),
-      allowStudentDiscussions: Boolean(settings.allowStudentDiscussions ?? true),
-      seeded: Boolean(settings.seeded ?? false),
-      updatedBy: uid,
-      updatedAt: serverTimestamp(),
-    });
+    await setDoc(
+      doc(db, 'platformSettings', 'global'),
+      {
+        ...normalized,
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+    writeCachedPlatformSettings(normalized);
+    return normalized;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
@@ -148,7 +229,7 @@ export async function resolveUserRole(uid: string, email?: string | null, emailV
 export async function fetchAllUsers(): Promise<UserProfile[]> {
   const path = 'users';
   try {
-    const snap = await getDocs(query(collection(db, path), limit(100)));
+    const snap = await getDocs(query(collection(db, path), limit(500)));
     return snap.docs.map((d) => d.data() as UserProfile);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -470,7 +551,7 @@ export async function fetchQuestions(courseId?: string, includeAllForStaff = fal
         merged.set(sq.id, sq);
       }
     }
-    // Attach client-side generated 5,000-question banks per course (50,000 total) without flooding Firestore
+    // Attach client-side generated 5,000-question banks per course (55,000 total) without flooding Firestore
     for (const bq of generatedSubset) {
       if (!merged.has(bq.id)) {
         merged.set(bq.id, bq);
@@ -1150,18 +1231,50 @@ export async function seedStarterCatalogueToFirestore(): Promise<{ courses: numb
       });
     }
 
-    batch.set(doc(db, 'platformSettings', 'global'), {
-      platformName: PLATFORM_DEFAULTS.platformName,
-      tagline: PLATFORM_DEFAULTS.tagline,
-      defaultInstitution: PLATFORM_DEFAULTS.defaultInstitution,
-      defaultSession: PLATFORM_DEFAULTS.defaultSession,
-      defaultSemester: PLATFORM_DEFAULTS.defaultSemester,
-      defaultTargetQuestions: PLATFORM_DEFAULTS.defaultTargetQuestions,
-      allowStudentDiscussions: true,
+    const settingsRef = doc(db, 'platformSettings', 'global');
+    let existingSettings: Partial<PlatformSettings> | null = null;
+    try {
+      const sSnap = await getDocFromServer(settingsRef);
+      if (sSnap.exists()) existingSettings = sSnap.data() as Partial<PlatformSettings>;
+    } catch {
+      try {
+        const sSnap = await getDoc(settingsRef);
+        if (sSnap.exists()) existingSettings = sSnap.data() as Partial<PlatformSettings>;
+      } catch {
+        existingSettings = null;
+      }
+    }
+
+    const preservedSettings: Omit<PlatformSettings, 'updatedAt'> = {
+      platformName: clip(existingSettings?.platformName, 80) || PLATFORM_DEFAULTS.platformName,
+      tagline: existingSettings?.tagline !== undefined ? clip(existingSettings.tagline, 200) : PLATFORM_DEFAULTS.tagline,
+      defaultInstitution: clip(existingSettings?.defaultInstitution, 120) || PLATFORM_DEFAULTS.defaultInstitution,
+      defaultSession: clip(existingSettings?.defaultSession, 40) || PLATFORM_DEFAULTS.defaultSession,
+      defaultSemester:
+        existingSettings?.defaultSemester === 'Rain' || existingSettings?.defaultSemester === 'Harmattan'
+          ? existingSettings.defaultSemester
+          : PLATFORM_DEFAULTS.defaultSemester,
+      defaultTargetQuestions:
+        typeof existingSettings?.defaultTargetQuestions === 'number'
+          ? Math.max(10, Math.min(100000, Math.round(existingSettings.defaultTargetQuestions)))
+          : PLATFORM_DEFAULTS.defaultTargetQuestions,
+      allowStudentDiscussions:
+        typeof existingSettings?.allowStudentDiscussions === 'boolean'
+          ? existingSettings.allowStudentDiscussions
+          : true,
       seeded: true,
       updatedBy: user.uid,
-      updatedAt: serverTimestamp(),
-    });
+    };
+
+    batch.set(
+      settingsRef,
+      {
+        ...preservedSettings,
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+    writeCachedPlatformSettings(preservedSettings);
 
     await batch.commit();
     await recordAuditLog(

@@ -18,6 +18,7 @@ export const KNOWN_COURSE_FOLDERS = new Set([
   'MEE101',
   'LIB001',
   'BIO101',
+  'CEE101',
   'OTHER',
 ]);
 

@@ -180,6 +180,9 @@ export function CommunityView({
 
 interface SettingsViewProps {
   profile: UserProfile | null;
+  courses?: Course[];
+  registeredCourseIds?: string[];
+  onToggleRegister?: (courseId: string) => Promise<void>;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onUpdateProfile: (patch: Partial<UserProfile>) => Promise<void>;
@@ -190,6 +193,9 @@ interface SettingsViewProps {
 
 export function SettingsView({
   profile,
+  courses = [],
+  registeredCourseIds = [],
+  onToggleRegister,
   theme,
   onToggleTheme,
   onUpdateProfile,
@@ -389,6 +395,51 @@ export function SettingsView({
               </button>
             </div>
           </form>
+
+          {courses.length > 0 && onToggleRegister && (
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    Registered Courses ({registeredCourseIds.length} of {courses.length})
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Select any course below to immediately add or remove it from your dashboard, practice center, and exams.
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {courses.map((course) => {
+                  const isReg = registeredCourseIds.includes(course.id);
+                  return (
+                    <label
+                      key={course.id}
+                      className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
+                        isReg
+                          ? 'border-amber-500/70 bg-amber-50/70 dark:bg-amber-500/10'
+                          : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isReg}
+                        onChange={() => void onToggleRegister(course.id)}
+                        className="mt-0.5 accent-amber-600 rounded"
+                      />
+                      <span className="min-w-0">
+                        <span className="block text-xs font-mono font-semibold text-slate-900 dark:text-slate-100">
+                          {course.code}
+                        </span>
+                        <span className="block text-xs text-slate-600 dark:text-slate-400 truncate">
+                          {course.title}
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
             <h2 className="text-sm font-semibold">Privacy & Data Controls</h2>

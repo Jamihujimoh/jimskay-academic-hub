@@ -361,7 +361,7 @@ export function PdfReader({
     }
     const wrapper = pageRefs.current.get(currentPage);
     const canvas = wrapper?.querySelector('canvas') as HTMLCanvasElement | null;
-    if (!canvas || canvas.width === 0) {
+    if (!canvas || canvas.width === 0 || canvas.height === 0) {
       setTypesetError('Wait for this page to finish rendering, then click Convert again.');
       return;
     }
@@ -370,7 +370,25 @@ export function PdfReader({
     try {
       const token = await getIdToken();
       if (!token) throw new Error('Please sign in again to continue.');
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+      // Downscale onto a white-backed offscreen canvas so Retina/zoomed PDF pages
+      // stay crisp for OCR while staying well under Express & Netlify body limits.
+      const MAX_DIM = 1400;
+      const scale = Math.min(1, MAX_DIM / Math.max(canvas.width, canvas.height));
+      const snapW = Math.max(1, Math.round(canvas.width * scale));
+      const snapH = Math.max(1, Math.round(canvas.height * scale));
+      const snapCanvas = document.createElement('canvas');
+      snapCanvas.width = snapW;
+      snapCanvas.height = snapH;
+      const snapCtx = snapCanvas.getContext('2d');
+      if (!snapCtx) {
+        throw new Error('Could not capture this PDF page image.');
+      }
+      snapCtx.fillStyle = '#ffffff';
+      snapCtx.fillRect(0, 0, snapW, snapH);
+      snapCtx.drawImage(canvas, 0, 0, snapW, snapH);
+      const dataUrl = snapCanvas.toDataURL('image/jpeg', 0.78);
+
       const res = await convertSlideToTypeset({
         filePath: currentTypesetKey,
         courseCode: doc.courseCode,

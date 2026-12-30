@@ -2,6 +2,7 @@ import { ALIGNMENT_ENG_GEN } from './alignment/part_eng_gen';
 import { ALIGNMENT_MATH, type AlignmentEntry } from './alignment/part_stem_math';
 import { ALIGNMENT_SCI } from './alignment/part_stem_sci';
 import { BIO101_CURRICULUM } from './bio101';
+import { CEE101_CURRICULUM } from './cee101';
 import { CHM101_CURRICULUM } from './chm101';
 import { BIO101_DEEP_PART1 } from './deep/bio101_part1';
 import { BIO101_DEEP_PART2 } from './deep/bio101_part2';
@@ -239,6 +240,7 @@ function mergeDeepNotes(curriculum: CourseCurriculum): CourseCurriculum {
 }
 
 export const ALL_CURRICULA: CourseCurriculum[] = [
+  CEE101_CURRICULUM,
   MEE101_CURRICULUM,
   MTH101_CURRICULUM,
   MTH103_CURRICULUM,

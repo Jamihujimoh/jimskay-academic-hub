@@ -74,6 +74,8 @@ export function CoursesView({
   const [searchTerm, setSearchTerm] = useState('');
   const [facultyFilter, setFacultyFilter] = useState<string>('all');
   const [filterMode, setFilterMode] = useState<'all' | 'registered'>('all');
+  const [registerBusyId, setRegisterBusyId] = useState<string | null>(null);
+  const [regNotice, setRegNotice] = useState<string | null>(null);
   const [transcriptions, setTranscriptions] = useState<TranscriptionMap>({});
   const [localSlides, setLocalSlides] = useState<Array<{
     id: string;
@@ -895,14 +897,14 @@ export function CoursesView({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search course code, title, faculty, or department..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
           />
         </div>
         <select
           value={facultyFilter}
           onChange={(e) => setFacultyFilter(e.target.value)}
           aria-label="Filter courses by faculty"
-          className="px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-300"
+          className="px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
         >
           <option value="all">All Faculties ({availableFaculties.length})</option>
           {availableFaculties.map((fac) => (
@@ -913,10 +915,30 @@ export function CoursesView({
         </select>
       </div>
 
+      {regNotice && (
+        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{regNotice}</span>
+        </div>
+      )}
+
       {filteredCourses.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center">
-          <BookOpen className="w-6 h-6 text-slate-400 mx-auto mb-2" />
-          <p className="text-sm text-slate-600 dark:text-slate-400">No courses match your current filter.</p>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-10 text-center space-y-2">
+          <BookOpen className="w-6 h-6 text-slate-400 mx-auto" />
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {filterMode === 'registered'
+              ? 'You have not registered any courses matching this filter yet.'
+              : 'No courses match your current filter.'}
+          </p>
+          {filterMode === 'registered' && (
+            <button
+              type="button"
+              onClick={() => setFilterMode('all')}
+              className="mt-1 px-3.5 py-1.5 text-xs font-medium bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 rounded-lg"
+            >
+              Browse All Courses
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -927,6 +949,7 @@ export function CoursesView({
             const tCount = curStats ? curStats.total : topics.filter((t) => t.courseId === course.id).length;
             const sCount = curStats ? curStats.mappedSlideRefs : slidesForCourse(course).length;
             const qCount = questions.filter((q) => q.courseId === course.id).length;
+            const isBusy = registerBusyId === course.id;
             return (
               <div
                 key={course.id}
@@ -948,7 +971,9 @@ export function CoursesView({
                       <span>
                         {course.code} · {course.units ?? 0}u
                       </span>
-                      <span>{isReg ? 'Registered' : course.verificationStatus || 'Proposed'}</span>
+                      <span className={isReg ? 'text-emerald-700 dark:text-emerald-400 font-medium' : ''}>
+                        {isReg ? 'Registered' : course.verificationStatus || 'Proposed'}
+                      </span>
                     </div>
                     <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100 mt-1.5 leading-snug">
                       {course.title}
@@ -961,17 +986,54 @@ export function CoursesView({
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
                       {course.description}
                     </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-3">
+                      {tCount} topics · {sCount} slides · {qCount} Qs
+                    </p>
                   </div>
                 </div>
-                <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                  <span className="text-xs text-slate-500 font-mono tabular-nums">
-                    {tCount} topics · {sCount} slides · {qCount} Qs
-                  </span>
+                <div className="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                   <button
-                    onClick={() => setSelectedCourseId(course.id)}
-                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
+                    type="button"
+                    disabled={isBusy}
+                    onClick={async () => {
+                      setRegisterBusyId(course.id);
+                      setRegNotice(null);
+                      try {
+                        await onToggleRegister(course.id);
+                        setRegNotice(
+                          isReg
+                            ? `Removed ${course.code} from your registered courses.`
+                            : `Registered ${course.code} — now visible on your dashboard, practice, and exams.`
+                        );
+                        setTimeout(() => setRegNotice(null), 4000);
+                      } finally {
+                        setRegisterBusyId(null);
+                      }
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 ${
+                      isReg
+                        ? 'border-emerald-200 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/70'
+                        : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    }`}
                   >
-                    Open Workspace
+                    {isReg ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        {isBusy ? 'Updating…' : 'Registered'}
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="w-3.5 h-3.5 shrink-0" />
+                        {isBusy ? 'Saving…' : 'Register Course'}
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCourseId(course.id)}
+                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                  >
+                    Open →
                   </button>
                 </div>
               </div>

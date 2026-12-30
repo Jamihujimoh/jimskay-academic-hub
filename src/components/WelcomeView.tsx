@@ -21,6 +21,8 @@ import type { Course } from '../types/academic';
 
 interface WelcomeViewProps {
   platformName: string;
+  session?: string;
+  semester?: string;
   courses: Course[];
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
@@ -73,7 +75,7 @@ const PLATFORM_PILLARS = [
     title: 'Structured Course Workspaces',
     description:
       'Every course is organized into clear syllabus topics with learning objectives, core definitions, step-by-step worked examples, common exam pitfalls, and revision takeaways.',
-    meta: '12 Harmattan Courses · Expanded Notes & Worked Solutions',
+    meta: '13 Harmattan Courses · Expanded Notes & Worked Solutions',
     wide: true,
   },
   {
@@ -107,6 +109,8 @@ const PLATFORM_PILLARS = [
 
 export function WelcomeView({
   platformName,
+  session,
+  semester,
   courses,
   theme,
   onToggleTheme,
@@ -208,7 +212,7 @@ export function WelcomeView({
                   className="w-6 h-6 rounded bg-white p-0.5 border border-slate-200 dark:border-slate-700 object-contain shrink-0"
                 />
                 <p className="text-xs font-medium text-amber-700 dark:text-amber-400 tracking-wide">
-                  Obafemi Awolowo University · 2025/2026 Harmattan
+                  Obafemi Awolowo University · {session || '2025/2026'} {semester || 'Harmattan'}
                 </p>
               </div>
 

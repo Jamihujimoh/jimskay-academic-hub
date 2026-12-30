@@ -113,12 +113,28 @@ export async function convertSlideToTypeset(params: {
       force: params.force,
     }),
   });
-  const data = (await resp.json().catch(() => ({}))) as {
-    transcription?: SlideTranscription;
-    error?: string;
-  };
+  const contentType = resp.headers.get('content-type') || '';
+  const data = contentType.includes('application/json')
+    ? ((await resp.json().catch(() => ({}))) as {
+        transcription?: SlideTranscription;
+        error?: string;
+      })
+    : {};
   if (!resp.ok || !data.transcription) {
-    throw new Error(data.error || 'Could not convert this slide right now.');
+    if (data.error) throw new Error(data.error);
+    if (resp.status === 413) {
+      throw new Error('This page image was too large to upload. Try zooming out slightly and retrying.');
+    }
+    if (resp.status === 401) {
+      throw new Error('Please sign in again to convert this page.');
+    }
+    if (resp.status === 503) {
+      throw new Error('Typeset conversion is unavailable right now (API key not configured).');
+    }
+    if (resp.status === 504) {
+      throw new Error('Conversion timed out. Please retry in a moment.');
+    }
+    throw new Error(`Could not convert this slide right now (HTTP ${resp.status}).`);
   }
   const next: TranscriptionMap = { ...(memoryCache || readLocalCache()), [params.filePath]: data.transcription };
   memoryCache = next;

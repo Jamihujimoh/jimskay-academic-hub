@@ -14,16 +14,32 @@ import {
   ArrowLeft,
   ArrowRight,
   Calculator,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   Flag,
+  HelpCircle,
+  Maximize2,
+  Minimize2,
   MinusCircle,
+  NotebookPen,
   Play,
+  Printer,
   RotateCcw,
+  Search,
   ShieldCheck,
+  Strikethrough,
+  Target,
+  X,
   XCircle,
 } from 'lucide-react';
-import { MiniCalculator, ScoreRing, getGradeBand } from './AssessmentWidgets';
+import { ScoreRing, getGradeBand } from './AssessmentWidgets';
+import {
+  ExamCalculatorModal,
+  ExamScratchpadModal,
+  ExamShortcutsModal,
+} from './ExamToolsModal';
 import { formatDuration } from '../lib/platformConfig';
 import { MathFormula, MathText } from './MathText';
 import {
@@ -104,8 +120,13 @@ interface ExamCenterViewProps {
   onSignInPrompt: () => void;
 }
 
-const FIXED_EXAM_QUESTIONS = 40;
-const FIXED_EXAM_MINUTES = 30;
+const EXAM_PRESETS = [
+  { id: 'quick', label: 'Quick Drill', questions: 20, minutes: 15, desc: 'Fast revision check' },
+  { id: 'standard', label: 'Standard Mock', questions: 40, minutes: 30, desc: 'Official CBT format' },
+  { id: 'intensive', label: 'Full Intensive', questions: 60, minutes: 45, desc: 'Deep stamina run' },
+] as const;
+
+type ExamPresetId = (typeof EXAM_PRESETS)[number]['id'];
 
 const DIFFICULTY_OPTIONS: Array<{ id: Difficulty | 'all'; label: string }> = [
   { id: 'all', label: 'All Levels' },
@@ -133,6 +154,8 @@ export function ExamCenterView({
   };
 
   const [courseId, setCourseId] = useState<string>(resolveDefaultCourse);
+  const [courseSearch, setCourseSearch] = useState('');
+  const [presetId, setPresetId] = useState<ExamPresetId>('standard');
   const [topicFilter, setTopicFilter] = useState<string>('all');
   const [difficultyFilter, setDifficultyFilter] = useState<Difficulty | 'all'>('intermediate');
   const [negativeMarking, setNegativeMarking] = useState(false);
@@ -146,15 +169,54 @@ export function ExamCenterView({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const [eliminated, setEliminated] = useState<Record<string, string[]>>({});
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [paletteFilter, setPaletteFilter] = useState<'all' | 'unanswered' | 'flagged'>('all');
   const [calcOpen, setCalcOpen] = useState(false);
+  const [scratchOpen, setScratchOpen] = useState(false);
+  const [scratchNotes, setScratchNotes] = useState('');
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [fontScale, setFontScale] = useState<'sm' | 'md' | 'lg'>('md');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [dismissedWarning, setDismissedWarning] = useState<'none' | '5m' | '2m'>('none');
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
   const [resultData, setResultData] = useState<ExamResultPayload | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect' | 'unanswered' | 'correct'>('all');
   const [reviewTopicFilter, setReviewTopicFilter] = useState<string>('all');
   const recentExamIdsRef = useRef<Record<string, string[]>>({});
+  const examRootRef = useRef<HTMLDivElement | null>(null);
+
+  const activePreset = useMemo(
+    () => EXAM_PRESETS.find((p) => p.id === presetId) || EXAM_PRESETS[1],
+    [presetId]
+  );
+
+  const filteredCourses = useMemo(() => {
+    const q = courseSearch.trim().toLowerCase();
+    if (!q) return courses;
+    return courses.filter(
+      (c) =>
+        c.code.toLowerCase().includes(q) ||
+        c.title.toLowerCase().includes(q) ||
+        (c.faculty || '').toLowerCase().includes(q)
+    );
+  }, [courses, courseSearch]);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    } else if (examRootRef.current?.requestFullscreen) {
+      void examRootRef.current.requestFullscreen().catch(() => undefined);
+    }
+  }, []);
 
   // Keep courseId strictly anchored to a registered course
   useEffect(() => {
@@ -268,14 +330,25 @@ export function ExamCenterView({
     [activeExam, getIdToken]
   );
 
-  // Keyboard shortcuts during active exam (ArrowLeft/Right, A-D, F)
+  // Keyboard shortcuts during active exam (ArrowLeft/Right, A-D, F, Alt+C, Alt+N)
   useEffect(() => {
     if (!activeExam || confirmSubmit) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        setCalcOpen((v) => !v);
+        return;
+      }
+      if (e.altKey && e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        setScratchOpen((v) => !v);
+        return;
+      }
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
         return;
       }
+      if (calcOpen || scratchOpen || shortcutsOpen) return;
       const q = activeExam.questions[currentIdx];
       if (!q) return;
 
@@ -300,15 +373,23 @@ export function ExamCenterView({
         if (idx >= 0 && q.options[idx]) {
           const opt = q.options[idx];
           setAnswers((prev) => ({ ...prev, [q.id]: opt }));
+          setEliminated((prev) => {
+            const list = prev[q.id];
+            if (!list?.includes(opt)) return prev;
+            return { ...prev, [q.id]: list.filter((x) => x !== opt) };
+          });
           void autosaveAnswer(q.id, opt);
         }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeExam, confirmSubmit, currentIdx, answers, flagged, autosaveAnswer]);
+  }, [activeExam, confirmSubmit, calcOpen, scratchOpen, shortcutsOpen, currentIdx, answers, flagged, autosaveAnswer]);
 
-  const handleStartExam = async (overrideCourseId?: string) => {
+  const handleStartExam = async (
+    overrideCourseId?: string,
+    overrideOptions?: { questionIds?: string[]; durationMinutes?: number; mode?: 'mock_exam' | 'custom_test' | 'topic_test' }
+  ) => {
     setError(null);
     if (!isSignedIn) {
       onSignInPrompt();
@@ -324,11 +405,24 @@ export function ExamCenterView({
     const rawCoursePool = overrideCourseId
       ? questions.filter((q) => q.courseId === targetCourseId)
       : candidatePool;
-    const filteredOverridePool =
-      overrideCourseId && difficultyFilter !== 'all'
-        ? rawCoursePool.filter((q) => q.difficulty === difficultyFilter)
-        : rawCoursePool;
-    const poolForStart = filteredOverridePool.length > 0 ? filteredOverridePool : rawCoursePool;
+
+    let poolForStart: Question[];
+    let targetCount: number = activePreset.questions;
+    let targetMinutes: number = overrideOptions?.durationMinutes || activePreset.minutes;
+
+    if (overrideOptions?.questionIds && overrideOptions.questionIds.length > 0) {
+      const idSet = new Set(overrideOptions.questionIds);
+      const exactMissed = rawCoursePool.filter((q) => idSet.has(q.id));
+      poolForStart = exactMissed.length > 0 ? exactMissed : rawCoursePool;
+      targetCount = poolForStart.length;
+      targetMinutes = Math.max(5, Math.ceil((poolForStart.length * 45) / 60));
+    } else {
+      const filteredOverridePool =
+        overrideCourseId && difficultyFilter !== 'all'
+          ? rawCoursePool.filter((q) => q.difficulty === difficultyFilter)
+          : rawCoursePool;
+      poolForStart = filteredOverridePool.length > 0 ? filteredOverridePool : rawCoursePool;
+    }
 
     if (poolForStart.length === 0) {
       setError('No published questions available for this course selection yet.');
@@ -342,16 +436,20 @@ export function ExamCenterView({
 
     setStarting(true);
     try {
-      const recentIds = new Set<string>(recentExamIdsRef.current[targetCourseId] || []);
-      const picked = selectDiverseQuestions(poolForStart, FIXED_EXAM_QUESTIONS, {
+      const recentIds = overrideOptions?.questionIds?.length
+        ? new Set<string>()
+        : new Set<string>(recentExamIdsRef.current[targetCourseId] || []);
+      const picked = selectDiverseQuestions(poolForStart, targetCount, {
         shuffle: true,
         recentIds,
         prioritizeRigor: difficultyFilter === 'all',
       });
-      recentExamIdsRef.current[targetCourseId] = [
-        ...picked.map((q) => q.id),
-        ...(recentExamIdsRef.current[targetCourseId] || []),
-      ].slice(0, 120);
+      if (!overrideOptions?.questionIds?.length) {
+        recentExamIdsRef.current[targetCourseId] = [
+          ...picked.map((q) => q.id),
+          ...(recentExamIdsRef.current[targetCourseId] || []),
+        ].slice(0, 120);
+      }
       const selected = picked
         .map((q) => ({
           id: q.id,
@@ -368,6 +466,14 @@ export function ExamCenterView({
           sourceClassification: q.sourceClassification,
         }));
 
+      const examMode =
+        overrideOptions?.mode ||
+        (!overrideCourseId && topicFilter !== 'all'
+          ? 'topic_test'
+          : activePreset.id === 'standard'
+            ? 'mock_exam'
+            : 'custom_test');
+
       const resp = await fetch('/api/exams/start', {
         method: 'POST',
         headers: {
@@ -377,8 +483,8 @@ export function ExamCenterView({
         body: JSON.stringify({
           courseId: courseObj.id,
           courseCode: courseObj.code,
-          mode: !overrideCourseId && topicFilter !== 'all' ? 'topic_test' : 'mock_exam',
-          durationMinutes: FIXED_EXAM_MINUTES,
+          mode: examMode,
+          durationMinutes: targetMinutes,
           negativeMarking,
           questions: selected,
         }),
@@ -399,9 +505,14 @@ export function ExamCenterView({
       });
       setAnswers({});
       setFlagged({});
+      setEliminated({});
+      setScratchNotes('');
       setCurrentIdx(0);
       setPaletteFilter('all');
       setCalcOpen(false);
+      setScratchOpen(false);
+      setShortcutsOpen(false);
+      setDismissedWarning('none');
       setResultData(null);
       setReviewFilter('all');
       setReviewTopicFilter('all');
@@ -436,7 +547,12 @@ export function ExamCenterView({
       setResultData(data);
       setActiveExam(null);
       setCalcOpen(false);
+      setScratchOpen(false);
+      setShortcutsOpen(false);
       setConfirmSubmit(false);
+      if (document.fullscreenElement) {
+        void document.exitFullscreen().catch(() => undefined);
+      }
       if (!data.alreadySubmitted) {
         await onSaveAttempt({
           sessionId: data.sessionId,
@@ -514,7 +630,51 @@ export function ExamCenterView({
               Examination Summary
             </h1>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
+            {r.review.some((item) => !item.isCorrect) && (
+              <button
+                type="button"
+                disabled={starting}
+                onClick={() => {
+                  const missedIds = r.review.filter((item) => !item.isCorrect).map((item) => item.id);
+                  void handleStartExam(resultData.courseId, {
+                    questionIds: missedIds,
+                    mode: 'custom_test',
+                  });
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-950/50 disabled:opacity-50 whitespace-nowrap"
+              >
+                <Target className="w-4 h-4" />
+                Drill Missed ({r.review.filter((x) => !x.isCorrect).length})
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                const summary = [
+                  `${resultData.courseCode} Examination Summary`,
+                  `Score: ${r.score}/${r.maxScore} (${r.percentage}% — Grade ${grade.letter}, ${grade.remark})`,
+                  `Correct: ${r.correctCount} · Incorrect: ${r.incorrectCount} · Skipped: ${r.unansweredCount}`,
+                  `Time used: ${formatDuration(r.timeUsedSeconds)} (${avgPace}s/q)`,
+                ].join('\n');
+                navigator.clipboard?.writeText(summary).then(() => {
+                  setCopiedSummary(true);
+                  window.setTimeout(() => setCopiedSummary(false), 1800);
+                }).catch(() => undefined);
+              }}
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            >
+              {copiedSummary ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+              {copiedSummary ? 'Copied' : 'Copy'}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            >
+              <Printer className="w-4 h-4" />
+              Print
+            </button>
             <button
               type="button"
               onClick={() => void handleStartExam(resultData.courseId)}
@@ -855,34 +1015,128 @@ export function ExamCenterView({
       (item) => !(answers[item.id] || '').trim()
     );
 
+    const elapsedSeconds = Math.max(0, activeExam.durationSeconds - secondsLeft);
+    const targetPerQuestion = activeExam.durationSeconds / Math.max(1, activeExam.questions.length);
+    const expectedAnswered = Math.min(
+      activeExam.questions.length,
+      Math.floor(elapsedSeconds / Math.max(1, targetPerQuestion))
+    );
+    const paceDiff = answeredCount - expectedAnswered;
+    const showTimeBanner =
+      (isUrgent && dismissedWarning !== '2m') ||
+      (isWarning && dismissedWarning === 'none');
+    const stemSizeClass =
+      fontScale === 'sm'
+        ? 'text-[0.98rem] sm:text-[1.04rem]'
+        : fontScale === 'lg'
+          ? 'text-[1.22rem] sm:text-[1.35rem]'
+          : 'text-[1.08rem] sm:text-[1.18rem]';
+    const currentEliminated = eliminated[q.id] || [];
+
     return (
-      <div className="space-y-5 max-w-6xl mx-auto">
+      <div
+        ref={examRootRef}
+        className={`space-y-5 max-w-6xl mx-auto ${isFullscreen ? 'bg-slate-50 dark:bg-slate-950 p-4 sm:p-6 overflow-y-auto h-screen max-w-none' : ''}`}
+      >
         {/* Sticky Exam Control Bar */}
         <header className="sticky top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
           <div className="px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
-                {activeExam.courseCode}
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                <span>{activeExam.courseCode}</span>
+                <span className="text-slate-300 dark:text-slate-700 font-normal" aria-hidden="true">·</span>
+                <span
+                  className={`text-xs font-medium tabular-nums ${
+                    paceDiff >= 0
+                      ? 'text-emerald-700 dark:text-emerald-400'
+                      : paceDiff >= -3
+                        ? 'text-amber-700 dark:text-amber-400'
+                        : 'text-rose-600 dark:text-rose-400'
+                  }`}
+                >
+                  {paceDiff >= 0 ? 'On pace' : `${Math.abs(paceDiff)} behind pace`}
+                </span>
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 {answeredCount} of {activeExam.questions.length} answered
                 {flaggedCount > 0 ? ` · ${flaggedCount} flagged` : ''}
+                {activeExam.negativeMarking ? ' · −25% negative marking' : ''}
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {/* Font size stepper */}
+              <div className="hidden md:inline-flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-950">
+                <button
+                  type="button"
+                  onClick={() => setFontScale((s) => (s === 'lg' ? 'md' : 'sm'))}
+                  disabled={fontScale === 'sm'}
+                  className="px-2 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35"
+                  aria-label="Decrease question text size"
+                  title="Smaller text"
+                >
+                  A−
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFontScale((s) => (s === 'sm' ? 'md' : 'lg'))}
+                  disabled={fontScale === 'lg'}
+                  className="px-2 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-l border-slate-200 dark:border-slate-700 disabled:opacity-35"
+                  aria-label="Increase question text size"
+                  title="Larger text"
+                >
+                  A+
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => setCalcOpen((v) => !v)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                   calcOpen
                     ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-slate-900 dark:border-amber-500'
-                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
-                aria-label="Toggle calculator"
+                aria-label="Open scientific calculator pop-up"
+                title="Scientific Calculator (Alt+C)"
               >
                 <Calculator className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Calculator</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setScratchOpen((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                  scratchOpen
+                    ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-slate-900 dark:border-amber-500'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                }`}
+                aria-label="Open rough work scratchpad"
+                title="Rough Work Pad (Alt+N)"
+              >
+                <NotebookPen className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Scratchpad</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShortcutsOpen((v) => !v)}
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors hidden sm:inline-flex"
+                aria-label="View keyboard shortcuts"
+                title="Keyboard Shortcuts"
+              >
+                <HelpCircle className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors hidden sm:inline-flex"
+                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen mode'}
+                title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen focus mode'}
+              >
+                {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
               </button>
 
               <div
@@ -891,7 +1145,7 @@ export function ExamCenterView({
                     ? 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400'
                     : isWarning
                       ? 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100'
+                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100'
                 }`}
               >
                 <Clock className="w-4 h-4 shrink-0" />
@@ -914,6 +1168,33 @@ export function ExamCenterView({
             />
           </div>
         </header>
+
+        {/* Non-blocking Time Alert Banner */}
+        {showTimeBanner && (
+          <div
+            role="status"
+            className={`flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs font-medium ${
+              isUrgent
+                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300'
+                : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300'
+            }`}
+          >
+            <span className="inline-flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              {isUrgent
+                ? `Less than 2 minutes remaining. ${unansweredCount} question${unansweredCount === 1 ? '' : 's'} still unanswered.`
+                : `5-minute check: ${unansweredCount} unanswered and ${flaggedCount} flagged question${flaggedCount === 1 ? '' : 's'} left.`}
+            </span>
+            <button
+              type="button"
+              onClick={() => setDismissedWarning(isUrgent ? '2m' : '5m')}
+              className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10"
+              aria-label="Dismiss time reminder"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
 
         {/* Two-Zone Exam Desk */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -966,7 +1247,7 @@ export function ExamCenterView({
                 </p>
               )}
 
-              <h2 className="text-[1.08rem] sm:text-[1.18rem] font-medium text-slate-900 dark:text-slate-50 leading-[1.75]">
+              <h2 className={`${stemSizeClass} font-medium text-slate-900 dark:text-slate-50 leading-[1.75]`}>
                 <MathText text={cleanQuestionStem(q.stem)} richInline />
               </h2>
 
@@ -975,53 +1256,97 @@ export function ExamCenterView({
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
                     {q.questionType === 'numerical' ? 'Enter numerical value' : 'Type your answer'}
                   </label>
-                  <input
-                    value={currentAns}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setAnswers((prev) => ({ ...prev, [q.id]: val }));
-                    }}
-                    onBlur={() => void autosaveAnswer(q.id, currentAns)}
-                    placeholder={q.questionType === 'numerical' ? 'e.g. 24.50' : 'Type your answer...'}
-                    className="w-full max-w-sm px-4 py-3 text-base font-mono tabular-nums text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-600"
-                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      value={currentAns}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setAnswers((prev) => ({ ...prev, [q.id]: val }));
+                      }}
+                      onBlur={() => void autosaveAnswer(q.id, currentAns)}
+                      placeholder={q.questionType === 'numerical' ? 'e.g. 24.50' : 'Type your answer...'}
+                      className="w-full max-w-sm px-4 py-3 text-base font-mono tabular-nums text-slate-900 dark:text-slate-100 placeholder:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-600"
+                    />
+                    {q.questionType === 'numerical' && (
+                      <button
+                        type="button"
+                        onClick={() => setCalcOpen(true)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-3 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                      >
+                        <Calculator className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                        Compute & Insert
+                      </button>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <div className={isTF ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : 'space-y-3'}>
                   {q.options.map((opt, idx) => {
                     const chosen = currentAns === opt;
+                    const isRuledOut = !chosen && currentEliminated.includes(opt);
                     const letter = isTF
                       ? opt.toLowerCase() === 'true'
                         ? 'T'
                         : 'F'
                       : String.fromCharCode(65 + idx);
                     return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => {
-                          setAnswers((prev) => ({ ...prev, [q.id]: opt }));
-                          void autosaveAnswer(q.id, opt);
-                        }}
-                        className={`w-full min-h-[52px] text-left px-4 py-3.5 rounded-xl border transition-colors flex items-start gap-3.5 ${
-                          chosen
-                            ? 'border-slate-900 dark:border-amber-500 bg-slate-50 dark:bg-amber-500/10 text-slate-900 dark:text-slate-50'
-                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50/70 dark:hover:bg-slate-800/50 text-slate-800 dark:text-slate-200'
-                        }`}
-                      >
-                        <span
-                          className={`w-7 h-7 rounded-lg border font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                      <div key={idx} className="flex items-stretch gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAnswers((prev) => ({ ...prev, [q.id]: opt }));
+                            setEliminated((prev) => {
+                              const list = prev[q.id];
+                              if (!list?.includes(opt)) return prev;
+                              return { ...prev, [q.id]: list.filter((x) => x !== opt) };
+                            });
+                            void autosaveAnswer(q.id, opt);
+                          }}
+                          className={`flex-1 min-h-[52px] text-left px-4 py-3.5 rounded-xl border transition-colors flex items-start gap-3.5 ${
                             chosen
-                              ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-slate-900 dark:border-amber-500'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                              ? 'border-slate-900 dark:border-amber-500 bg-slate-50 dark:bg-amber-500/10 text-slate-900 dark:text-slate-50'
+                              : isRuledOut
+                                ? 'border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-950/40 text-slate-400 dark:text-slate-600 line-through'
+                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50/70 dark:hover:bg-slate-800/50 text-slate-800 dark:text-slate-200'
                           }`}
                         >
-                          {letter}
-                        </span>
-                        <span className="text-sm sm:text-[0.95rem] leading-relaxed pt-0.5 flex-1">
-                          <MathText text={opt} richInline />
-                        </span>
-                      </button>
+                          <span
+                            className={`w-7 h-7 rounded-lg border font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 transition-colors no-underline ${
+                              chosen
+                                ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 border-slate-900 dark:border-amber-500'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                            }`}
+                          >
+                            {letter}
+                          </span>
+                          <span className="text-sm sm:text-[0.95rem] leading-relaxed pt-0.5 flex-1">
+                            <MathText text={opt} richInline />
+                          </span>
+                        </button>
+                        {!isTF && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEliminated((prev) => {
+                                const list = prev[q.id] || [];
+                                const next = list.includes(opt)
+                                  ? list.filter((x) => x !== opt)
+                                  : [...list, opt];
+                                return { ...prev, [q.id]: next };
+                              });
+                            }}
+                            title={isRuledOut ? 'Restore option' : 'Cross out option'}
+                            aria-label={isRuledOut ? `Restore option ${letter}` : `Eliminate option ${letter}`}
+                            className={`px-2.5 rounded-xl border transition-colors shrink-0 ${
+                              isRuledOut
+                                ? 'border-slate-400 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                            }`}
+                          >
+                            <Strikethrough className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
@@ -1168,19 +1493,53 @@ export function ExamCenterView({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              Shortcuts: <span className="font-mono text-slate-700 dark:text-slate-300">←/→</span> navigate ·{' '}
-              <span className="font-mono text-slate-700 dark:text-slate-300">A–D</span> answer ·{' '}
-              <span className="font-mono text-slate-700 dark:text-slate-300">F</span> flag
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              {firstUnansweredIdx >= 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setCurrentIdx(firstUnansweredIdx)}
+                  className="font-medium text-amber-700 dark:text-amber-400 hover:underline"
+                >
+                  Jump to next unanswered (Q{firstUnansweredIdx + 1})
+                </button>
+              ) : (
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                  All questions answered
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setShortcutsOpen(true)}
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 underline underline-offset-2"
+              >
+                Shortcuts
+              </button>
             </div>
           </aside>
         </div>
 
+        {/* Viewport-level draggable pop-ups (never trapped below the page) */}
         {calcOpen && (
-          <div className="fixed bottom-4 right-4 z-40 w-72">
-            <MiniCalculator onClose={() => setCalcOpen(false)} title="Exam Calculator" />
-          </div>
+          <ExamCalculatorModal
+            onClose={() => setCalcOpen(false)}
+            canInsertAnswer={q.questionType === 'numerical'}
+            onInsertAnswer={(val) => {
+              setAnswers((prev) => ({ ...prev, [q.id]: val }));
+              void autosaveAnswer(q.id, val);
+            }}
+          />
         )}
+
+        {scratchOpen && (
+          <ExamScratchpadModal
+            courseCode={activeExam.courseCode}
+            value={scratchNotes}
+            onChange={setScratchNotes}
+            onClose={() => setScratchOpen(false)}
+          />
+        )}
+
+        {shortcutsOpen && <ExamShortcutsModal onClose={() => setShortcutsOpen(false)} />}
 
         {confirmSubmit && (
           <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1263,9 +1622,9 @@ export function ExamCenterView({
     );
   }
 
-  // ── CONFIGURATION & HISTORY DASHBOARD (COURSE-BY-COURSE · 40 Qs · 30 MIN) ────
-  const effectiveCount = Math.min(FIXED_EXAM_QUESTIONS, candidatePool.length);
-  const paceSeconds = effectiveCount > 0 ? Math.round((FIXED_EXAM_MINUTES * 60) / effectiveCount) : 0;
+  // ── CONFIGURATION & HISTORY DASHBOARD ─────────────────────────────────────────
+  const effectiveCount = Math.min(activePreset.questions, candidatePool.length);
+  const paceSeconds = effectiveCount > 0 ? Math.round((activePreset.minutes * 60) / effectiveCount) : 0;
 
   return (
     <div className="space-y-7 max-w-6xl mx-auto">
@@ -1275,16 +1634,16 @@ export function ExamCenterView({
           CBT Examination Centre
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-          Take standardized course-by-course mock examinations. Every registered course runs a fixed 40-question, 30-minute server-timed paper with autosave, calculator, and detailed analytics.
+          Take timed course-by-course mock examinations with autosave, pop-up scientific calculator, rough work scratchpad, option eliminator, and detailed topic analytics.
         </p>
       </header>
 
       {/* Summary Metrics Strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <div className="text-xs text-slate-500 dark:text-slate-400">Standard Exam Format</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400">Selected Format</div>
           <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-50 mt-1">
-            {FIXED_EXAM_QUESTIONS} Qs · {FIXED_EXAM_MINUTES}m
+            {activePreset.questions} Qs · {activePreset.minutes}m
           </div>
         </div>
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
@@ -1311,7 +1670,7 @@ export function ExamCenterView({
 
       {/* Course-by-Course Selector Grid */}
       <section className="space-y-3">
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Select a Course
@@ -1320,15 +1679,31 @@ export function ExamCenterView({
               Exams are taken one course at a time ({courses.length} registered course{courses.length === 1 ? '' : 's'}).
             </p>
           </div>
+          {courses.length > 4 && (
+            <div className="relative w-full sm:w-64">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={courseSearch}
+                onChange={(e) => setCourseSearch(e.target.value)}
+                placeholder="Search course code or title…"
+                className="w-full pl-8 pr-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+              />
+            </div>
+          )}
         </div>
 
         {courses.length === 0 ? (
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
             No registered courses found. Register your courses first to sit mock exams.
           </div>
+        ) : filteredCourses.length === 0 ? (
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
+            No registered courses match &ldquo;{courseSearch}&rdquo;.
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {courses.map((c) => {
+            {filteredCourses.map((c) => {
               const active = courseId === c.id;
               const qCount = questions.filter((q) => q.courseId === c.id).length;
               const stat = courseStatsMap.get(c.id);
@@ -1362,7 +1737,7 @@ export function ExamCenterView({
                           active ? 'text-slate-300 dark:text-slate-400' : 'text-slate-500'
                         }`}
                       >
-                        {FIXED_EXAM_QUESTIONS} Qs · {FIXED_EXAM_MINUTES}m
+                        {activePreset.questions} Qs · {activePreset.minutes}m
                       </span>
                     </div>
                     <div className="text-sm font-medium leading-snug line-clamp-2">{c.title}</div>
@@ -1406,21 +1781,61 @@ export function ExamCenterView({
               </div>
             </div>
 
-            {/* Locked Official Exam Spec */}
+            {/* Exam Format Preset Selector */}
+            <div className="space-y-2">
+              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Examination Format
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {EXAM_PRESETS.map((p) => {
+                  const selected = presetId === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPresetId(p.id)}
+                      className={`text-left p-3 rounded-xl border transition-colors ${
+                        selected
+                          ? 'bg-slate-900 dark:bg-amber-500/15 border-slate-900 dark:border-amber-500 text-white dark:text-slate-50'
+                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold">{p.label}</div>
+                      <div
+                        className={`text-[11px] font-mono tabular-nums mt-0.5 ${
+                          selected ? 'text-amber-400' : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {p.questions} Qs · {p.minutes} min
+                      </div>
+                      <div
+                        className={`text-[11px] mt-0.5 ${
+                          selected ? 'text-slate-300 dark:text-slate-400' : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {p.desc}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Active Exam Spec Summary */}
             <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
               <div>
                 <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Questions</div>
                 <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
                   {effectiveCount}
-                  {effectiveCount < FIXED_EXAM_QUESTIONS && (
-                    <span className="text-xs font-normal text-amber-700 dark:text-amber-400"> / {FIXED_EXAM_QUESTIONS}</span>
+                  {effectiveCount < activePreset.questions && (
+                    <span className="text-xs font-normal text-amber-700 dark:text-amber-400"> / {activePreset.questions}</span>
                   )}
                 </div>
               </div>
               <div className="border-x border-slate-200 dark:border-slate-800 px-3">
                 <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Duration</div>
                 <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
-                  {FIXED_EXAM_MINUTES}:00
+                  {activePreset.minutes}:00
                 </div>
               </div>
               <div className="pl-1">
@@ -1508,9 +1923,11 @@ export function ExamCenterView({
               <div className="font-semibold text-slate-700 dark:text-slate-300">Keyboard Shortcuts</div>
               <p>
                 Use <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">←</kbd>{' '}
-                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">→</kbd> to navigate,{' '}
-                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">A–D</kbd> to answer, and{' '}
-                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">F</kbd> to flag for review.
+                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">→</kbd> navigate,{' '}
+                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">A–D</kbd> answer,{' '}
+                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">F</kbd> flag,{' '}
+                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">Alt+C</kbd> calculator,{' '}
+                <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 rounded">Alt+N</kbd> scratchpad.
               </p>
             </div>
 
@@ -1536,7 +1953,7 @@ export function ExamCenterView({
               {starting
                 ? 'Preparing Exam...'
                 : isSignedIn && selectedCourse
-                  ? `Start ${selectedCourse.code} (${effectiveCount} Qs · ${FIXED_EXAM_MINUTES} min)`
+                  ? `Start ${selectedCourse.code} (${effectiveCount} Qs · ${activePreset.minutes} min)`
                   : 'Sign In to Begin Exam'}
             </button>
           </div>
@@ -1618,7 +2035,7 @@ export function ExamCenterView({
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed">
                 {historyScope === 'course' && selectedCourse
-                  ? `Sit your first 40-question ${selectedCourse.code} exam to start tracking progress.`
+                  ? `Sit your first ${activePreset.questions}-question ${selectedCourse.code} exam to start tracking progress.`
                   : 'Start your first timed mock examination to track scores, pacing, and topic accuracy over time.'}
               </p>
             </div>
