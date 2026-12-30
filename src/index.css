@@ -151,9 +151,206 @@
   background: rgba(100, 116, 139, 0.45);
 }
 
-/* Print support for Document Reader */
+/* Printable Academic Topic Note Sheet (always crisp dark ink on white paper, even in dark mode) */
+.print-topic-sheet,
+.print-topic-sheet .print-rich-notes,
+.print-topic-sheet h1,
+.print-topic-sheet h2,
+.print-topic-sheet h3,
+.print-topic-sheet h4,
+.print-topic-sheet h5,
+.print-topic-sheet p,
+.print-topic-sheet li,
+.print-topic-sheet td,
+.print-topic-sheet th,
+.print-topic-sheet strong {
+  color: #0f172a !important;
+}
+
+.print-topic-sheet .print-rich-notes p,
+.print-topic-sheet .print-rich-notes li,
+.print-topic-sheet .print-rich-notes td {
+  color: #1e293b !important;
+}
+
+.print-topic-sheet .print-rich-notes h2,
+.print-topic-sheet .print-rich-notes h3,
+.print-topic-sheet .print-rich-notes h4,
+.print-topic-sheet .print-rich-notes h5,
+.print-topic-sheet .print-rich-notes strong {
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.print-topic-sheet .print-rich-notes hr {
+  border-color: #cbd5e1 !important;
+}
+
+.print-topic-sheet .print-rich-notes code {
+  background: #f1f5f9 !important;
+  color: #78350f !important;
+}
+
+.print-topic-sheet .print-rich-notes blockquote {
+  background: #fffbeb !important;
+  border-color: #fcd34d !important;
+  color: #1e293b !important;
+}
+
+.print-topic-sheet .print-rich-notes table {
+  border-collapse: collapse;
+}
+
+.print-topic-sheet .print-rich-notes thead {
+  background: #f1f5f9 !important;
+}
+
+.print-topic-sheet .print-rich-notes tbody,
+.print-topic-sheet .print-rich-notes tbody tr {
+  background: #ffffff !important;
+}
+
+.print-topic-sheet .print-rich-notes tbody tr:nth-child(even) {
+  background: #f8fafc !important;
+}
+
+.print-topic-sheet .print-rich-notes th,
+.print-topic-sheet .print-rich-notes td,
+.print-topic-sheet .print-rich-notes > div {
+  border-color: #cbd5e1 !important;
+}
+
+.print-topic-sheet .print-rich-notes .my-3.text-center {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: none !important;
+}
+
+.print-topic-sheet .print-section-heading {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a !important;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #cbd5e1;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-topic-sheet.print-density-compact .print-rich-notes p,
+.print-topic-sheet.print-density-compact .print-rich-notes li,
+.print-topic-sheet.print-density-compact .print-rich-notes table {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* Force light ink inside KaTeX within the white paper sheet */
+.print-topic-sheet .katex,
+.print-topic-sheet .katex * {
+  color: #0f172a !important;
+  border-color: #0f172a !important;
+}
+
+/* Print support for Document Reader & Topic Full Note PDF Export */
+@page {
+  size: A4 portrait;
+  margin: 13mm 14mm 15mm 14mm;
+}
+
 @media print {
-  aside, nav, header, .no-print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  aside, nav, header:not(.print-topic-sheet header), .no-print {
     display: none !important;
   }
+
+  body.printing-topic-note > #root {
+    display: none !important;
+  }
+
+  body.printing-topic-note {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  body.printing-topic-note .print-topic-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  body.printing-topic-note .print-topic-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  body.printing-topic-note .print-topic-sheet {
+    max-width: none !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .print-topic-sheet header {
+    display: block !important;
+  }
+
+  .print-topic-sheet h1,
+  .print-topic-sheet h2,
+  .print-topic-sheet h3,
+  .print-topic-sheet h4,
+  .print-topic-sheet h5 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-avoid-break,
+  .print-topic-sheet blockquote,
+  .print-topic-sheet tr,
+  .print-topic-sheet .print-rich-notes .my-3.text-center {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-topic-sheet thead {
+    display: table-header-group;
+  }
+
+  .print-topic-sheet .overflow-x-auto,
+  .print-topic-sheet .katex-display {
+    overflow: visible !important;
+  }
+
+  .print-page-break-before {
+    break-before: page;
+    page-break-before: always;
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .print-cover-page {
+    break-after: page;
+    page-break-after: always;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+  }
 }
+

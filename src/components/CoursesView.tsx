@@ -6,10 +6,12 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  Download,
   ExternalLink,
   FileText,
   FolderSync,
   Layers,
+  Printer,
   Search,
   Table2,
   Zap,
@@ -24,6 +26,12 @@ import { fetchProjectFiles } from '../lib/files';
 import { formatBytes } from '../lib/platformConfig';
 import { fetchSlideTranscriptions, type TranscriptionMap } from '../lib/transcriptions';
 import { MathFormula, MathRichNotes, MathText } from './MathText';
+import {
+  PrintableTopicNoteModal,
+  curriculumTopicToPrintable,
+  lessonTopicToPrintable,
+  type PrintableTopicNote,
+} from './PrintableTopicNoteModal';
 import { TopicStudyView } from './TopicStudyView';
 import type {
   Course,
@@ -76,6 +84,14 @@ export function CoursesView({
   const [filterMode, setFilterMode] = useState<'all' | 'registered'>('all');
   const [registerBusyId, setRegisterBusyId] = useState<string | null>(null);
   const [regNotice, setRegNotice] = useState<string | null>(null);
+  const [showPrintLesson, setShowPrintLesson] = useState(false);
+  const [autoDownloadLesson, setAutoDownloadLesson] = useState(false);
+  const [printCourseBundle, setPrintCourseBundle] = useState<{
+    course: Course;
+    notes: PrintableTopicNote[];
+    provisionalNote?: string;
+    autoDownload?: boolean;
+  } | null>(null);
   const [transcriptions, setTranscriptions] = useState<TranscriptionMap>({});
   const [localSlides, setLocalSlides] = useState<Array<{
     id: string;
@@ -99,6 +115,7 @@ export function CoursesView({
   useEffect(() => {
     setSelectedCurriculumTopicId(null);
     setSelectedTopicId(null);
+    setShowPrintLesson(false);
     setCoverageFilter('all');
     setTopicSearch('');
   }, [selectedCourseId]);
@@ -160,6 +177,30 @@ export function CoursesView({
   const isBookmarked = (itemType: UserProgress['itemType'], itemId: string) =>
     progress.some((p) => p.itemType === itemType && p.itemId === itemId && p.bookmarked);
 
+  const openPrintAllForCourse = (course: Course, autoDownload = false) => {
+    const cur = getCurriculumForCourse(course.id) || getCurriculumForCourse(course.code);
+    if (cur && cur.topics.length > 0) {
+      const sorted = [...cur.topics].sort((a, b) => a.orderIndex - b.orderIndex);
+      setPrintCourseBundle({
+        course,
+        notes: sorted.map((t) => curriculumTopicToPrintable(t, sorted.length)),
+        provisionalNote: cur.provisionalNote,
+        autoDownload,
+      });
+      return;
+    }
+    const courseLessonTopics = topics
+      .filter((t) => t.courseId === course.id)
+      .sort((a, b) => a.orderIndex - b.orderIndex);
+    if (courseLessonTopics.length > 0) {
+      setPrintCourseBundle({
+        course,
+        notes: courseLessonTopics.map((t) => lessonTopicToPrintable(t, courseLessonTopics.length)),
+        autoDownload,
+      });
+    }
+  };
+
   // Full Topic-by-Topic Curriculum Study View (Notes + Mapped Slides + Equations)
   if (activeCourse && activeCurriculum && activeCurriculumTopic) {
     const stubTopic = {
@@ -211,7 +252,29 @@ export function CoursesView({
             <ArrowLeft className="w-4 h-4" />
             Back to {activeCourse.code}
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setAutoDownloadLesson(false);
+                setShowPrintLesson(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              Print
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAutoDownloadLesson(true);
+                setShowPrintLesson(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 hover:opacity-90 transition-opacity"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Download PDF
+            </button>
             <button
               onClick={() => void onToggleBookmark('topic', activeTopic.id, activeCourse.id)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
@@ -390,15 +453,51 @@ export function CoursesView({
             <div className="text-xs text-slate-500 dark:text-slate-400">
               {relatedMaterials.length} attached slide/material files · {relatedQuestions.length} published practice questions in {activeCourse.code}
             </div>
-            <button
-              onClick={() => onNavigate('practice', activeCourse.id)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 rounded-lg hover:opacity-90 transition-opacity"
-            >
-              <Zap className="w-4 h-4" />
-              Practice This Course
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setAutoDownloadLesson(false);
+                  setShowPrintLesson(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              >
+                <Printer className="w-4 h-4" />
+                Print
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAutoDownloadLesson(true);
+                  setShowPrintLesson(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Download PDF
+              </button>
+              <button
+                onClick={() => onNavigate('practice', activeCourse.id)}
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 rounded-lg hover:opacity-90 transition-opacity"
+              >
+                <Zap className="w-4 h-4" />
+                Practice This Course
+              </button>
+            </div>
           </section>
         </article>
+
+        {showPrintLesson && (
+          <PrintableTopicNoteModal
+            course={activeCourse}
+            note={lessonTopicToPrintable(activeTopic, courseTopics.length)}
+            autoDownload={autoDownloadLesson}
+            onClose={() => {
+              setShowPrintLesson(false);
+              setAutoDownloadLesson(false);
+            }}
+          />
+        )}
       </div>
     );
   }
@@ -428,7 +527,27 @@ export function CoursesView({
             <ArrowLeft className="w-4 h-4" />
             All Courses
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {(activeCurriculum ? activeCurriculum.topics.length : courseTopics.length) > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => openPrintAllForCourse(activeCourse, false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print All
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openPrintAllForCourse(activeCourse, true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Download All PDF
+                </button>
+              </>
+            )}
             <button
               onClick={() => void onToggleRegister(activeCourse.id)}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
@@ -849,6 +968,16 @@ export function CoursesView({
             </div>
           </aside>
         </div>
+
+        {printCourseBundle && (
+          <PrintableTopicNoteModal
+            course={printCourseBundle.course}
+            notes={printCourseBundle.notes}
+            provisionalNote={printCourseBundle.provisionalNote}
+            autoDownload={printCourseBundle.autoDownload}
+            onClose={() => setPrintCourseBundle(null)}
+          />
+        )}
       </div>
     );
   }
@@ -991,55 +1120,90 @@ export function CoursesView({
                     </p>
                   </div>
                 </div>
-                <div className="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    onClick={async () => {
-                      setRegisterBusyId(course.id);
-                      setRegNotice(null);
-                      try {
-                        await onToggleRegister(course.id);
-                        setRegNotice(
-                          isReg
-                            ? `Removed ${course.code} from your registered courses.`
-                            : `Registered ${course.code} — now visible on your dashboard, practice, and exams.`
-                        );
-                        setTimeout(() => setRegNotice(null), 4000);
-                      } finally {
-                        setRegisterBusyId(null);
-                      }
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 ${
-                      isReg
-                        ? 'border-emerald-200 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/70'
-                        : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    {isReg ? (
-                      <>
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        {isBusy ? 'Updating…' : 'Registered'}
-                      </>
-                    ) : (
-                      <>
-                        <Circle className="w-3.5 h-3.5 shrink-0" />
-                        {isBusy ? 'Saving…' : 'Register Course'}
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCourseId(course.id)}
-                    className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
-                  >
-                    Open →
-                  </button>
+                <div className="px-5 py-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={async () => {
+                        setRegisterBusyId(course.id);
+                        setRegNotice(null);
+                        try {
+                          await onToggleRegister(course.id);
+                          setRegNotice(
+                            isReg
+                              ? `Removed ${course.code} from your registered courses.`
+                              : `Registered ${course.code} — now visible on your dashboard, practice, and exams.`
+                          );
+                          setTimeout(() => setRegNotice(null), 4000);
+                        } finally {
+                          setRegisterBusyId(null);
+                        }
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 ${
+                        isReg
+                          ? 'border-emerald-200 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/70'
+                          : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      }`}
+                    >
+                      {isReg ? (
+                        <>
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          {isBusy ? 'Updating…' : 'Registered'}
+                        </>
+                      ) : (
+                        <>
+                          <Circle className="w-3.5 h-3.5 shrink-0" />
+                          {isBusy ? 'Saving…' : 'Register'}
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCourseId(course.id)}
+                      className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                    >
+                      Open →
+                    </button>
+                  </div>
+
+                  {tCount > 0 && (
+                    <div className="flex items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                      <button
+                        type="button"
+                        title={`Open print preview for all ${tCount} topics in ${course.code}`}
+                        onClick={() => openPrintAllForCourse(course, false)}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                      >
+                        <Printer className="w-3.5 h-3.5 shrink-0" />
+                        Print
+                      </button>
+                      <button
+                        type="button"
+                        title={`Download PDF of all ${tCount} full notes in ${course.code}`}
+                        onClick={() => openPrintAllForCourse(course, true)}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 hover:opacity-90 transition-opacity whitespace-nowrap"
+                      >
+                        <Download className="w-3.5 h-3.5 shrink-0" />
+                        Download PDF
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
+      )}
+
+      {printCourseBundle && (
+        <PrintableTopicNoteModal
+          course={printCourseBundle.course}
+          notes={printCourseBundle.notes}
+          provisionalNote={printCourseBundle.provisionalNote}
+          autoDownload={printCourseBundle.autoDownload}
+          onClose={() => setPrintCourseBundle(null)}
+        />
       )}
     </div>
   );

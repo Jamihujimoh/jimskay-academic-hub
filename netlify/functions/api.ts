@@ -70,12 +70,57 @@ const ALLOWED_EXTENSIONS = new Set([
 const INLINE_SAFE_EXTENSIONS = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.webp', '.txt', '.md']);
 
 function getGeminiClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) return null;
   return new GoogleGenAI({
     apiKey,
-    httpOptions: { headers: { 'User-Agent': 'jimskay-academic-hub-netlify' } },
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
   });
+}
+
+function formatAssistantError(error: unknown): { message: string; status: number } {
+  const raw = error instanceof Error ? `${error.name}: ${error.message}` : String(error || '');
+  const lower = raw.toLowerCase();
+
+  if (lower.includes('api_key_invalid') || lower.includes('api key not valid') || lower.includes('invalid api key')) {
+    return {
+      status: 502,
+      message:
+        'Your GEMINI_API_KEY in Netlify appears invalid. Check Site configuration → Environment variables, update it, and redeploy.',
+    };
+  }
+  if (lower.includes('permission_denied') || lower.includes('403')) {
+    return {
+      status: 502,
+      message:
+        'Your GEMINI_API_KEY was denied permission (403). Verify key restrictions and API access, then redeploy.',
+    };
+  }
+  if (lower.includes('resource_exhausted') || lower.includes('quota') || lower.includes('429')) {
+    return {
+      status: 429,
+      message:
+        'Gemini API quota or rate limit reached (429). Wait a moment or check your API key billing/quota limits.',
+    };
+  }
+  if (lower.includes('not_found') || lower.includes('404') || lower.includes('model')) {
+    return {
+      status: 502,
+      message:
+        'The Gemini model returned NOT_FOUND (404) for this API key. Check that your GEMINI_API_KEY has access to the Interactions API and gemini-helium.',
+    };
+  }
+  if (lower.includes('timeout') || lower.includes('aborted') || lower.includes('etimedout')) {
+    return {
+      status: 504,
+      message:
+        'The request timed out before the Study Assistant finished responding. Try a shorter question.',
+    };
+  }
+  return {
+    status: 502,
+    message: 'Unable to reach the Academic Assistant right now. Check Netlify Function logs for details.',
+  };
 }
 
 // --- Types ---
@@ -1270,7 +1315,10 @@ async function handleAssistantAsk(req: Request): Promise<Response> {
   const ai = getGeminiClient();
   if (!ai) {
     return jsonResponse(
-      { error: 'The Academic Assistant requires GEMINI_API_KEY in Netlify Environment Variables.' },
+      {
+        error:
+          'GEMINI_API_KEY is missing in Netlify. Add it under Site configuration → Environment variables, then trigger a new deploy.',
+      },
       503
     );
   }
@@ -1346,7 +1394,7 @@ ${materialContext ? `Reference excerpt provided by student:\n"""${materialContex
           let hasText = false;
           for await (const event of stream) {
             if (closed) break;
-            if (event.event_type === 'step.delta' && event.delta.type === 'text' && event.delta.text) {
+            if (event.event_type === 'step.delta' && event.delta?.type === 'text' && event.delta.text) {
               hasText = true;
               writeEvent('delta', { text: event.delta.text });
             }
@@ -1363,9 +1411,8 @@ ${materialContext ? `Reference excerpt provided by student:\n"""${materialContex
         } catch (error) {
           console.error('Assistant stream error:', error);
           if (!closed) {
-            writeEvent('error', {
-              error: 'Unable to reach the Academic Assistant right now. Please try again shortly.',
-            });
+            const mapped = formatAssistantError(error);
+            writeEvent('error', { error: mapped.message });
           }
         } finally {
           req.signal.removeEventListener('abort', onAbort);
@@ -1404,10 +1451,8 @@ ${materialContext ? `Reference excerpt provided by student:\n"""${materialContex
     });
   } catch (error) {
     console.error('Assistant API error:', error);
-    return jsonResponse(
-      { error: 'Unable to reach the Academic Assistant right now. Please try again shortly.' },
-      502
-    );
+    const mapped = formatAssistantError(error);
+    return jsonResponse({ error: mapped.message }, mapped.status);
   }
 }
 
@@ -1500,6 +1545,7 @@ export default async function handler(req: Request): Promise<Response> {
       ok: true,
       service: 'Jimskay Academic Hub',
       storage: 'netlify-blobs+cdn',
+      geminiConfigured: Boolean((process.env.GEMINI_API_KEY || '').trim()),
     });
   }
 

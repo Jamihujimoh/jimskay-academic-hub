@@ -12,6 +12,8 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Cache-Control = "public, max-age=3600"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Expose-Headers = "Content-Length, Content-Range, Accept-Ranges"
 
 [[redirects]]
   from = "/*"

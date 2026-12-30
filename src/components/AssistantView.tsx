@@ -125,9 +125,23 @@ export function AssistantView({ courses, isSignedIn, getIdToken, onSignInPrompt 
       const contentType = resp.headers.get('content-type') || '';
 
       if (!resp.ok) {
-        const errData = contentType.includes('application/json') ? await resp.json() : null;
+        const errData = contentType.includes('application/json')
+          ? await resp.json().catch(() => null)
+          : null;
         setMessages((prev) => prev.filter((m) => m.id !== assistantMsgId));
-        setError(errData?.error || 'Assistant could not respond right now.');
+        if (errData?.error) {
+          setError(errData.error);
+        } else if (resp.status === 502 || resp.status === 504) {
+          setError(
+            `Study Assistant request timed out or failed on the server (${resp.status}). Try a shorter question or check Netlify Function logs.`
+          );
+        } else if (resp.status === 404) {
+          setError(
+            'The /api/assistant/ask backend route was not found on this deployment. Deploy via GitHub (not dist-only drag-and-drop) so Netlify Functions run.'
+          );
+        } else {
+          setError(`Assistant could not respond right now (HTTP ${resp.status}).`);
+        }
         return;
       }
 
@@ -187,10 +201,15 @@ export function AssistantView({ courses, isSignedIn, getIdToken, onSignInPrompt 
           setError(streamError);
         }
         flushMessage(false, finalNotice);
-      } else {
+      } else if (contentType.includes('application/json')) {
         const data = await resp.json();
         accumulatedText = data.answer || '';
         flushMessage(false, data.notice);
+      } else {
+        setMessages((prev) => prev.filter((m) => m.id !== assistantMsgId));
+        setError(
+          'The server returned a webpage instead of an API response. Make sure Netlify Functions are deployed (connect GitHub instead of uploading only dist/).'
+        );
       }
     } catch (err) {
       if (pendingRafRef.current !== null) {
@@ -232,13 +251,13 @@ export function AssistantView({ courses, isSignedIn, getIdToken, onSignInPrompt 
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <aside className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
-          <h2 className="text-sm font-semibold">Study Context</h2>
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Study Context</h2>
           <div>
-            <label className="block text-xs text-slate-500 mb-1">Course</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Course</label>
             <select
               value={courseId}
               onChange={(e) => setCourseId(e.target.value)}
-              className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg"
+              className="w-full px-3 py-2 text-xs text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40"
             >
               {courses.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -248,20 +267,20 @@ export function AssistantView({ courses, isSignedIn, getIdToken, onSignInPrompt 
             </select>
           </div>
           <div>
-            <label className="block text-xs text-slate-500 mb-1">Topic Focus (optional)</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Topic Focus (optional)</label>
             <input
               value={topicTitle}
               onChange={(e) => setTopicTitle(e.target.value)}
               placeholder="e.g. Projectile Motion"
-              className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg"
+              className="w-full px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-500 mb-1">Response Style</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Response Style</label>
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as typeof mode)}
-              className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg"
+              className="w-full px-3 py-2 text-xs text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40"
             >
               <option value="explain_simple">Explain simply</option>
               <option value="explain_advanced">Rigorous / advanced explanation</option>
@@ -271,13 +290,13 @@ export function AssistantView({ courses, isSignedIn, getIdToken, onSignInPrompt 
             </select>
           </div>
           <div>
-            <label className="block text-xs text-slate-500 mb-1">Course Note Excerpt (optional)</label>
+            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Course Note Excerpt (optional)</label>
             <textarea
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               rows={4}
               placeholder="Paste authorized lecture note text to ground the answer..."
-              className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg resize-none"
+              className="w-full px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-amber-500/40"
             />
           </div>
         </aside>
@@ -344,7 +363,7 @@ export function AssistantView({ courses, isSignedIn, getIdToken, onSignInPrompt 
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={isSignedIn ? 'Ask your academic question...' : 'Sign in to use the Study Assistant...'}
-              className="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg"
+              className="flex-1 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40"
             />
             {loading ? (
               <button

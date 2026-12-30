@@ -1,12 +1,13 @@
-import express, { Request, Response, NextFunction } from 'express';
+import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
+import { Readable } from 'stream';
 import multer from 'multer';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 import { GoogleGenAI } from '@google/genai';
-import { createServer as createViteServer } from 'vite';
 import { fileURLToPath } from 'url';
 
 dotenv.config();
@@ -19,9 +20,13 @@ const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const UPLOADS_DIR = path.resolve(PUBLIC_DIR, 'uploads');
 const DATA_DIR = path.resolve(ROOT_DIR, 'data');
 const MANIFEST_PATH = path.resolve(DATA_DIR, 'uploads-manifest.json');
+const STATIC_FILES_MANIFEST_PATH = path.resolve(PUBLIC_DIR, 'files-manifest.json');
 const EXAM_SESSIONS_PATH = path.resolve(DATA_DIR, 'exam-sessions.json');
 const TRANSCRIPTIONS_PATH = path.resolve(DATA_DIR, 'slide-transcriptions.json');
 const FIREBASE_CONFIG_PATH = path.resolve(ROOT_DIR, 'firebase-applet-config.json');
+const EXTERNAL_UPLOADS_BASE_URL = (
+  process.env.EXTERNAL_UPLOADS_BASE_URL || 'https://jimskay-academic-hubs.netlify.app'
+).replace(/\/+$/, '');
 
 // Ensure project-local upload & persistence directories exist
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -502,8 +507,9 @@ async function startServer() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '16mb' }));
 
-  // Serve project-stored uploaded files safely with path traversal prevention
-  app.use('/uploads', (req: Request, res: Response) => {
+  // Serve uploaded files locally if present, otherwise stream seamlessly from EXTERNAL_UPLOADS_BASE_URL
+  // (avoids CORS issues in pdfjs-dist and keeps AI Studio publish size well under the 250 MB limit).
+  app.use('/uploads', async (req: Request, res: Response) => {
     let requested = '';
     try {
       requested = decodeURIComponent(req.path || '').replace(/^\/+/, '');
@@ -511,26 +517,74 @@ async function startServer() {
       res.status(400).json({ error: 'Invalid file path.' });
       return;
     }
-    const resolved = path.resolve(UPLOADS_DIR, requested);
-    if (
-      !requested ||
-      !resolved.startsWith(UPLOADS_DIR + path.sep) ||
-      !fs.existsSync(resolved) ||
-      !fs.statSync(resolved).isFile()
-    ) {
+    if (!requested || requested.includes('\0')) {
       res.status(404).json({ error: 'File not found.' });
       return;
     }
+    const resolved = path.resolve(UPLOADS_DIR, requested);
+    if (!resolved.startsWith(UPLOADS_DIR + path.sep)) {
+      res.status(400).json({ error: 'Invalid file path.' });
+      return;
+    }
+
     const ext = path.extname(resolved).toLowerCase();
     const safeDispositionName = path.basename(resolved).replace(/["\r\n]/g, '_');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Content-Type', inferMimeType(resolved));
-    if (INLINE_SAFE_EXTENSIONS.has(ext) && req.query.download !== '1') {
-      res.setHeader('Content-Disposition', `inline; filename="${safeDispositionName}"`);
-    } else {
-      res.setHeader('Content-Disposition', `attachment; filename="${safeDispositionName}"`);
+    const disposition =
+      INLINE_SAFE_EXTENSIONS.has(ext) && req.query.download !== '1' ? 'inline' : 'attachment';
+
+    if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Type', inferMimeType(resolved));
+      res.setHeader('Content-Disposition', `${disposition}; filename="${safeDispositionName}"`);
+      res.sendFile(resolved);
+      return;
     }
-    res.sendFile(resolved);
+
+    if (!EXTERNAL_UPLOADS_BASE_URL) {
+      res.status(404).json({ error: 'File not found.' });
+      return;
+    }
+
+    const remoteUrl = `${EXTERNAL_UPLOADS_BASE_URL}${encodeRelativeFileUrl(requested)}`;
+    try {
+      const upstreamHeaders: Record<string, string> = {};
+      if (typeof req.headers.range === 'string' && req.headers.range) {
+        upstreamHeaders.Range = req.headers.range;
+      }
+      const upstream = await fetch(remoteUrl, {
+        method: req.method === 'HEAD' ? 'HEAD' : 'GET',
+        headers: upstreamHeaders,
+      });
+      if (!upstream.ok && upstream.status !== 206) {
+        res.status(upstream.status === 404 ? 404 : 502).json({ error: 'File not found.' });
+        return;
+      }
+      res.status(upstream.status);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Type', upstream.headers.get('content-type') || inferMimeType(resolved));
+      res.setHeader('Content-Disposition', `${disposition}; filename="${safeDispositionName}"`);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      const len = upstream.headers.get('content-length');
+      if (len) res.setHeader('Content-Length', len);
+      const acceptRanges = upstream.headers.get('accept-ranges');
+      if (acceptRanges) res.setHeader('Accept-Ranges', acceptRanges);
+      const contentRange = upstream.headers.get('content-range');
+      if (contentRange) res.setHeader('Content-Range', contentRange);
+
+      if (req.method === 'HEAD' || !upstream.body) {
+        res.end();
+        return;
+      }
+      const nodeStream = Readable.fromWeb(upstream.body as unknown as import('stream/web').ReadableStream);
+      nodeStream.on('error', () => {
+        if (!res.headersSent) res.status(502).end();
+        else res.end();
+      });
+      nodeStream.pipe(res);
+    } catch (err) {
+      console.error('External uploads proxy error:', remoteUrl, err);
+      res.status(502).json({ error: 'Unable to load external course file.' });
+    }
   });
 
   // Health check
@@ -580,6 +634,23 @@ async function startServer() {
       };
     });
 
+    const seenRelPaths = new Set<string>(files.map((f) => f.relativePath));
+    // Merge externally hosted files preserved in public/files-manifest.json
+    const staticManifest = readJsonFile<{ files?: UploadManifestItem[] }>(STATIC_FILES_MANIFEST_PATH, {});
+    if (Array.isArray(staticManifest.files)) {
+      for (const item of staticManifest.files) {
+        const rel = String(item.relativePath || item.filename || '').replace(/^\/+/, '');
+        if (!rel || seenRelPaths.has(rel)) continue;
+        seenRelPaths.add(rel);
+        files.push({
+          ...item,
+          relativePath: rel,
+          filePath: encodeRelativeFileUrl(rel),
+          courseCode: item.courseCode ? normalizeCourseFolder(item.courseCode) : 'OTHER',
+        });
+      }
+    }
+
     files.sort((a, b) => {
       const ca = (a.courseCode || 'OTHER').localeCompare(b.courseCode || 'OTHER');
       if (ca !== 0) return ca;
@@ -596,7 +667,8 @@ async function startServer() {
     res.json({
       files,
       folderCounts,
-      storageDirectory: 'public/uploads',
+      storageDirectory: EXTERNAL_UPLOADS_BASE_URL ? 'external+local' : 'public/uploads',
+      externalBaseUrl: EXTERNAL_UPLOADS_BASE_URL || undefined,
     });
   });
 
@@ -717,8 +789,8 @@ Rules:
         return;
       }
       const resolved = path.resolve(UPLOADS_DIR, rel);
-      if (!rel || !resolved.startsWith(UPLOADS_DIR + path.sep) || !fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
-        res.status(404).json({ error: 'Slide image not found.' });
+      if (!rel || !resolved.startsWith(UPLOADS_DIR + path.sep)) {
+        res.status(400).json({ error: 'Invalid slide image path.' });
         return;
       }
       const ext = path.extname(resolved).toLowerCase();
@@ -729,8 +801,22 @@ Rules:
         res.status(400).json({ error: 'Unsupported image format for direct conversion.' });
         return;
       }
-      imgData = fs.readFileSync(resolved).toString('base64');
       originalName = path.basename(resolved);
+      if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+        imgData = fs.readFileSync(resolved).toString('base64');
+      } else if (EXTERNAL_UPLOADS_BASE_URL) {
+        const remoteUrl = `${EXTERNAL_UPLOADS_BASE_URL}${encodeRelativeFileUrl(rel)}`;
+        const upstream = await fetch(remoteUrl);
+        if (!upstream.ok) {
+          res.status(404).json({ error: 'Slide image not found.' });
+          return;
+        }
+        const buf = Buffer.from(await upstream.arrayBuffer());
+        imgData = buf.toString('base64');
+      } else {
+        res.status(404).json({ error: 'Slide image not found.' });
+        return;
+      }
     }
 
     try {
@@ -1286,6 +1372,7 @@ Avoid repetitive filler or trivial number swaps. Verify every calculation and pr
   // Frontend Vite middleware in dev / static dist in production
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

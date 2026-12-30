@@ -9,6 +9,11 @@ const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
+    build: {
+      // Prevent Vite from copying the 117 MB public/uploads folder into dist/uploads
+      // even temporarily during builds (server.ts serves /uploads directly from public/uploads).
+      copyPublicDir: false,
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -27,6 +32,32 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
+      },
+      // Copy lightweight root public files (manifests, logo, favicon, pdf.worker) into dist/.
+      // Only copy public/uploads into dist/uploads on Netlify static builds (NETLIFY=true);
+      // Express server.ts serves /uploads/* directly from public/uploads in production.
+      {
+        name: 'copy-public-without-uploads',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const publicDir = path.resolve(ROOT_DIR, 'public');
+          const distDir = path.resolve(ROOT_DIR, 'dist');
+          if (!fs.existsSync(publicDir) || !fs.existsSync(distDir)) {
+            return;
+          }
+          const includeUploads = process.env.NETLIFY === 'true';
+          for (const entry of fs.readdirSync(publicDir, {withFileTypes: true})) {
+            if (entry.name === 'uploads' && !includeUploads) {
+              continue;
+            }
+            const srcPath = path.join(publicDir, entry.name);
+            const destPath = path.join(distDir, entry.name);
+            fs.cpSync(srcPath, destPath, {recursive: true, force: true});
           }
         },
       },

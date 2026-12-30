@@ -12,7 +12,7 @@
       "uploadedByEmail": "",
       "courseCode": "BIO101",
       "title": "BIO",
-      "createdAt": "2026-12-30T07:43:39.171Z"
+      "createdAt": "2026-12-30T12:56:43.757Z"
     },
     {
       "id": "a398aec4991dc849",
@@ -26,7 +26,7 @@
       "uploadedByEmail": "",
       "courseCode": "BIO101",
       "title": "BIO 101 COMPLETE",
-      "createdAt": "2026-12-30T07:43:37.838Z"
+      "createdAt": "2026-12-30T12:56:42.097Z"
     },
     {
       "id": "81fae31cd59756b9",
@@ -40,7 +40,7 @@
       "uploadedByEmail": "",
       "courseCode": "BIO101",
       "title": "BIO 101 Introduction to Concepts of Ecology",
-      "createdAt": "2026-12-30T07:43:37.841Z"
+      "createdAt": "2026-12-30T12:56:42.023Z"
     },
     {
       "id": "d849067a66af257b",
@@ -54,7 +54,7 @@
       "uploadedByEmail": "",
       "courseCode": "CEE101",
       "title": "CEE101",
-      "createdAt": "2026-12-30T08:06:35.053Z"
+      "createdAt": "2026-12-30T12:56:44.321Z"
     },
     {
       "id": "467ef9adddd2c1be",
@@ -68,7 +68,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "1-CHEMICAL EQUILIBRIA",
-      "createdAt": "2026-12-30T07:43:39.151Z"
+      "createdAt": "2026-12-30T12:56:43.715Z"
     },
     {
       "id": "4f3c911494582317",
@@ -82,7 +82,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "2-EQUILIBRIUM CONSTANT",
-      "createdAt": "2026-12-30T07:43:39.084Z"
+      "createdAt": "2026-12-30T12:56:43.718Z"
     },
     {
       "id": "c456c2b561d5ec41",
@@ -96,7 +96,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "3-EQUILIBRIUM CONSTANT 2",
-      "createdAt": "2026-12-30T07:43:39.120Z"
+      "createdAt": "2026-12-30T12:56:43.695Z"
     },
     {
       "id": "499cc318a0b616ae",
@@ -110,7 +110,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "4-Equilibrium Constant in terms of Partial Pressure",
-      "createdAt": "2026-12-30T07:43:39.543Z"
+      "createdAt": "2026-12-30T12:56:43.040Z"
     },
     {
       "id": "216c0a6bfcf06b06",
@@ -124,7 +124,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "5-FACTORS AFFECTING EQUILIBRIUM POSITION",
-      "createdAt": "2026-12-30T07:43:39.530Z"
+      "createdAt": "2026-12-30T12:56:42.976Z"
     },
     {
       "id": "846e6a515c64d4d0",
@@ -138,7 +138,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "6-EQUILIBRIA IN SOLUTION",
-      "createdAt": "2026-12-30T07:43:39.484Z"
+      "createdAt": "2026-12-30T12:56:42.963Z"
     },
     {
       "id": "64d12c44c59ef03c",
@@ -152,7 +152,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "7-SOME APPLICATIONS OF EQUILIBRIA IN SOLUTION",
-      "createdAt": "2026-12-30T07:43:39.435Z"
+      "createdAt": "2026-12-30T12:56:43.177Z"
     },
     {
       "id": "624c71d14e982a08",
@@ -166,7 +166,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "8-SOME APPLICATIONS OF EQUILIBRIA IN SOLUTION II",
-      "createdAt": "2026-12-30T07:43:39.437Z"
+      "createdAt": "2026-12-30T12:56:43.064Z"
     },
     {
       "id": "ba77e16a1a74c0d7",
@@ -180,7 +180,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Atomic Theory Lecture I",
-      "createdAt": "2026-12-30T07:43:39.448Z"
+      "createdAt": "2026-12-30T12:56:42.979Z"
     },
     {
       "id": "c2bb2903241b788d",
@@ -194,7 +194,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Atomic Theory Lecture II-IV",
-      "createdAt": "2026-12-30T07:43:39.490Z"
+      "createdAt": "2026-12-30T12:56:43.083Z"
     },
     {
       "id": "7350cf290ccd71ca",
@@ -208,7 +208,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "CHEMICAL KINETICS 1",
-      "createdAt": "2026-12-30T07:43:39.539Z"
+      "createdAt": "2026-12-30T12:56:42.995Z"
     },
     {
       "id": "241ea83313a8bfe1",
@@ -222,7 +222,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "CHEMICAL KINETICS 2",
-      "createdAt": "2026-12-30T07:43:39.443Z"
+      "createdAt": "2026-12-30T12:56:43.043Z"
     },
     {
       "id": "50a54d5be1a8783a",
@@ -236,7 +236,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "CHEMICAL KINETICS 3",
-      "createdAt": "2026-12-30T07:43:39.446Z"
+      "createdAt": "2026-12-30T12:56:42.965Z"
     },
     {
       "id": "29dc089b47160b5c",
@@ -250,7 +250,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Electrochemistry 1",
-      "createdAt": "2026-12-30T07:43:39.461Z"
+      "createdAt": "2026-12-30T12:56:42.967Z"
     },
     {
       "id": "ab8148d3c233861f",
@@ -264,7 +264,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Electrochemistry 2",
-      "createdAt": "2026-12-30T07:43:39.552Z"
+      "createdAt": "2026-12-30T12:56:43.088Z"
     },
     {
       "id": "137c474da2298405",
@@ -278,7 +278,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Electrochemistry 3",
-      "createdAt": "2026-12-30T07:43:39.462Z"
+      "createdAt": "2026-12-30T12:56:43.206Z"
     },
     {
       "id": "4c4320c6402d7d6a",
@@ -292,7 +292,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Electrochemistry 4",
-      "createdAt": "2026-12-30T07:43:39.545Z"
+      "createdAt": "2026-12-30T12:56:42.958Z"
     },
     {
       "id": "7961453d99ed7a6d",
@@ -306,7 +306,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "IMG-20261205-WA0033",
-      "createdAt": "2026-12-30T07:43:39.492Z"
+      "createdAt": "2026-12-30T12:56:43.002Z"
     },
     {
       "id": "96bc10bb456379ff",
@@ -320,7 +320,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "IMG-20261205-WA0034",
-      "createdAt": "2026-12-30T07:43:39.494Z"
+      "createdAt": "2026-12-30T12:56:43.110Z"
     },
     {
       "id": "69eb48a04406ba3b",
@@ -334,7 +334,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "IMG-20261205-WA0035",
-      "createdAt": "2026-12-30T07:43:39.497Z"
+      "createdAt": "2026-12-30T12:56:43.005Z"
     },
     {
       "id": "a4bf9a9eaf1a5b18",
@@ -348,7 +348,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "IMG-20261205-WA0036",
-      "createdAt": "2026-12-30T07:43:39.500Z"
+      "createdAt": "2026-12-30T12:56:43.008Z"
     },
     {
       "id": "b01929e5339ce2df",
@@ -362,7 +362,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Matter and Chemical Reactions",
-      "createdAt": "2026-12-30T07:43:39.554Z"
+      "createdAt": "2026-12-30T12:56:43.010Z"
     },
     {
       "id": "517373c55edc921b",
@@ -376,7 +376,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Radioactivity Lecture I",
-      "createdAt": "2026-12-30T07:43:39.506Z"
+      "createdAt": "2026-12-30T12:56:43.201Z"
     },
     {
       "id": "7a08e7063eabb173",
@@ -390,7 +390,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Radioactivity Lecture II",
-      "createdAt": "2026-12-30T07:43:39.451Z"
+      "createdAt": "2026-12-30T12:56:43.048Z"
     },
     {
       "id": "243203c553e3f7a0",
@@ -404,7 +404,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Stoichiometry 1",
-      "createdAt": "2026-12-30T07:43:39.417Z"
+      "createdAt": "2026-12-30T12:56:43.202Z"
     },
     {
       "id": "730e3c3aa9632af7",
@@ -418,7 +418,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Stoichiometry 2",
-      "createdAt": "2026-12-30T07:43:39.534Z"
+      "createdAt": "2026-12-30T12:56:42.940Z"
     },
     {
       "id": "458dc56cf073ca06",
@@ -432,7 +432,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Thermochemistry 1 (intermolecular forces) -2024",
-      "createdAt": "2026-12-30T07:43:39.455Z"
+      "createdAt": "2026-12-30T12:56:42.970Z"
     },
     {
       "id": "7193f83e5b7a2a3c",
@@ -446,7 +446,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Thermochemistry 2 Entropy, Free Energy and Enthalpy 2024 1",
-      "createdAt": "2026-12-30T07:43:39.546Z"
+      "createdAt": "2026-12-30T12:56:43.155Z"
     },
     {
       "id": "216600bdd86615b9",
@@ -460,7 +460,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Thermochemistry 3 Enthalpy of reaction 2 and Hess's Law 2024 2",
-      "createdAt": "2026-12-30T07:43:39.535Z"
+      "createdAt": "2026-12-30T12:56:43.013Z"
     },
     {
       "id": "0a5ae4de4de71523",
@@ -474,7 +474,7 @@
       "uploadedByEmail": "",
       "courseCode": "CHM101",
       "title": "Thermochemistry 4 Born Haber Cycle and Bond Energy 2024 1",
-      "createdAt": "2026-12-30T07:43:39.542Z"
+      "createdAt": "2026-12-30T12:56:43.059Z"
     },
     {
       "id": "c8b0cae260f58a1f",
@@ -488,7 +488,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "1 - Polynomial Equations in One Variable",
-      "createdAt": "2026-12-30T07:43:39.550Z"
+      "createdAt": "2026-12-30T12:56:43.020Z"
     },
     {
       "id": "0150bcb54be4bddd",
@@ -502,7 +502,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "2 - Polynomial and Irrational Eqns in one variable",
-      "createdAt": "2026-12-30T07:43:39.539Z"
+      "createdAt": "2026-12-30T12:56:43.054Z"
     },
     {
       "id": "a6f02dc60cb4569d",
@@ -516,7 +516,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "3 - Equations in two variables",
-      "createdAt": "2026-12-30T07:43:39.638Z"
+      "createdAt": "2026-12-30T12:56:42.990Z"
     },
     {
       "id": "d249046fcafdc4d7",
@@ -530,7 +530,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "4 - Reminder and Factor Theorem",
-      "createdAt": "2026-12-30T07:43:39.471Z"
+      "createdAt": "2026-12-30T12:56:43.171Z"
     },
     {
       "id": "e2d931f82b5caf39",
@@ -544,7 +544,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "5 - Factor Theorem for Symmetric Equations",
-      "createdAt": "2026-12-30T07:43:39.459Z"
+      "createdAt": "2026-12-30T12:56:43.029Z"
     },
     {
       "id": "0c5864d012772323",
@@ -558,7 +558,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "5.-PERMUTATION-AND-COMBINATION-THEORY",
-      "createdAt": "2026-12-30T07:43:39.479Z"
+      "createdAt": "2026-12-30T12:56:43.107Z"
     },
     {
       "id": "e047960fb1b9d269",
@@ -572,7 +572,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Binomial Theorem",
-      "createdAt": "2026-12-30T07:43:39.536Z"
+      "createdAt": "2026-12-30T12:56:42.972Z"
     },
     {
       "id": "22b5450a29d3b345",
@@ -586,7 +586,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Complex Numbers 1",
-      "createdAt": "2026-12-30T07:43:38.845Z"
+      "createdAt": "2026-12-30T12:56:43.249Z"
     },
     {
       "id": "74a864c21aa6e0a3",
@@ -600,7 +600,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Complex Numbers 2 Conjugate",
-      "createdAt": "2026-12-30T07:43:38.947Z"
+      "createdAt": "2026-12-30T12:56:43.111Z"
     },
     {
       "id": "19e42a19478f8e77",
@@ -614,7 +614,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Complex Numbers 3",
-      "createdAt": "2026-12-30T07:43:38.781Z"
+      "createdAt": "2026-12-30T12:56:43.023Z"
     },
     {
       "id": "8fb78e38e95a93a0",
@@ -628,7 +628,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Determinants",
-      "createdAt": "2026-12-30T07:43:38.786Z"
+      "createdAt": "2026-12-30T12:56:43.247Z"
     },
     {
       "id": "a2d64223e1d99197",
@@ -642,7 +642,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Exercises on Complex Numbers",
-      "createdAt": "2026-12-30T07:43:38.884Z"
+      "createdAt": "2026-12-30T12:56:43.281Z"
     },
     {
       "id": "b7f678ba80cf63e7",
@@ -656,7 +656,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Indices and Logarithms",
-      "createdAt": "2026-12-30T07:43:38.894Z"
+      "createdAt": "2026-12-30T12:56:43.073Z"
     },
     {
       "id": "8be8c4304c5ecbe4",
@@ -670,7 +670,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Inequality 1",
-      "createdAt": "2026-12-30T07:43:38.816Z"
+      "createdAt": "2026-12-30T12:56:43.243Z"
     },
     {
       "id": "ca857138414af5c3",
@@ -684,7 +684,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Inequality 2",
-      "createdAt": "2026-12-30T07:43:38.850Z"
+      "createdAt": "2026-12-30T12:56:43.294Z"
     },
     {
       "id": "9326353ecbfa87ce",
@@ -698,7 +698,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Linear Dependence of a vectors (matrices)",
-      "createdAt": "2026-12-30T07:43:38.846Z"
+      "createdAt": "2026-12-30T12:56:43.250Z"
     },
     {
       "id": "b711abe642a5b543",
@@ -712,7 +712,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Mathematical Induction",
-      "createdAt": "2026-12-30T07:43:38.807Z"
+      "createdAt": "2026-12-30T12:56:43.278Z"
     },
     {
       "id": "619af14937b93bc3",
@@ -726,7 +726,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Matrices",
-      "createdAt": "2026-12-30T07:43:38.803Z"
+      "createdAt": "2026-12-30T12:56:43.103Z"
     },
     {
       "id": "b195746bd9d86290",
@@ -740,7 +740,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "MTH 101 L1-2 +10T M3 2023",
-      "createdAt": "2026-12-30T07:43:38.851Z"
+      "createdAt": "2026-12-30T12:56:43.253Z"
     },
     {
       "id": "4526d4b5b89485a5",
@@ -754,7 +754,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "MTH 101 L3 M3 2023",
-      "createdAt": "2026-12-30T07:43:38.805Z"
+      "createdAt": "2026-12-30T12:56:43.208Z"
     },
     {
       "id": "2849b637d0ef7072",
@@ -768,7 +768,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "MTH 101 Lect. Notes-1",
-      "createdAt": "2026-12-30T07:43:38.866Z"
+      "createdAt": "2026-12-30T12:56:43.082Z"
     },
     {
       "id": "20075499e0bfa279",
@@ -782,7 +782,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "MTH 101 Polynomials vol.i",
-      "createdAt": "2026-12-30T07:43:38.870Z"
+      "createdAt": "2026-12-30T12:56:43.193Z"
     },
     {
       "id": "dbb245ab10ed2ae7",
@@ -796,7 +796,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "MTH 101 Polynomials vol.II",
-      "createdAt": "2026-12-30T07:43:38.791Z"
+      "createdAt": "2026-12-30T12:56:43.189Z"
     },
     {
       "id": "403408b9025cc1dc",
@@ -810,7 +810,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "MTH 101 Polynomials vol.III",
-      "createdAt": "2026-12-30T07:43:38.848Z"
+      "createdAt": "2026-12-30T12:56:43.316Z"
     },
     {
       "id": "a06a3721a126af5e",
@@ -824,7 +824,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Operations with Real Numbers",
-      "createdAt": "2026-12-30T07:43:38.856Z"
+      "createdAt": "2026-12-30T12:56:43.274Z"
     },
     {
       "id": "e88b48fbf91c201d",
@@ -838,7 +838,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Partial Fractions",
-      "createdAt": "2026-12-30T07:43:38.873Z"
+      "createdAt": "2026-12-30T12:56:43.198Z"
     },
     {
       "id": "e0e8a58b0cf8851f",
@@ -852,7 +852,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Quadratic Equations 1",
-      "createdAt": "2026-12-30T07:43:38.952Z"
+      "createdAt": "2026-12-30T12:56:43.030Z"
     },
     {
       "id": "5c6ef099c7b9a0f1",
@@ -866,7 +866,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Quadratic Equations 2",
-      "createdAt": "2026-12-30T07:43:38.794Z"
+      "createdAt": "2026-12-30T12:56:43.039Z"
     },
     {
       "id": "7dc3ed8536d1a616",
@@ -880,7 +880,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Quadratic Equations 3",
-      "createdAt": "2026-12-30T07:43:38.780Z"
+      "createdAt": "2026-12-30T12:56:43.214Z"
     },
     {
       "id": "127fcc55d257afe4",
@@ -894,7 +894,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Sequences and Series 1",
-      "createdAt": "2026-12-30T07:43:38.876Z"
+      "createdAt": "2026-12-30T12:56:43.108Z"
     },
     {
       "id": "ff66a997cc08bf06",
@@ -908,7 +908,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Sequences and Series 2",
-      "createdAt": "2026-12-30T07:43:38.782Z"
+      "createdAt": "2026-12-30T12:56:43.298Z"
     },
     {
       "id": "07d48249b6ccee4b",
@@ -922,7 +922,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Sequences and Series 3",
-      "createdAt": "2026-12-30T07:43:38.853Z"
+      "createdAt": "2026-12-30T12:56:43.255Z"
     },
     {
       "id": "bddd3d0a56695124",
@@ -936,7 +936,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Sequences and Series 5",
-      "createdAt": "2026-12-30T07:43:38.818Z"
+      "createdAt": "2026-12-30T12:56:43.182Z"
     },
     {
       "id": "cd14aff657abe2ba",
@@ -950,7 +950,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Set Theory 1",
-      "createdAt": "2026-12-30T07:43:38.908Z"
+      "createdAt": "2026-12-30T12:56:43.143Z"
     },
     {
       "id": "2ac3dfd3c28593a7",
@@ -964,7 +964,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Set Theory 2",
-      "createdAt": "2026-12-30T07:43:38.911Z"
+      "createdAt": "2026-12-30T12:56:43.292Z"
     },
     {
       "id": "b1dab0596e4dbfec",
@@ -978,7 +978,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Set Theory 3 (Venn Diagram)",
-      "createdAt": "2026-12-30T07:43:38.805Z"
+      "createdAt": "2026-12-30T12:56:43.185Z"
     },
     {
       "id": "abdf4a6ed154d1e4",
@@ -992,7 +992,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Set Theory 4 (Cartesian Products)",
-      "createdAt": "2026-12-30T07:43:38.862Z"
+      "createdAt": "2026-12-30T12:56:43.296Z"
     },
     {
       "id": "205730f5471e0cbe",
@@ -1006,7 +1006,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Set Theory 5 (Functions 1)",
-      "createdAt": "2026-12-30T07:43:38.914Z"
+      "createdAt": "2026-12-30T12:56:43.201Z"
     },
     {
       "id": "685566cfd340aa2f",
@@ -1020,7 +1020,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Set Theory 6 (Functions 2)",
-      "createdAt": "2026-12-30T07:43:38.817Z"
+      "createdAt": "2026-12-30T12:56:43.283Z"
     },
     {
       "id": "09df414d76c439e7",
@@ -1034,7 +1034,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "Surds",
-      "createdAt": "2026-12-30T07:43:38.879Z"
+      "createdAt": "2026-12-30T12:56:43.348Z"
     },
     {
       "id": "7dd97b19a3966b4d",
@@ -1048,7 +1048,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH101",
       "title": "System of Linear Equations (matrices)",
-      "createdAt": "2026-12-30T07:43:38.882Z"
+      "createdAt": "2026-12-30T12:56:43.044Z"
     },
     {
       "id": "30466d398801141a",
@@ -1062,7 +1062,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0039",
-      "createdAt": "2026-12-30T07:43:38.878Z"
+      "createdAt": "2026-12-30T12:56:43.188Z"
     },
     {
       "id": "46964c0ec7c68af0",
@@ -1076,7 +1076,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0040",
-      "createdAt": "2026-12-30T07:43:38.784Z"
+      "createdAt": "2026-12-30T12:56:43.349Z"
     },
     {
       "id": "c99fc2f3e78149b7",
@@ -1090,7 +1090,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0041",
-      "createdAt": "2026-12-30T07:43:38.956Z"
+      "createdAt": "2026-12-30T12:56:43.244Z"
     },
     {
       "id": "f606b654594e130a",
@@ -1104,7 +1104,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0042",
-      "createdAt": "2026-12-30T07:43:38.810Z"
+      "createdAt": "2026-12-30T12:56:43.274Z"
     },
     {
       "id": "ab45c759afc384ed",
@@ -1118,7 +1118,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0043",
-      "createdAt": "2026-12-30T07:43:38.855Z"
+      "createdAt": "2026-12-30T12:56:43.205Z"
     },
     {
       "id": "1fe4a9c5250b3479",
@@ -1132,7 +1132,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0044",
-      "createdAt": "2026-12-30T07:43:38.797Z"
+      "createdAt": "2026-12-30T12:56:43.310Z"
     },
     {
       "id": "42ea05d9daf419ec",
@@ -1146,7 +1146,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0045",
-      "createdAt": "2026-12-30T07:43:38.768Z"
+      "createdAt": "2026-12-30T12:56:43.262Z"
     },
     {
       "id": "3a97a2fdf933593b",
@@ -1160,7 +1160,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0046",
-      "createdAt": "2026-12-30T07:43:38.798Z"
+      "createdAt": "2026-12-30T12:56:43.248Z"
     },
     {
       "id": "ae00d2cdfd98f4f8",
@@ -1174,7 +1174,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0048",
-      "createdAt": "2026-12-30T07:43:38.857Z"
+      "createdAt": "2026-12-30T12:56:43.046Z"
     },
     {
       "id": "1eb6a60c6b227338",
@@ -1188,7 +1188,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0050",
-      "createdAt": "2026-12-30T07:43:38.787Z"
+      "createdAt": "2026-12-30T12:56:43.275Z"
     },
     {
       "id": "283f79ebbe552b66",
@@ -1202,7 +1202,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0051",
-      "createdAt": "2026-12-30T07:43:38.881Z"
+      "createdAt": "2026-12-30T12:56:43.317Z"
     },
     {
       "id": "885f641d3d400cab",
@@ -1216,7 +1216,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0052",
-      "createdAt": "2026-12-30T07:43:38.906Z"
+      "createdAt": "2026-12-30T12:56:43.149Z"
     },
     {
       "id": "61a6d07667b49dc2",
@@ -1230,7 +1230,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0053",
-      "createdAt": "2026-12-30T07:43:38.860Z"
+      "createdAt": "2026-12-30T12:56:43.152Z"
     },
     {
       "id": "79a5f31ed31216ef",
@@ -1244,7 +1244,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0057",
-      "createdAt": "2026-12-30T07:43:38.808Z"
+      "createdAt": "2026-12-30T12:56:43.173Z"
     },
     {
       "id": "3ac2a60481c88182",
@@ -1258,7 +1258,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0065",
-      "createdAt": "2026-12-30T07:43:38.860Z"
+      "createdAt": "2026-12-30T12:56:43.048Z"
     },
     {
       "id": "b5fd9a161a24d689",
@@ -1272,7 +1272,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0066",
-      "createdAt": "2026-12-30T07:43:38.844Z"
+      "createdAt": "2026-12-30T12:56:43.177Z"
     },
     {
       "id": "c549467c5d20841f",
@@ -1286,7 +1286,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0071",
-      "createdAt": "2026-12-30T07:43:38.960Z"
+      "createdAt": "2026-12-30T12:56:43.017Z"
     },
     {
       "id": "2fab2131425f222c",
@@ -1300,7 +1300,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0072",
-      "createdAt": "2026-12-30T07:43:38.820Z"
+      "createdAt": "2026-12-30T12:56:43.290Z"
     },
     {
       "id": "2bc1429247497640",
@@ -1314,7 +1314,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0073",
-      "createdAt": "2026-12-30T07:43:38.810Z"
+      "createdAt": "2026-12-30T12:56:43.311Z"
     },
     {
       "id": "f4deff25aa0c298f",
@@ -1328,7 +1328,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0075",
-      "createdAt": "2026-12-30T07:43:38.822Z"
+      "createdAt": "2026-12-30T12:56:43.051Z"
     },
     {
       "id": "483fee82e613bf19",
@@ -1342,7 +1342,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0077",
-      "createdAt": "2026-12-30T07:43:38.778Z"
+      "createdAt": "2026-12-30T12:56:43.224Z"
     },
     {
       "id": "c78545ea28907851",
@@ -1356,7 +1356,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0078",
-      "createdAt": "2026-12-30T07:43:38.858Z"
+      "createdAt": "2026-12-30T12:56:43.226Z"
     },
     {
       "id": "a0c2eec3beafae30",
@@ -1370,7 +1370,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0079",
-      "createdAt": "2026-12-30T07:43:38.963Z"
+      "createdAt": "2026-12-30T12:56:43.220Z"
     },
     {
       "id": "d1e4b62e118bb7f3",
@@ -1384,7 +1384,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0080",
-      "createdAt": "2026-12-30T07:43:38.783Z"
+      "createdAt": "2026-12-30T12:56:43.211Z"
     },
     {
       "id": "d0c0dd176d20c95c",
@@ -1398,7 +1398,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0082",
-      "createdAt": "2026-12-30T07:43:38.800Z"
+      "createdAt": "2026-12-30T12:56:43.056Z"
     },
     {
       "id": "28cb37ae9b64b363",
@@ -1412,7 +1412,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0083",
-      "createdAt": "2026-12-30T07:43:38.917Z"
+      "createdAt": "2026-12-30T12:56:43.311Z"
     },
     {
       "id": "f444fd53240d5e1e",
@@ -1426,7 +1426,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0085",
-      "createdAt": "2026-12-30T07:43:38.812Z"
+      "createdAt": "2026-12-30T12:56:43.228Z"
     },
     {
       "id": "f0cd0affe74588a0",
@@ -1440,7 +1440,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0086",
-      "createdAt": "2026-12-30T07:43:38.884Z"
+      "createdAt": "2026-12-30T12:56:43.159Z"
     },
     {
       "id": "eeef862f0b16a7fc",
@@ -1454,7 +1454,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0087",
-      "createdAt": "2026-12-30T07:43:38.819Z"
+      "createdAt": "2026-12-30T12:56:43.298Z"
     },
     {
       "id": "d974b0992c341194",
@@ -1468,7 +1468,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0088",
-      "createdAt": "2026-12-30T07:43:38.813Z"
+      "createdAt": "2026-12-30T12:56:43.163Z"
     },
     {
       "id": "99d7c8022e5c07b1",
@@ -1482,7 +1482,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0089",
-      "createdAt": "2026-12-30T07:43:38.842Z"
+      "createdAt": "2026-12-30T12:56:43.025Z"
     },
     {
       "id": "fce1d7d3b4484efe",
@@ -1496,7 +1496,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0090",
-      "createdAt": "2026-12-30T07:43:38.864Z"
+      "createdAt": "2026-12-30T12:56:43.300Z"
     },
     {
       "id": "44f3cb739fdd220c",
@@ -1510,7 +1510,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0091",
-      "createdAt": "2026-12-30T07:43:38.867Z"
+      "createdAt": "2026-12-30T12:56:43.212Z"
     },
     {
       "id": "bf6b51aeb242650f",
@@ -1524,7 +1524,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0092",
-      "createdAt": "2026-12-30T07:43:38.802Z"
+      "createdAt": "2026-12-30T12:56:43.287Z"
     },
     {
       "id": "57b0e6376969a6b7",
@@ -1538,7 +1538,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0093",
-      "createdAt": "2026-12-30T07:43:38.710Z"
+      "createdAt": "2026-12-30T12:56:42.908Z"
     },
     {
       "id": "2c7994ce6a9fb413",
@@ -1552,7 +1552,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0094",
-      "createdAt": "2026-12-30T07:43:38.631Z"
+      "createdAt": "2026-12-30T12:56:42.910Z"
     },
     {
       "id": "8b0e8d17fee21596",
@@ -1566,7 +1566,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0095",
-      "createdAt": "2026-12-30T07:43:38.714Z"
+      "createdAt": "2026-12-30T12:56:42.919Z"
     },
     {
       "id": "1d6b5ccf52e25306",
@@ -1580,7 +1580,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0096",
-      "createdAt": "2026-12-30T07:43:38.632Z"
+      "createdAt": "2026-12-30T12:56:42.888Z"
     },
     {
       "id": "b3419205d4d73a18",
@@ -1594,7 +1594,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0098",
-      "createdAt": "2026-12-30T07:43:38.634Z"
+      "createdAt": "2026-12-30T12:56:42.871Z"
     },
     {
       "id": "154d921dc959aad0",
@@ -1608,7 +1608,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261204-WA0101",
-      "createdAt": "2026-12-30T07:43:38.654Z"
+      "createdAt": "2026-12-30T12:56:42.890Z"
     },
     {
       "id": "2b58684876410abd",
@@ -1622,7 +1622,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261205-WA0042",
-      "createdAt": "2026-12-30T07:43:38.717Z"
+      "createdAt": "2026-12-30T12:56:42.963Z"
     },
     {
       "id": "e17af55043c28246",
@@ -1636,7 +1636,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "IMG-20261205-WA0048",
-      "createdAt": "2026-12-30T07:43:38.656Z"
+      "createdAt": "2026-12-30T12:56:42.892Z"
     },
     {
       "id": "7140192f81efcc3a",
@@ -1650,7 +1650,7 @@
       "uploadedByEmail": "",
       "courseCode": "MTH103",
       "title": "MTH103 ELEMENTARY MATHEMATICS III",
-      "createdAt": "2026-12-30T07:43:38.663Z"
+      "createdAt": "2026-12-30T12:56:42.898Z"
     },
     {
       "id": "a3ea3b8f2da76944",
@@ -1664,7 +1664,7 @@
       "uploadedByEmail": "",
       "courseCode": "OTHER",
       "title": "103",
-      "createdAt": "2026-12-30T07:43:38.671Z"
+      "createdAt": "2026-12-30T12:56:42.927Z"
     },
     {
       "id": "0edc53dcbf68d37f",
@@ -1678,7 +1678,7 @@
       "uploadedByEmail": "",
       "courseCode": "OTHER",
       "title": "Module 4",
-      "createdAt": "2026-12-30T07:43:38.693Z"
+      "createdAt": "2026-12-30T12:56:42.948Z"
     },
     {
       "id": "80276bda1a67ce26",
@@ -1692,7 +1692,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Center of mass and linear Momentum",
-      "createdAt": "2026-12-30T07:43:38.695Z"
+      "createdAt": "2026-12-30T12:56:42.885Z"
     },
     {
       "id": "3f060ae272b55675",
@@ -1706,7 +1706,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "chapter15-oscillations",
-      "createdAt": "2026-12-30T07:43:39.597Z"
+      "createdAt": "2026-12-30T12:56:43.836Z"
     },
     {
       "id": "ab10eaf79d125d8a",
@@ -1720,7 +1720,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Entropy and the Second Law of Thermodynamics 3",
-      "createdAt": "2026-12-30T07:43:38.707Z"
+      "createdAt": "2026-12-30T12:56:42.901Z"
     },
     {
       "id": "e1b15399d077a6ac",
@@ -1734,7 +1734,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Fluids 2",
-      "createdAt": "2026-12-30T07:43:38.652Z"
+      "createdAt": "2026-12-30T12:56:42.948Z"
     },
     {
       "id": "6e68b664b3a378fb",
@@ -1748,7 +1748,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Fluids 4",
-      "createdAt": "2026-12-30T07:43:38.726Z"
+      "createdAt": "2026-12-30T12:56:42.955Z"
     },
     {
       "id": "8d92348772cd9b2b",
@@ -1762,7 +1762,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Force and Motion 1a",
-      "createdAt": "2026-12-30T07:43:38.735Z"
+      "createdAt": "2026-12-30T12:56:42.968Z"
     },
     {
       "id": "bd58594e43a3a98f",
@@ -1776,7 +1776,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Force and Motion 1b",
-      "createdAt": "2026-12-30T07:43:38.609Z"
+      "createdAt": "2026-12-30T12:56:42.855Z"
     },
     {
       "id": "f6b41c96e14641df",
@@ -1790,7 +1790,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Force and Motion 2a",
-      "createdAt": "2026-12-30T07:43:38.629Z"
+      "createdAt": "2026-12-30T12:56:42.961Z"
     },
     {
       "id": "9d28bf2e37f03327",
@@ -1804,7 +1804,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Force and Motion 2b",
-      "createdAt": "2026-12-30T07:43:38.701Z"
+      "createdAt": "2026-12-30T12:56:42.906Z"
     },
     {
       "id": "3a16700cf56908da",
@@ -1818,7 +1818,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Gravitation 2",
-      "createdAt": "2026-12-30T07:43:39.594Z"
+      "createdAt": "2026-12-30T12:56:43.806Z"
     },
     {
       "id": "dca0cfb129b0cba4",
@@ -1832,7 +1832,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Gravitation 3",
-      "createdAt": "2026-12-30T07:43:39.607Z"
+      "createdAt": "2026-12-30T12:56:43.830Z"
     },
     {
       "id": "9c8b4fe85eb3fce5",
@@ -1846,7 +1846,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Gravitation 4",
-      "createdAt": "2026-12-30T07:43:39.560Z"
+      "createdAt": "2026-12-30T12:56:43.833Z"
     },
     {
       "id": "6114a5441491a640",
@@ -1860,7 +1860,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "PHY101 Ch 19 The Kinetic Theory of Gases",
-      "createdAt": "2026-12-30T07:43:39.577Z"
+      "createdAt": "2026-12-30T12:56:43.789Z"
     },
     {
       "id": "3784b54da0294ff9",
@@ -1874,7 +1874,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "PHY101 Ch18 Temperature, Heat and the First Law of Thermodynamics",
-      "createdAt": "2026-12-30T07:43:39.613Z"
+      "createdAt": "2026-12-30T12:56:43.838Z"
     },
     {
       "id": "5ae29f9efafd6984",
@@ -1888,7 +1888,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Potential Energy and Conservation of Energy",
-      "createdAt": "2026-12-30T07:43:39.637Z"
+      "createdAt": "2026-12-30T12:56:43.796Z"
     },
     {
       "id": "6b65cd470870cf7d",
@@ -1902,7 +1902,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY101",
       "title": "Rotation",
-      "createdAt": "2026-12-30T07:43:39.644Z"
+      "createdAt": "2026-12-30T12:56:43.799Z"
     },
     {
       "id": "2eeec52e4e6f80d9",
@@ -1916,7 +1916,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY103",
       "title": "PHY103 part 1 new.ppt",
-      "createdAt": "2026-12-30T07:43:39.649Z"
+      "createdAt": "2026-12-30T12:56:43.857Z"
     },
     {
       "id": "f13cec3e8600e25a",
@@ -1930,7 +1930,7 @@
       "uploadedByEmail": "",
       "courseCode": "PHY107",
       "title": "Introduction and Error",
-      "createdAt": "2026-12-30T07:43:39.562Z"
+      "createdAt": "2026-12-30T12:56:43.810Z"
     }
   ],
   "folderCounts": {
@@ -1950,5 +1950,5 @@
     "OTHER": 2
   },
   "storageDirectory": "public/uploads",
-  "generatedAt": "2026-12-30T08:26:56.692Z"
+  "generatedAt": "2026-12-30T13:08:43.149Z"
 }

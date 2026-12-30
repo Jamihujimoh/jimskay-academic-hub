@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   Circle,
   Clock,
+  Download,
   Eye,
   EyeOff,
   FileText,
@@ -16,6 +17,7 @@ import {
   Image as ImageIcon,
   Layers,
   Lightbulb,
+  Printer,
   Sigma,
   Zap,
 } from 'lucide-react';
@@ -35,6 +37,10 @@ import {
 import type { Course } from '../types/academic';
 import { MathFormula, MathRichNotes, MathText } from './MathText';
 import { PdfReader } from './PdfReader';
+import {
+  PrintableTopicNoteModal,
+  curriculumTopicToPrintable,
+} from './PrintableTopicNoteModal';
 import { TopicQuestionsPanel } from './TopicQuestionsPanel';
 
 interface TopicStudyViewProps {
@@ -122,6 +128,8 @@ export function TopicStudyView({
   const [openPdfDoc, setOpenPdfDoc] = useState<ReaderDocument | null>(null);
   const [offlineIds, setOfflineIds] = useState<string[]>(() => getOfflineDocIds());
   const [shownPhotos, setShownPhotos] = useState<Record<string, boolean>>({});
+  const [showPrintPreview, setShowPrintPreview] = useState(false);
+  const [autoDownloadPdf, setAutoDownloadPdf] = useState(false);
 
   // Reset tab & open photo toggles when switching topics
   useEffect(() => {
@@ -129,6 +137,8 @@ export function TopicStudyView({
     setSelectedQuestionSubtopic('all');
     setOpenPdfDoc(null);
     setShownPhotos({});
+    setShowPrintPreview(false);
+    setAutoDownloadPdf(false);
   }, [topic.id]);
 
   // Fetch transcriptions on demand if parent didn't pass them
@@ -219,7 +229,29 @@ export function TopicStudyView({
           Back to {course.code} Topics
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setAutoDownloadPdf(false);
+              setShowPrintPreview(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            Print
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setAutoDownloadPdf(true);
+              setShowPrintPreview(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Download PDF
+          </button>
           <button
             onClick={onToggleBookmark}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
@@ -414,8 +446,39 @@ export function TopicStudyView({
           )}
 
           {/* Rich Full Textbook Markdown Note */}
-          <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-7">
-            <MathRichNotes text={topic.fullNoteMarkdown} />
+          <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <div className="px-5 sm:px-7 py-3 bg-slate-50/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                Full Study Note · {course.code} Topic {String(topic.orderIndex).padStart(2, '0')}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoDownloadPdf(false);
+                    setShowPrintPreview(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoDownloadPdf(true);
+                    setShowPrintPreview(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 hover:opacity-90 transition-opacity whitespace-nowrap"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Download PDF
+                </button>
+              </div>
+            </div>
+            <div className="p-5 sm:p-7">
+              <MathRichNotes text={topic.fullNoteMarkdown} />
+            </div>
           </article>
 
           {/* Key Equations inline summary */}
@@ -725,6 +788,18 @@ export function TopicStudyView({
           )}
         </div>
       </footer>
+
+      {showPrintPreview && (
+        <PrintableTopicNoteModal
+          course={course}
+          note={curriculumTopicToPrintable(topic, allCourseTopics.length)}
+          autoDownload={autoDownloadPdf}
+          onClose={() => {
+            setShowPrintPreview(false);
+            setAutoDownloadPdf(false);
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -158,20 +158,29 @@ for (const f of files) {
   folderCounts[code] = (folderCounts[code] || 0) + 1;
 }
 
-fs.writeFileSync(
-  FILES_MANIFEST_OUT,
-  JSON.stringify(
-    {
-      files,
-      folderCounts,
-      storageDirectory: 'public/uploads',
-      generatedAt: new Date().toISOString(),
-    },
-    null,
-    2
-  ),
-  'utf-8'
-);
+const existingStaticManifest = readJson(FILES_MANIFEST_OUT, null);
+const preserveExisting =
+  files.length === 0 &&
+  existingStaticManifest &&
+  Array.isArray(existingStaticManifest.files) &&
+  existingStaticManifest.files.length > 0;
+
+if (!preserveExisting) {
+  fs.writeFileSync(
+    FILES_MANIFEST_OUT,
+    JSON.stringify(
+      {
+        files,
+        folderCounts,
+        storageDirectory: 'public/uploads',
+        generatedAt: new Date().toISOString(),
+      },
+      null,
+      2
+    ),
+    'utf-8'
+  );
+}
 
 // 2. Copy pre-generated slide transcriptions into public/slide-transcriptions.json
 const transcriptions = readJson(TRANSCRIPTIONS_SRC, {});
